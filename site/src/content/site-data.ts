@@ -6,7 +6,7 @@ import type { Stage } from "@/lib/schemas";
 // Privacy rule: never put a child's name, school, class or photo on this site.
 
 // Public base URL, used by /llms.txt, metadata and structured data. Replace with your domain.
-export const siteUrl = (process.env.SITE_URL ?? "https://rogerio-cardoso-site.workers.dev").replace(/\/$/, "");
+export const siteUrl = (process.env.SITE_URL ?? "https://rogerio-cardoso-ia.rogeriocardososp.workers.dev").replace(/\/$/, "");
 
 export const author = {
   name: "Rogério Cardoso de Oliveira",
