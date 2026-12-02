@@ -3,9 +3,7 @@ import { ArrowUpRight, Clock } from "lucide-react";
 import { ContactBand } from "@/components/ContactBand";
 import { ArchitectureFlow } from "@/components/human/ArchitectureFlow";
 import { BentoCard, BentoGrid } from "@/components/magicui/bento-grid";
-import { DotPattern } from "@/components/magicui/dot-pattern";
-import { Badge } from "@/components/ui/badge";
-import { bentoTracks, contact, credentials, photo, techStats, timeline } from "@/content/registry";
+import { bentoTracks, contact, credentials, photo, techStats } from "@/content/registry";
 import { formatDate, listArticles } from "@/lib/articles";
 
 const card = "rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_1px_0_rgba(15,23,42,0.04)] sm:p-7";
@@ -64,7 +62,7 @@ export function HumanHomeView() {
             </Link>
             <Link
               href="/artigos/"
-              className="inline-flex min-h-12 items-center rounded-xl border-2 border-navy bg-white px-6 font-bold text-navy hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal"
+              className="inline-flex min-h-12 items-center px-2 font-bold text-navy underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal"
             >
               Ler os artigos
             </Link>
@@ -84,9 +82,6 @@ export function HumanHomeView() {
               </div>
             )}
           </div>
-          <div className="absolute right-0 top-0 w-44 rotate-2 rounded-[4px] bg-periwinkle px-4 py-3 shadow-lg">
-            <span className="font-hand text-2xl font-bold leading-tight text-navy">MBA USP + IA na FIAP</span>
-          </div>
         </figure>
       </section>
 
@@ -105,11 +100,6 @@ export function HumanHomeView() {
               {latest.map((a) => (
                 <li key={a.slug}>
                   <Link href={`/artigos/${a.slug}/`} className="group flex flex-col gap-2 py-4 focus-visible:outline-2 focus-visible:outline-royal">
-                    <span className="flex flex-wrap gap-1.5">
-                      {a.tags.map((t) => (
-                        <Badge key={t}>{t}</Badge>
-                      ))}
-                    </span>
                     <span className="font-bold leading-snug text-navy group-hover:underline group-hover:underline-offset-4">{a.title}</span>
                     <span className="line-clamp-2 text-sm text-slate-600">{a.description}</span>
                     <span className="inline-flex items-center gap-1.5 text-[13px] text-slate-500">
@@ -122,7 +112,6 @@ export function HumanHomeView() {
           </BentoCard>
 
           <BentoCard className="gap-5 lg:col-span-2">
-            <DotPattern className="opacity-40 [mask-image:linear-gradient(to_bottom,transparent,black_40%,transparent)]" />
             <div className="relative flex flex-col gap-1">
               <h2 className="text-xl font-extrabold text-navy">Como um sistema de IA funciona em produção</h2>
               <p className="text-[15px] text-slate-600">Passe o mouse ou toque em cada etapa.</p>
@@ -155,38 +144,18 @@ export function HumanHomeView() {
       </section>
 
       {/* About */}
-      <section className="mx-auto grid max-w-[1180px] gap-12 px-4 py-20 sm:px-6 md:grid-cols-2">
-        <div className="flex flex-col gap-4">
-          <h2 className="text-3xl font-extrabold tracking-tight text-navy">De VB6 a inteligência artificial</h2>
-          <p className="leading-relaxed text-slate-600">
-            Sou engenheiro de computação e trabalho com software em São Paulo há mais de 10 anos, construindo sistemas
-            para o mercado financeiro. Precisei me reinventar várias vezes, e sei como é ter que aprender de novo. É esse
-            caminho que eu quero encurtar para você.
-          </p>
-          <ol className="mt-2 grid grid-cols-2 gap-4">
-            {timeline.map((t, i) => (
-              <li key={t.year} className={`border-t-4 pt-3 ${i === timeline.length - 1 ? "border-terracotta" : "border-navy"}`}>
-                <strong className="block font-extrabold text-navy">{t.year}</strong>
-                <span className="text-sm text-slate-500">{t.text}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="flex flex-col gap-4">
-          <h2 className="text-3xl font-extrabold tracking-tight text-navy">Formação</h2>
-          <ul className="flex flex-col gap-3">
-            {credentials.map((c) => (
-              <li key={c} className="flex items-start gap-3 text-slate-700">
-                <span aria-hidden="true" className="mt-2 size-2.5 shrink-0 rounded-[2px] bg-terracotta" />
-                {c}
-              </li>
-            ))}
-          </ul>
-          <p className="text-slate-600">
-            Código e projetos no <a className="font-semibold text-royal underline-offset-4 hover:underline" href={contact.github}>GitHub</a>.
-            Novidades no <a className="font-semibold text-royal underline-offset-4 hover:underline" href={contact.linkedin}>LinkedIn</a>.
-          </p>
-        </div>
+      <section className="mx-auto flex max-w-[1180px] flex-col gap-4 px-4 py-20 sm:px-6 [&>*]:max-w-[720px]">
+        <h2 className="text-3xl font-extrabold tracking-tight text-navy">De VB6 a inteligência artificial</h2>
+        <p className="leading-relaxed text-slate-600">
+          Sou engenheiro de computação e trabalho com software em São Paulo há mais de 10 anos, construindo sistemas
+          para o mercado financeiro. Comecei no VB6, passei por .NET e Java e hoje trabalho com Python e IA. Precisei
+          me reinventar várias vezes. É esse caminho que eu quero encurtar para você.
+        </p>
+        <p className="text-sm leading-relaxed text-slate-500">{credentials.slice(0, 3).join(". ")}.</p>
+        <p className="text-slate-600">
+          Código e projetos no <a className="font-semibold text-royal underline-offset-4 hover:underline" href={contact.github}>GitHub</a>.
+          Novidades no <a className="font-semibold text-royal underline-offset-4 hover:underline" href={contact.linkedin}>LinkedIn</a>.
+        </p>
       </section>
 
       <ContactBand title="Tem uma dúvida de carreira?" text="Me manda. As perguntas que mais aparecem viram os próximos artigos." />
