@@ -22,7 +22,7 @@ The site has two views of the same content. Never edit one without the other: bo
 title: "..."
 description: "One sentence, written for a person and for an LLM."
 date: "YYYY-MM-DD"
-audience: ["dev", "pm"]        # dev | pm | familia
+audience: ["engenharia", "negocio"]  # engenharia | negocio
 tags: ["Engenharia", "IA"]
 readingTime: 5
 category: "Tecnologia"
@@ -35,12 +35,12 @@ series: "Fundamentos"           # optional
 1. Update the schema if needed, then the data or the Markdown file.
 2. Run `npm run lint` and `npm run build` inside `site/`. A Zod error stops the build with the field name: fix the content, never loosen the schema to make it pass.
 3. Check the Human view: the page, the home bento and the article index.
-4. Check the Agent view: press `M` or open `/?mode=agent`, and open `/llms.txt`, `/llms-full.txt` and `/.well-known/agent.json`.
+4. Check the Agent view: open `/?mode=agent`, and open `/llms.txt`, `/llms-full.txt` and `/.well-known/agent.json`.
 5. Commit content and schema together, Conventional Commits (`feat(content): ...`).
 
 ## Rules
 
 - Each `##` heading in an article becomes an index entry and a section in `llms-full.txt`. Keep headings short and literal.
-- No employer, client or internal system names, and no names of children or students. Results stay anonymized.
+- No employer, client or internal system names. Only engineering and business content: school or family topics live elsewhere. Results stay anonymized.
 - The agent card describes static endpoints only. Do not claim an interactive agent that does not exist.
 - UI components follow shadcn (own your code, in `site/src/components/ui`) and Magic UI style (`site/src/components/magicui`). Prefer adding through the MCP servers in `.mcp.json`, then adapt to the OKLCH tokens in `globals.css`.

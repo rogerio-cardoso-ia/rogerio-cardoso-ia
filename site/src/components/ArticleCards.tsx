@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { type ArticleMeta, formatDate } from "@/lib/articles";
+import type { ArticleMeta } from "@/lib/articles";
+import { formatDate } from "@/lib/format";
 
 const coverColor = (a: ArticleMeta) =>
-  a.series === "Fundamentos" ? "orange" : a.category === "Estudos" ? "yellow" : "blue";
+  a.series === "Fundamentos" ? "orange" : "blue";
 
 export function ArticleCards({ articles }: { articles: ArticleMeta[] }) {
   return (

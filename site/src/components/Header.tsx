@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { ModeToggle } from "@/components/ModeToggle";
 import { useDualMode } from "@/components/DualModeProvider";
 
 const links = [
@@ -16,7 +15,7 @@ const links = [
 ];
 
 export function Header() {
-  const { mode } = useDualMode();
+  const { mode, setMode } = useDualMode();
   const pathname = usePathname();
   const agent = mode === "agent";
   return (
@@ -40,7 +39,15 @@ export function Header() {
         </Link>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <ModeToggle />
+          {agent && (
+            <button
+              type="button"
+              onClick={() => setMode("human")}
+              className="min-h-11 rounded-xl bg-terminal-accent px-4 font-mono text-sm font-bold text-terminal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-accent"
+            >
+              Voltar ao site
+            </button>
+          )}
           <Sheet>
             <SheetTrigger
               className={cn(
@@ -72,9 +79,6 @@ export function Header() {
                   );
                 })}
               </nav>
-              <p className="mt-auto text-sm text-slate-500">
-                Dica: aperte <kbd className="rounded border border-slate-300 px-1.5 font-mono text-xs">M</kbd> para alternar entre os modos Humano e Agente.
-              </p>
             </SheetContent>
           </Sheet>
         </div>

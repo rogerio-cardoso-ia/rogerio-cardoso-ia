@@ -6,13 +6,13 @@ import { formatDate, listArticles, listSeries } from "@/lib/articles";
 import { ArticleCards } from "@/components/ArticleCards";
 
 export const metadata: Metadata = {
-  title: "Reforço em tecnologia",
+  title: "Trilhas",
   description:
-    "Para devs e PMs com estrada: legado, arquitetura moderna e IA, sem recomeçar do zero. E uma trilha de apoio para quem está chegando.",
+    "Engenharia e negócio para quem tem estrada: legado, arquitetura moderna e IA, sem recomeçar do zero. E uma trilha de apoio para quem está chegando.",
 };
 
 const levels = [
-  { id: "experiente", title: "Trilhas principais", text: "Para devs e PMs que já trabalham com tecnologia há anos." },
+  { id: "experiente", title: "Trilhas principais", text: "Para quem já trabalha há anos com engenharia ou com negócio." },
   { id: "comecando", title: "Começando agora?", text: "Primeiro emprego, mudança de área ou estudando por conta. Tem uma trilha de apoio para você também." },
 ] as const;
 
@@ -27,8 +27,8 @@ export default function Tecnologia() {
             <p className="eyebrow">Trilhas</p>
             <h1>Para quem já tem estrada.</h1>
             <p className="lead">
-              Você conhece o sistema antigo por dentro, e isso vale muito. Aqui é atualizar, não recomeçar: devs e PMs que
-              querem arquitetura moderna e IA sem jogar fora o que já sabem. Tudo vem de mais de 10 anos construindo
+              Você conhece o sistema antigo por dentro, e isso vale muito. Aqui é atualizar, não recomeçar: engenharia e negócio,
+              com arquitetura moderna e IA sem jogar fora o que você já sabe. Tudo vem de mais de 10 anos construindo
               sistemas onde erro custa caro.
             </p>
           </div>

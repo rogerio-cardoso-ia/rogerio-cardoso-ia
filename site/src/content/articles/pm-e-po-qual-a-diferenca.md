@@ -4,7 +4,7 @@ description: "Um é um cargo, o outro é um papel do Scrum. Na prática, as empr
 date: "2026-12-02"
 cover: "PM ou PO?"
 tags: ["Carreira"]
-audience: ["pm"]
+audience: ["negocio"]
 readingTime: 3
 category: "Tecnologia"
 series: "Fundamentos"

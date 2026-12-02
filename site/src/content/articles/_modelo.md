@@ -4,7 +4,7 @@ description: "Uma ou duas frases dizendo o que a pessoa leva deste texto."
 date: "AAAA-MM-DD"
 cover: "frase curta do post-it"
 tags: ["Engenharia", "IA", "Carreira"]
-audience: ["dev", "pm"]
+audience: ["engenharia", "negocio"]
 readingTime: 3
 category: "Tecnologia"
 series: "Fundamentos"

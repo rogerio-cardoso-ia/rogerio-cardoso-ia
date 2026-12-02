@@ -26,7 +26,6 @@ const data = SiteDataSchema.parse({
   projects: filled(raw.projects),
   techStats: raw.techStats,
   techResults: filled(raw.techResults),
-  writingNote: raw.writingNote,
 });
 
 export const siteData = data;
@@ -41,15 +40,11 @@ export const {
   projects,
   techStats,
   techResults,
-  writingNote,
 } = data;
 export const devTracks = data.tracks;
 
-// UI-only content for the study project page (not part of the agent contract).
-export { stageLabel, studySteps, studyPrinciples, steps, homeStats } from "./site-data";
-export const studyStats = filled(raw.studyStats);
-export const studyResults = filled(raw.studyResults);
-export const pilotCapacity = { text: raw.pilotCapacity.text, slots: isDraft(raw.pilotCapacity.slots) ? "" : raw.pilotCapacity.slots };
+// UI-only content (not part of the agent contract).
+export { stageLabel, steps, homeStats } from "./site-data";
 
 // Main call to action: WhatsApp when filled in, LinkedIn otherwise.
 export const primaryContact = data.contact.whatsapp

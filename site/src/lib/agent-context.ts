@@ -14,17 +14,16 @@ export type AgentContext = {
 };
 
 const articleUrl = (a: ArticleMeta) => `${siteUrl}/artigos/${a.slug}/`;
-const audienceLabel: Record<string, string> = { dev: "devs", pm: "PMs", familia: "famílias e alunos" };
+const audienceLabel: Record<string, string> = { engenharia: "engenharia", negocio: "negócio" };
 const levelLabel: Record<string, string> = { experiente: "quem já tem experiência", comecando: "quem está começando" };
 
 /* ---------- llms.txt (https://llmstxt.org) ---------- */
 
 export function buildLlmsTxt(): string {
   const articles = listArticles("all");
-  const main = articles.filter((a) => !a.audience.includes("familia"));
-  const optional = articles.filter((a) => a.audience.includes("familia"));
+  const main = articles;
   const line = (a: ArticleMeta) =>
-    `- [${a.title}](${articleUrl(a)}): ${a.description} (${a.readingTime} min; para ${a.audience.map((x) => audienceLabel[x]).join(", ")}; tags: ${a.tags.join(", ")})`;
+    `- [${a.title}](${articleUrl(a)}): ${a.description} (${a.readingTime} min; público: ${a.audience.map((x) => audienceLabel[x]).join(" e ")}; tags: ${a.tags.join(", ")})`;
 
   return [
     `# ${author.name}`,
@@ -41,7 +40,7 @@ export function buildLlmsTxt(): string {
     "",
     "## Trilhas",
     "",
-    ...devTracks.map((t) => `- [${t.title}](${siteUrl}/tecnologia/): ${t.text} (para ${audienceLabel[t.audience]}, ${levelLabel[t.level]})`),
+    ...devTracks.map((t) => `- [${t.title}](${siteUrl}/tecnologia/): ${t.text} (público: ${audienceLabel[t.audience]}; para ${levelLabel[t.level]})`),
     "",
     "## Artigos",
     "",
@@ -54,7 +53,6 @@ export function buildLlmsTxt(): string {
     "",
     "## Optional",
     "",
-    ...optional.map(line),
     `- [Laboratório](${siteUrl}/laboratorio/): projetos experimentais e o estágio de cada um`,
     "",
   ].join("\n");

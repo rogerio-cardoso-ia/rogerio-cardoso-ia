@@ -34,6 +34,6 @@ npm run build   # static export to site/out
 ## Dual mode (human and agent)
 
 - One source of truth: `site/src/content/registry.ts` (validated with Zod from `site/src/lib/schemas.ts`) plus `site/src/content/articles/*.md`.
-- Machine views generated at build time: `/llms.txt`, `/llms-full.txt`, `/.well-known/agent.json`, and the Agent view (`M`, `Ctrl/Cmd + K` or `?mode=agent`).
+- Machine views generated at build time: `/llms.txt`, `/llms-full.txt`, `/.well-known/agent.json`, and the Agent view (`?mode=agent`, linked as "Versão para IAs" in the footer).
 - When content changes, follow `.claude/skills/sync-dual-mode/SKILL.md`.
 - MCP servers for UI components: `.mcp.json` (shadcn and Magic UI). Components are owned in `site/src/components/ui` and `site/src/components/magicui`.

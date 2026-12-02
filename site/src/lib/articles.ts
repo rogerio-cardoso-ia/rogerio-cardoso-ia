@@ -88,6 +88,4 @@ export function getArticle(slug: string): { meta: ArticleMeta; html: string; toc
   return { meta, html, toc };
 }
 
-export function formatDate(iso: string): string {
-  return new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
-}
+export { formatDate } from "@/lib/format";

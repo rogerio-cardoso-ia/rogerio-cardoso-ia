@@ -4,7 +4,7 @@ description: "Reescrever tudo em anos de projeto ficou para trás. Não comece p
 date: "2026-12-02"
 cover: "legado → jornada"
 tags: ["Engenharia", "IA"]
-audience: ["dev", "pm"]
+audience: ["engenharia", "negocio"]
 readingTime: 5
 category: "Tecnologia"
 ---

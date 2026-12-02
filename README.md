@@ -1,6 +1,6 @@
 ### Oi, eu sou o Rogério 👋
 
-Engenheiro de computação, com mais de 10 anos em sistemas críticos. Escrevo para devs e PMs com estrada que querem se atualizar em arquitetura e IA.
+Engenheiro de computação, com mais de 10 anos em sistemas críticos. Escrevo sobre engenharia e negócio para quem tem estrada e quer se atualizar em arquitetura e IA.
 
 No dia a dia, construo com abordagem Forward Deployed: vou até onde o problema acontece, prototipo rápido e coloco IA em produção com regras claras em volta.
 

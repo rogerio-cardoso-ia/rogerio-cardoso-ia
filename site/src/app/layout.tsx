@@ -13,11 +13,11 @@ import { Footer } from "@/components/Footer";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Rogério Cardoso | A tecnologia mudou. Sua experiência continua valendo.",
+    default: "Rogério Cardoso | A tecnologia muda toda hora. Quem tem estrada aprende mais rápido.",
     template: "%s | Rogério Cardoso",
   },
   description:
-    "Para devs e PMs com estrada que querem se atualizar em arquitetura moderna e IA sem recomeçar do zero.",
+    "Engenharia e negócio para quem tem estrada: arquitetura moderna e IA sem recomeçar do zero.",
   openGraph: { type: "website", locale: "pt_BR", siteName: "Rogério Cardoso" },
   alternates: { types: { "text/plain": "/llms.txt" } },
 };

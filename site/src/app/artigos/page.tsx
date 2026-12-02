@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { listArticles } from "@/lib/articles";
-import { ArticleCards } from "@/components/ArticleCards";
+import { ArticleFilter } from "@/components/ArticleFilter";
 
 export const metadata: Metadata = {
   title: "Artigos",
-  description: "Leituras rápidas sobre estudo, aprendizagem e inteligência artificial, para pais e alunos.",
+  description: "Leituras rápidas sobre engenharia e negócio para quem tem estrada: arquitetura, legado, produto e IA.",
 };
 
 export default function Articles() {
@@ -14,9 +14,9 @@ export default function Articles() {
       <main className="wrap section">
         <div className="stack intro">
           <h1 style={{ fontSize: "clamp(38px, 4.7vw, 60px)" }}>Artigos</h1>
-          <p className="lead">Textos de 3 minutos sobre estudo, carreira e tecnologia.</p>
+          <p className="lead">Leituras curtas, com o meu pitaco e as referências no fim.</p>
         </div>
-        <ArticleCards articles={articles} />
+        <ArticleFilter articles={articles} />
       </main>
     </>
   );

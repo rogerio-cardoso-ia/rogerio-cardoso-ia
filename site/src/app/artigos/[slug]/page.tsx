@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { writingNote } from "@/content/registry";
 import { ArticleToc } from "@/components/article/ArticleToc";
 import { CodeCopy } from "@/components/article/CodeCopy";
 import { DEV_CATEGORY, formatDate, getArticle, listArticles } from "@/lib/articles";
@@ -35,14 +34,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <div className="lg:hidden"><ArticleToc items={toc} /></div>
           <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
           <CodeCopy />
-          <aside className="writing-note">
-            <p><strong>Como este texto foi escrito.</strong> {writingNote}</p>
-            <p>
-              Texto de Rogério Cardoso de Oliveira, sob licença{" "}
-              <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.pt_BR">CC BY-NC 4.0</a>: pode compartilhar
-              citando a fonte, sem uso comercial.
-            </p>
-          </aside>
         </article>
         <aside className="hidden lg:block"><ArticleToc items={toc} /></aside>
       </main>

@@ -42,47 +42,42 @@ export function HumanHomeView() {
   return (
     <main>
       {/* Hero */}
-      <section className="mx-auto grid max-w-[1180px] items-center gap-12 px-4 pb-16 pt-12 sm:px-6 md:grid-cols-[1.25fr_1fr] md:pb-24 md:pt-20">
+      <section className={`mx-auto grid max-w-[1180px] items-center gap-12 px-4 pb-16 pt-12 sm:px-6 md:pb-24 md:pt-20 ${photo ? "md:grid-cols-[1.25fr_1fr]" : "[&>div]:max-w-[820px]"}`}>
         <div className="flex flex-col gap-6">
           <p className="font-hand text-3xl font-bold leading-none text-royal">Oi, eu sou o Rogério.</p>
           <h1 className="text-[clamp(38px,5.6vw,64px)] font-extrabold leading-[1.04] tracking-tight text-navy text-balance">
-            A tecnologia mudou. Sua experiência continua valendo.
+            A tecnologia muda toda hora. Quem tem estrada aprende mais rápido.
           </h1>
           <p className="max-w-[60ch] text-lg leading-relaxed text-slate-600">
-            Para devs e PMs com estrada, que conhecem sistemas antigos por dentro e querem se atualizar em arquitetura
+            Para quem tem estrada em engenharia ou em negócio, conhece sistemas antigos por dentro e quer se atualizar em arquitetura
             moderna e IA sem recomeçar do zero. Conteúdo direto, de um engenheiro de computação que constrói sistemas há
             mais de 10 anos.
           </p>
           <div className="flex flex-wrap gap-3">
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <Link href="/artigos/?para=engenharia" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-navy px-6 font-bold text-white shadow-[0_4px_0_#020617] transition-transform hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal">
+              Sou de engenharia
+            </Link>
+            <Link href="/artigos/?para=negocio" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-navy px-6 font-bold text-white shadow-[0_4px_0_#020617] transition-transform hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal">
+              Sou de negócio
+            </Link>
+            </div>
             <Link
               href="/tecnologia/"
-              className="inline-flex min-h-12 items-center rounded-xl bg-navy px-6 font-bold text-white shadow-[0_4px_0_#020617] transition-transform hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal"
-            >
-              Começar pela trilha
-            </Link>
-            <Link
-              href="/artigos/"
               className="inline-flex min-h-12 items-center px-2 font-bold text-navy underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal"
             >
-              Ler os artigos
+              Ver as trilhas
             </Link>
           </div>
         </div>
 
-        <figure className="relative mx-auto w-full max-w-[380px] pr-4 pt-6" aria-label="Rogério Cardoso">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-navy shadow-[0_30px_60px_-30px_rgba(15,23,42,0.7)]">
-            {photo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={photo} alt="Rogério Cardoso" className="size-full object-cover" />
-            ) : (
-              <div className="grid size-full place-items-center">
-                <div className="text-center">
-                  <span className="block text-7xl font-extrabold tracking-tight text-white">RC</span>
-                </div>
-              </div>
-            )}
-          </div>
-        </figure>
+        {/* Photo only when there is a real one: a placeholder card filled a whole phone screen. */}
+        {photo && (
+          <figure className="mx-auto w-full max-w-[220px] md:max-w-[340px]" aria-label="Rogério Cardoso">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={photo} alt="Rogério Cardoso" className="aspect-[4/5] w-full rounded-3xl object-cover shadow-[0_30px_60px_-30px_rgba(15,23,42,0.7)]" />
+          </figure>
+        )}
       </section>
 
       {/* Bento grid */}

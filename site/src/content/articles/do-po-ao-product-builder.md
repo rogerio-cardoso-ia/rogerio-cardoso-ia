@@ -4,7 +4,7 @@ description: "A IA não vai acabar com o PM, mas está mudando o que se espera d
 date: "2026-12-02"
 cover: "PM → builder"
 tags: ["Carreira", "IA"]
-audience: ["pm"]
+audience: ["negocio"]
 readingTime: 4
 category: "Tecnologia"
 ---

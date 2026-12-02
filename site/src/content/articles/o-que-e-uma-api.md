@@ -4,7 +4,7 @@ description: "Para PMs e quem trabalha perto de engenharia: o que é uma API, po
 date: "2026-12-02"
 cover: "API = garçom"
 tags: ["Engenharia"]
-audience: ["pm", "dev"]
+audience: ["negocio", "engenharia"]
 readingTime: 3
 category: "Tecnologia"
 ---

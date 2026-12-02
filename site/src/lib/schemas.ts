@@ -2,7 +2,7 @@
 // so a broken article or a missing field fails the build instead of shipping.
 import { z } from "zod";
 
-export const Audience = z.enum(["dev", "pm", "familia"]);
+export const Audience = z.enum(["engenharia", "negocio"]);
 export type Audience = z.infer<typeof Audience>;
 
 export const Stage = z.enum(["prototype", "testing", "live"]);
@@ -84,6 +84,5 @@ export const SiteDataSchema = z.object({
   projects: z.array(ProjectSchema),
   techStats: z.array(StatSchema),
   techResults: z.array(ResultSchema),
-  writingNote: z.string().min(1),
 });
 export type SiteData = z.infer<typeof SiteDataSchema>;

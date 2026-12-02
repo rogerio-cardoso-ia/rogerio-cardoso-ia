@@ -4,7 +4,7 @@ description: "Uma parede, post-its laranja e as pessoas certas na sala. Como o E
 date: "2026-12-02"
 cover: "Pedido realizado"
 tags: ["Engenharia"]
-audience: ["pm", "dev"]
+audience: ["negocio", "engenharia"]
 readingTime: 4
 category: "Tecnologia"
 series: "Fundamentos"

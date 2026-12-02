@@ -20,21 +20,21 @@ export const author = {
     "Especialização em Inteligência Artificial (FIAP)",
   ],
   summary:
-    "Ajuda devs e PMs com estrada a se atualizar em arquitetura moderna e IA sem recomeçar do zero. Escreve artigos curtos sobre arquitetura, IA em produção, produto e carreira.",
+    "Ajuda quem tem estrada em engenharia e em negócio a se atualizar em arquitetura moderna e IA sem recomeçar do zero. Escreve artigos curtos sobre arquitetura, IA em produção, produto e carreira.",
 };
 
 // Bento cards on the home page.
 export const bentoTracks = {
   devs: {
-    kicker: "Trilha Devs",
+    kicker: "Trilha Engenharia",
     title: "Engenharia que aguenta produção",
     text: "Para quem já tem estrada: legado, arquitetura e IA em produção, sem jogar fora o que você já sabe.",
     topics: ["Legado x modernização", "Guardrails", "RAG", "Avaliação determinística"],
   },
   product: {
-    kicker: "Trilha PMs",
+    kicker: "Trilha Negócio",
     title: "Decidir sem precisar codar",
-    text: "Para PMs com estrada (que muitas vezes também fazem o papel de PO): decisões técnicas e o que está por trás de um produto com IA.",
+    text: "Para PMs, gestores e quem decide o produto: decisões técnicas e o que está por trás de um produto com IA.",
     topics: ["Custo de LLMs", "Latência", "APIs", "Ciclo de vida de software"],
   },
 };
@@ -57,40 +57,11 @@ export const timeline = [
 ];
 
 // Shown at the end of every article. Edit to match how you actually write.
-export const writingNote =
-  "A ideia, a estrutura e os exemplos são meus. Uso inteligência artificial para organizar o rascunho, reviso cada parágrafo e confiro as referências antes de publicar.";
-
 export const credentials = [
   "Engenheiro de Computação",
   "MBA em Engenharia de Software pela USP",
   "Especialização em Inteligência Artificial pela FIAP",
   "Mais de 10 anos construindo sistemas para o mercado financeiro",
-];
-
-export const studySteps = [
-  {
-    title: "Chega a revisão",
-    text: "Uma foto ou o texto da revisão que a escola mandou para a prova.",
-  },
-  {
-    title: "O material é preparado",
-    text: "Uma inteligência artificial separa os temas e monta resumos curtos e exercícios no nível do aluno.",
-  },
-  {
-    title: "Um adulto confere",
-    text: "Pai, mãe ou responsável revisa antes. Nada chega ao aluno sem essa conferência.",
-  },
-  {
-    title: "O aluno estuda",
-    text: "No papel ou no celular, com resumo, exercícios e gabarito.",
-  },
-];
-
-export const studyPrinciples = [
-  { title: "Menos tela", text: "A folha é feita para imprimir. A tela serve para preparar, não para prender." },
-  { title: "Gratuito e sem anúncio", text: "Não vende nada para o aluno e não mostra propaganda." },
-  { title: "Dados mínimos", text: "Sem nome, foto ou escola do aluno. Só o conteúdo da revisão." },
-  { title: "Adulto no controle", text: "A tecnologia prepara, um adulto aprova. Sempre." },
 ];
 
 export const steps = [
@@ -114,12 +85,6 @@ export const projects: {
   link?: { href: string; label: string };
 }[] = [
   {
-    stage: "testing",
-    title: "Caderno de Estudos",
-    text: "Transforma a revisão da escola em uma folha de estudo para imprimir. Usado em casa: 2 de 2 alunos com nota máxima.",
-    link: { href: "/reforco-escolar/", label: "Ver o projeto" },
-  },
-  {
     stage: "prototype",
     title: "Assistente de pedidos para o comércio local",
     text: "Entende pedidos ambíguos pelo histórico do cliente. Nasceu no meu MBA.",
@@ -136,7 +101,7 @@ export const projects: {
 export const devTracks = [
   {
     id: "lapidar-quem-tem-estrada",
-    audience: "dev" as const,
+    audience: "engenharia" as const,
     level: "experiente" as const,
     title: "Lapidar quem já tem estrada",
     text: "Para devs que conhecem sistemas e fluxos antigos por dentro e querem se atualizar sem jogar fora o que já sabem.",
@@ -150,10 +115,10 @@ export const devTracks = [
   },
   {
     id: "po-ao-product-builder",
-    audience: "pm" as const,
+    audience: "negocio" as const,
     level: "experiente" as const,
     title: "De PM a product builder",
-    text: "Para PMs com estrada, que muitas vezes também fazem o papel de PO: entender engenharia, prototipar com IA e conversar de igual com o time, sem virar programador.",
+    text: "Para PMs (que muitas vezes também fazem o papel de PO), gestores e quem decide o produto: entender engenharia, prototipar com IA e conversar de igual com o time, sem virar programador.",
     topics: [
       "De PM a product builder: o que muda e como se preparar",
       "PM e PO: qual a diferença?",
@@ -165,7 +130,7 @@ export const devTracks = [
   },
   {
     id: "entrar-no-mercado",
-    audience: "dev" as const,
+    audience: "engenharia" as const,
     level: "comecando" as const,
     title: "Entrar no mercado",
     text: "Para quem está estudando, mudando de área ou buscando o primeiro emprego em tecnologia.",
@@ -176,32 +141,6 @@ export const devTracks = [
     ],
   },
 ];
-
-// Real results only. No names, schools or photos of children. Ask the parents before adding a result.
-export const studyStats = [
-  { value: "2", label: "alunos acompanhados" },
-  { value: "2 de 2", label: "com nota máxima depois de estudar com o Caderno" },
-  { value: "[X]", label: "provas e trabalhos estudados" },
-];
-
-export const studyResults = [
-  {
-    who: "Aluno do [ANO]º ano",
-    result: "Nota máxima nas provas de [MATÉRIAS / BIMESTRE]",
-    note: "Estudou com as folhas de revisão, [X] minutos por dia na semana da prova.",
-  },
-  {
-    who: "Aluna do [ANO]º ano",
-    result: "Nota máxima no trabalho de [MATÉRIA]",
-    note: "[UMA LINHA SOBRE COMO USOU O CADERNO]",
-  },
-];
-
-// Only keep this if it is true: how many families you can follow closely at the same time.
-export const pilotCapacity = {
-  text: "Estou acompanhando poucas famílias por vez, para conferir cada folha de perto.",
-  slots: "[N] famílias por vez",
-};
 
 // Real results only. Ask each person before publishing. Use a first name only with their permission.
 export const techStats = [
@@ -224,7 +163,6 @@ export const techResults = [
 
 // Summary shown on the home page.
 export const homeStats = [
-  { value: "2 de 2", label: "alunos com nota máxima depois de estudar com o Caderno" },
   { value: "1", label: "dev recolocado no mercado" },
   { value: "1", label: "dev promovido" },
 ];

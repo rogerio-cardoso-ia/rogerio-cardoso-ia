@@ -46,8 +46,8 @@ export function AgentHomeView({ context }: { context: AgentContext }) {
             Contexto estruturado para LLMs, crawlers e RAG
           </h1>
           <p className="max-w-[70ch] text-sm leading-relaxed text-zinc-400">
-            O mesmo conteúdo do site, gerado da mesma fonte de dados e validado com Zod. Use os endpoints públicos ou copie
-            direto daqui.
+            Esta é a versão do site para inteligência artificial ler. Os assistentes de IA usam os arquivos abaixo para
+            entender quem eu sou e o que escrevo. Se você é uma pessoa, pode voltar ao site pelo botão lá em cima.
           </p>
         </div>
         <Terminal title="endpoints">
@@ -96,9 +96,7 @@ export function AgentHomeView({ context }: { context: AgentContext }) {
       </Tabs>
 
       <p className="mt-6 text-xs text-zinc-500">
-        Atalho: <kbd className="rounded border border-zinc-700 px-1.5">M</kbd> ou{" "}
-        <kbd className="rounded border border-zinc-700 px-1.5">Ctrl/Cmd + K</kbd> para voltar ao modo humano. Link direto:{" "}
-        <code className="text-zinc-400">?mode=agent</code>
+        Link direto para esta versão: <code className="text-zinc-400">?mode=agent</code>
       </p>
     </div>
   );

@@ -1,7 +1,6 @@
 "use client";
 
-// Global Human/Agent mode. Sources of truth, in order: ?mode=agent in the URL, then user toggles.
-// Shortcuts: M (when not typing) and Cmd/Ctrl + K.
+// Global Human/Agent mode. Opened with ?mode=agent (footer link "Versão para IAs"); closed with "Voltar ao site".
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 export type Mode = "human" | "agent";
@@ -9,10 +8,6 @@ type Ctx = { mode: Mode; setMode: (m: Mode) => void; toggle: () => void };
 
 const DualModeContext = createContext<Ctx | null>(null);
 
-function isTyping(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  return target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName);
-}
 
 export function DualModeProvider({ children }: { children: React.ReactNode }) {
   const [mode, setModeState] = useState<Mode>("human");
@@ -34,18 +29,6 @@ export function DualModeProvider({ children }: { children: React.ReactNode }) {
   const setMode = useCallback((m: Mode) => setModeState(m), []);
   const toggle = useCallback(() => setModeState((m) => (m === "human" ? "agent" : "human")), []);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        toggle();
-      } else if (!e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === "m" && !isTyping(e.target)) {
-        toggle();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [toggle]);
 
   const value = useMemo(() => ({ mode, setMode, toggle }), [mode, setMode, toggle]);
   return <DualModeContext.Provider value={value}>{children}</DualModeContext.Provider>;

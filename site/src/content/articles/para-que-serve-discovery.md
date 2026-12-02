@@ -4,7 +4,7 @@ description: "Discovery não é uma fase antes do projeto nem um documento bonit
 date: "2026-12-02"
 cover: "construir ou não?"
 tags: ["Carreira", "IA"]
-audience: ["pm"]
+audience: ["negocio"]
 readingTime: 4
 category: "Tecnologia"
 series: "Fundamentos"
