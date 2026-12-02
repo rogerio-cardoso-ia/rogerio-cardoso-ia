@@ -20,7 +20,7 @@ export const author = {
     "Especialização em Inteligência Artificial (FIAP)",
   ],
   summary:
-    "Ajuda devs a entrar e crescer em tecnologia, e PMs e POs a entender engenharia e IA sem programar. Escreve artigos curtos sobre arquitetura, IA em produção, produto e carreira.",
+    "Ajuda devs e PMs com estrada a se atualizar em arquitetura moderna e IA sem recomeçar do zero. Escreve artigos curtos sobre arquitetura, IA em produção, produto e carreira.",
 };
 
 // Bento cards on the home page.
@@ -32,9 +32,9 @@ export const bentoTracks = {
     topics: ["Legado x modernização", "Guardrails", "RAG", "Avaliação determinística"],
   },
   product: {
-    kicker: "Trilha PMs & POs",
+    kicker: "Trilha PMs",
     title: "Decidir sem precisar codar",
-    text: "Para PMs e POs com estrada: decisões técnicas e o que está por trás de um produto com IA.",
+    text: "Para PMs com estrada (que muitas vezes também fazem o papel de PO): decisões técnicas e o que está por trás de um produto com IA.",
     topics: ["Custo de LLMs", "Latência", "APIs", "Ciclo de vida de software"],
   },
 };
@@ -152,13 +152,13 @@ export const devTracks = [
     id: "po-ao-product-builder",
     audience: "pm" as const,
     level: "experiente" as const,
-    title: "Do PO ao product builder",
-    text: "Para PMs e POs com estrada: entender engenharia, prototipar com IA e conversar de igual com o time, sem virar programador.",
+    title: "De PM a product builder",
+    text: "Para PMs com estrada, que muitas vezes também fazem o papel de PO: entender engenharia, prototipar com IA e conversar de igual com o time, sem virar programador.",
     topics: [
-      "Do PO ao product builder: o que muda e como se preparar",
+      "De PM a product builder: o que muda e como se preparar",
       "PM e PO: qual a diferença?",
       "Discovery: para que serve, de verdade",
-      "Event Storming explicado para PM e PO",
+      "Event Storming explicado para PMs",
       "O que é uma API, explicado sem código",
       "IA no produto: quando faz sentido e quanto custa",
     ],

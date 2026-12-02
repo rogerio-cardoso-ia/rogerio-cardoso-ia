@@ -10,7 +10,7 @@ category: "Tecnologia"
 series: "Fundamentos"
 ---
 
-Todo PM e todo PO já ouviu: "antes de desenvolver, vamos fazer um discovery". Muitas vezes isso vira duas semanas de reunião, um documento grande e, no fim, o time constrói o que já ia construir.
+Todo PM já ouviu: "antes de desenvolver, vamos fazer um discovery". Muitas vezes isso vira duas semanas de reunião, um documento grande e, no fim, o time constrói o que já ia construir.
 
 Isso não é discovery. É burocracia com nome bonito.
 
@@ -31,7 +31,7 @@ Uma forma muito usada de organizar o discovery é olhar para quatro riscos de qu
 
 Uma boa ideia precisa passar pelos quatro. Discovery é descobrir qual deles pode derrubar a sua ideia, e testar esse primeiro.
 
-## O que o PM e o PO fazem nisso
+## O que o PM faz nisso
 
 Você não precisa saber programar. Precisa:
 

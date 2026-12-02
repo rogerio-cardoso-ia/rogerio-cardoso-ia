@@ -46,12 +46,12 @@ export function HumanHomeView() {
         <div className="flex flex-col gap-6">
           <p className="font-hand text-3xl font-bold leading-none text-royal">Oi, eu sou o Rogério.</p>
           <h1 className="text-[clamp(38px,5.6vw,64px)] font-extrabold leading-[1.04] tracking-tight text-navy text-balance">
-            Te ajudo a entrar e crescer em tecnologia.
+            A tecnologia mudou. Sua experiência continua valendo.
           </h1>
           <p className="max-w-[60ch] text-lg leading-relaxed text-slate-600">
-            Para devs com estrada que querem se atualizar sem jogar fora o que já sabem, para PMs e POs que precisam
-            entender engenharia e IA sem programar, e para quem está chegando agora. Conteúdo direto, de um engenheiro de
-            computação que constrói sistemas há mais de 10 anos.
+            Para devs e PMs com estrada, que conhecem sistemas antigos por dentro e querem se atualizar em arquitetura
+            moderna e IA sem recomeçar do zero. Conteúdo direto, de um engenheiro de computação que constrói sistemas há
+            mais de 10 anos.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link

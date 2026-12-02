@@ -1,5 +1,5 @@
 ---
-title: "Event Storming explicado para PM e PO"
+title: "Event Storming explicado para PMs"
 description: "Uma parede, post-its laranja e as pessoas certas na sala. Como o Event Storming faz negócio e engenharia enxergarem o mesmo processo."
 date: "2026-12-02"
 cover: "Pedido realizado"
@@ -43,7 +43,7 @@ Você não precisa decorar tudo. Para começar, quatro bastam:
 - **Amarelo pequeno:** quem fez a ação. "Cliente", "restaurante".
 - **Vermelho ou rosa:** dúvida, conflito ou problema. "E se o pagamento falhar?"
 
-## Por que isso importa para PM e PO
+## Por que isso importa para o PM
 
 - **Todo mundo vê o mesmo processo.** Acabou a versão de cada um.
 - **Os buracos aparecem cedo.** Os post-its vermelhos são a sua lista de perguntas para o discovery.

@@ -14,7 +14,7 @@ export type AgentContext = {
 };
 
 const articleUrl = (a: ArticleMeta) => `${siteUrl}/artigos/${a.slug}/`;
-const audienceLabel: Record<string, string> = { dev: "devs", pm: "PMs e POs", familia: "famílias e alunos" };
+const audienceLabel: Record<string, string> = { dev: "devs", pm: "PMs", familia: "famílias e alunos" };
 const levelLabel: Record<string, string> = { experiente: "quem já tem experiência", comecando: "quem está começando" };
 
 /* ---------- llms.txt (https://llmstxt.org) ---------- */

@@ -1,6 +1,6 @@
 ---
 title: "O que é uma API, explicado sem código"
-description: "Para PMs, POs e quem trabalha perto de engenharia: o que é uma API, por que ela trava tanta coisa e quais perguntas fazer ao time."
+description: "Para PMs e quem trabalha perto de engenharia: o que é uma API, por que ela trava tanta coisa e quais perguntas fazer ao time."
 date: "2026-12-02"
 cover: "API = garçom"
 tags: ["Engenharia"]

@@ -8,12 +8,12 @@ import { ArticleCards } from "@/components/ArticleCards";
 export const metadata: Metadata = {
   title: "Reforço em tecnologia",
   description:
-    "Para devs, PMs e POs: como entrar no mercado de tecnologia, ganhar segurança no trabalho e entender engenharia e IA sem precisar programar.",
+    "Para devs e PMs com estrada: legado, arquitetura moderna e IA, sem recomeçar do zero. E uma trilha de apoio para quem está chegando.",
 };
 
 const levels = [
-  { id: "experiente", title: "Para quem já tem estrada", text: "Você conhece o sistema antigo por dentro. Aqui é atualizar, não recomeçar." },
-  { id: "comecando", title: "Para quem está começando", text: "Primeiro emprego, mudança de área ou estudando por conta." },
+  { id: "experiente", title: "Trilhas principais", text: "Para devs e PMs que já trabalham com tecnologia há anos." },
+  { id: "comecando", title: "Começando agora?", text: "Primeiro emprego, mudança de área ou estudando por conta. Tem uma trilha de apoio para você também." },
 ] as const;
 
 export default function Tecnologia() {
@@ -25,10 +25,11 @@ export default function Tecnologia() {
         <section className="wrap section">
           <div className="stack intro" style={{ maxWidth: 760 }}>
             <p className="eyebrow">Trilhas</p>
-            <h1>Para quem já tem estrada. E para quem está chegando.</h1>
+            <h1>Para quem já tem estrada.</h1>
             <p className="lead">
-              O foco principal é quem já trabalha com sistemas e fluxos antigos e precisa se atualizar: devs, PMs e POs. Quem
-              está começando tem uma trilha própria. Tudo vem de mais de 10 anos construindo sistemas onde erro custa caro.
+              Você conhece o sistema antigo por dentro, e isso vale muito. Aqui é atualizar, não recomeçar: devs e PMs que
+              querem arquitetura moderna e IA sem jogar fora o que já sabem. Tudo vem de mais de 10 anos construindo
+              sistemas onde erro custa caro.
             </p>
           </div>
 
@@ -85,7 +86,7 @@ export default function Tecnologia() {
             <div className="stack intro">
               <h2 id="fundamentos">Fundamentos</h2>
               <p className="lead">
-                O porquê das práticas que todo PM, PO e dev encontra no trabalho. Comece por aqui.
+                O porquê das práticas que todo PM e dev encontra no trabalho. Comece por aqui.
               </p>
             </div>
             <ArticleCards articles={fundamentals} />

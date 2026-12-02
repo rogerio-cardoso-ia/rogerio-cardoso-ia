@@ -1,15 +1,15 @@
 ---
-title: "Do PO ao product builder: o que muda e como se preparar"
-description: "A IA não vai acabar com PM e PO, mas está mudando o que se espera deles. Quem só coordena fica exposto. Quem entende engenharia e constrói, cresce."
+title: "De PM a product builder: o que muda e como se preparar"
+description: "A IA não vai acabar com o PM, mas está mudando o que se espera dele. Quem só coordena fica exposto. Quem entende engenharia e constrói, cresce."
 date: "2026-12-02"
-cover: "PO → builder"
+cover: "PM → builder"
 tags: ["Carreira", "IA"]
 audience: ["pm"]
 readingTime: 4
 category: "Tecnologia"
 ---
 
-Toda semana alguém me pergunta: "com a IA, PM e PO vão ser substituídos?"
+Toda semana alguém me pergunta: "com a IA, o PM vai ser substituído?"
 
 A resposta curta é não. A resposta honesta é: **o cargo está mudando, e rápido.** Quem entender a mudança cedo sai na frente.
 
@@ -25,7 +25,7 @@ Os dois lados estão indo para o mesmo lugar: **perto do cliente e capaz de cons
 
 ## Quem fica exposto
 
-O PM ou PO cuja rotina é principalmente:
+O PM cuja rotina é principalmente:
 
 - Escrever requisito e repassar para o time.
 - Organizar reunião e cobrar prazo.
@@ -64,7 +64,7 @@ Não é virar programador. É deixar de depender de outra pessoa para tirar uma 
 
 ## Resumo
 
-- PM e PO não vão sumir, mas o papel de só coordenar está encolhendo.
+- O PM não vai sumir, mas o papel de só coordenar está encolhendo.
 - O mercado está pedindo product builders: critério de produto mais fluência técnica.
 - Não precisa programar. Precisa prototipar, entender engenharia e ser dono de resultado.
 - Comece pequeno: um protótipo por semana já muda a conversa com o time.

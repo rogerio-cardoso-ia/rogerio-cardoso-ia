@@ -10,7 +10,7 @@ const dir = path.join(process.cwd(), "src/content/articles");
 export type ArticleMeta = ArticleFrontmatter & { slug: string };
 export type TocItem = { id: string; text: string };
 
-// Category used for posts aimed at devs, PMs and POs. Everything else is for families and students.
+// Category used for posts aimed at devs and PMs. Everything else is for families and students.
 export const DEV_CATEGORY = "Tecnologia";
 
 function parseValue(raw: string): unknown {
