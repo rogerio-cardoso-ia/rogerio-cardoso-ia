@@ -1,0 +1,39 @@
+# AGENTS.md
+
+Rules for any AI agent working in this repository.
+
+## Context
+
+- Public repository: GitHub profile README (`README.md`) plus the personal website (`site/`).
+- Everything in this repo is public. Treat every file, commit message and timestamp as visible to anyone.
+
+## Hard rules
+
+1. Never add employer names, internal system names, client names, internal domains, screenshots, logs or real data.
+2. Never commit secrets. The deny-list lives only in the `PUBLIC_DENYLIST` secret and in `~/.config/public-denylist.txt`.
+3. Agents open pull requests. Merge and deploy happen only after the owner reviews.
+4. Commits are authored by the owner only, with no AI co-author lines.
+5. Code, file names and docs in English. User-facing copy on the site in Brazilian Portuguese.
+
+## Site
+
+- Next.js with static export (`output: 'export'`), deployed to Cloudflare Workers static assets from `site/` (see `site/wrangler.jsonc`).
+- Copy lives in `site/src/content/`. Change content there, not inside components.
+- No backend, no tracking, no cookies.
+- Every page must work at 390px, 768px and 1440px wide, with visible keyboard focus.
+
+## Commands
+
+```sh
+cd site
+npm ci
+npm run dev     # local preview
+npm run build   # static export to site/out
+```
+
+## Dual mode (human and agent)
+
+- One source of truth: `site/src/content/registry.ts` (validated with Zod from `site/src/lib/schemas.ts`) plus `site/src/content/articles/*.md`.
+- Machine views generated at build time: `/llms.txt`, `/llms-full.txt`, `/.well-known/agent.json`, and the Agent view (`M`, `Ctrl/Cmd + K` or `?mode=agent`).
+- When content changes, follow `.claude/skills/sync-dual-mode/SKILL.md`.
+- MCP servers for UI components: `.mcp.json` (shadcn and Magic UI). Components are owned in `site/src/components/ui` and `site/src/components/magicui`.

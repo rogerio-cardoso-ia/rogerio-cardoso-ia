@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers with static assets: serves the Next.js static export in ./out.
+  // Static requests are free and unmetered. No Worker script is needed.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rogerio-cardoso-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

@@ -1,0 +1,24 @@
+name: public-guard
+on: [push, pull_request]
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Secret scan (gitleaks, redacted)
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest \
+            detect --source /repo --redact --no-banner
+      - name: Deny-list scan (terms never printed)
+        env:
+          DENYLIST: ${{ secrets.PUBLIC_DENYLIST }}
+        run: |
+          if [ -z "$DENYLIST" ]; then echo "PUBLIC_DENYLIST secret missing"; exit 1; fi
+          printf '%s\n' "$DENYLIST" | grep -v '^[[:space:]]*$' > /tmp/deny.txt
+          if git log -p --all | grep -i -F -q -f /tmp/deny.txt; then
+            echo "Blocked term found in history. Check locally with the pre-commit script."
+            exit 1
+          fi
+          echo "Clean."
