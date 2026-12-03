@@ -182,6 +182,23 @@ export const ecosystemPage = {
   loop: "E volta para o começo: o que você aprendeu vira o próximo discovery.",
   clickTitle: "Um clique, do começo ao fim",
   clickText: "Agora o sistema está no ar. Veja o que acontece quando alguém toca em Finalizar compra, e troque de cenário para ver o que dá errado e como cada peça segura.",
+  // The same click before the cloud: who lived it recognizes it, who started later sees why the new flow exists.
+  before: {
+    title: "E como era antes?",
+    text: "Se você começou com servidor no CPD, vai se reconhecer aqui. Se começou na nuvem, é daqui que vem cada peça do fluxo de hoje.",
+    beforeLabel: "Antes",
+    nowLabel: "Agora",
+    rows: [
+      { piece: "Onde o sistema roda", before: "Uma sala de infra com servidores físicos ligados 24 horas, ar-condicionado e nobreak", now: "Pods na nuvem, que sobem e descem sozinhos, pagando pelo uso" },
+      { piece: "Como o clique chega", before: "O endereço apontava direto para um servidor da sala, sem plano B", now: "DNS e CDN perto do cliente, com mais de um caminho" },
+      { piece: "Pico de acesso", before: "Comprar servidor levava semanas, e a Black Friday derrubava o site", now: "O load balancer divide a carga e novos pods sobem em minutos" },
+      { piece: "O sistema", before: "Um sistema só fazia tudo: tela, regra e banco no mesmo pacote", now: "BFF e serviços pequenos, cada um com um papel" },
+      { piece: "Subir versão", before: "Chamado para a infra, janela de madrugada e arquivos copiados na mão para o servidor", now: "Pipeline: o código entra, os testes rodam e o deploy é automático" },
+      { piece: "Avisar outros sistemas", before: "Arquivo gerado à noite e processado no dia seguinte", now: "Fila de eventos, na hora" },
+      { piece: "Quando dá errado", before: "Alguém entrava no servidor para abrir o log, depois que o cliente reclamava", now: "Logs, métricas e alertas avisam antes do cliente" },
+    ],
+    unchanged: "O que não mudou: o cliente só quer clicar e ver o pedido feito.",
+  },
   piecesTitle: "Cada peça, um artigo",
   pieces: [
     { name: "DNS e CDN", topic: "DNS e CDN: como o clique acha o servidor" },

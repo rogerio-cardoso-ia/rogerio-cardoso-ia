@@ -72,6 +72,23 @@ export default function Ecossistema() {
           </ul>
         </div>
       </section>
+
+      <section className="stack" style={{ marginTop: 64 }} aria-labelledby="antes">
+        <div style={{ maxWidth: 760 }}>
+          <h2 id="antes">{copy.before.title}</h2>
+          <p className="lead" style={{ marginTop: 12 }}>{copy.before.text}</p>
+        </div>
+        <ul className="then-now">
+          {copy.before.rows.map((r) => (
+            <li key={r.piece}>
+              <h3>{r.piece}</h3>
+              <div className="then"><span>{copy.before.beforeLabel}</span><p>{r.before}</p></div>
+              <div className="now"><span>{copy.before.nowLabel}</span><p>{r.now}</p></div>
+            </li>
+          ))}
+        </ul>
+        <p className="then-now-note">{copy.before.unchanged}</p>
+      </section>
     </main>
   );
 }

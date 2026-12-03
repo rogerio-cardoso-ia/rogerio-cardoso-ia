@@ -2,7 +2,7 @@
 // Used by the Agent view and by the routes /llms.txt, /llms-full.txt and /.well-known/agent.json.
 // Server-only: reads articles from disk at build time.
 import { z } from "zod";
-import { author, contact, credentials, devTracks, siteUrl } from "@/content/registry";
+import { author, contact, credentials, devTracks, ecosystemPage, siteUrl } from "@/content/registry";
 import { type ArticleMeta, getArticleMarkdown, listArticles } from "@/lib/articles";
 import { getEcosystem } from "@/lib/ecosystem";
 import { Audience, AuthorSchema, TrackSchema } from "@/lib/schemas";
@@ -49,6 +49,11 @@ export function buildLlmsTxt(): string {
     `${eco.text} Página: ${siteUrl}/ecossistema/ (inclui a simulação de um clique em Finalizar compra).`,
     "",
     ...eco.stages.map((s, i) => `${i + 1}. ${s.title} (${s.question}): ${s.topics.map((t) => (t.article ? `[${t.title}](${articleUrl(t.article)})` : `${t.title} (em breve)`)).join("; ")}`),
+    "",
+    `### ${ecosystemPage.before.title}`,
+    "",
+    ...ecosystemPage.before.rows.map((r) => `- ${r.piece}. Antes: ${r.before}. Agora: ${r.now}.`),
+    `- ${ecosystemPage.before.unchanged}`,
     "",
     "## Artigos",
     "",

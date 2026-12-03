@@ -557,3 +557,19 @@ html { scroll-padding-top: 88px; }
 .eco-pieces li b { display: block; color: var(--ink); }
 .eco-pieces li a, .eco-pieces li span { font-size: 14px; }
 .eco-pieces li span { color: var(--ink-3); }
+
+/* Ecosystem: the same click before the cloud (then) and today (now) */
+.then-now { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; }
+.then-now > li { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 16px; border: 2px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.then-now h3 { font-size: 18px; margin: 0; }
+.then-now .then, .then-now .now { display: grid; gap: 4px; padding: 12px 14px; border-radius: 12px; }
+.then-now .then { background: #f1f5f9; border: 2px dashed #cbd5e1; color: var(--ink-3); }
+.then-now .now { background: var(--blue-soft); border: 2px solid var(--accent); color: var(--ink); }
+.then-now span { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.then-now .now span { color: var(--accent); }
+.then-now p { margin: 0; font-size: 16px; line-height: 1.4; }
+.then-now-note { margin: 8px 0 0; padding: 14px 16px; border-left: 4px solid var(--orange); background: var(--orange-soft); border-radius: 8px; font-weight: 700; color: var(--ink); }
+@media (min-width: 768px) {
+  .then-now > li { grid-template-columns: 200px 1fr 1fr; align-items: stretch; }
+  .then-now h3 { align-self: center; }
+}
