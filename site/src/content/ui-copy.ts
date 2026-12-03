@@ -9,6 +9,9 @@ export const ui = {
   skip: { pt: "Pular para o conteúdo", en: "Skip to content" },
   homeAria: { pt: "Rogério Cardoso, início", en: "Rogério Cardoso, home" },
   menu: { pt: "Menu", en: "Menu" },
+  openMenu: { pt: "Abrir menu", en: "Open menu" },
+  closeMenu: { pt: "Fechar menu", en: "Close menu" },
+  talkCareer: { pt: "Conversar sobre carreira", en: "Talk about your career" },
   nav: { pt: "Navegação", en: "Navigation" },
   navDesc: { pt: "Links principais do site", en: "Main site links" },
   youAreIn: { pt: "Você está em", en: "You are in" },
@@ -38,33 +41,66 @@ export const ui = {
   soon: { pt: "em breve", en: "soon" },
   footerLicense: { pt: "Textos sob CC BY-NC 4.0.", en: "Texts under CC BY-NC 4.0." },
   agentVersion: { pt: "Versão para IAs", en: "Version for AIs" },
+  agentHint: { pt: "o site resumido em texto para assistentes de IA", en: "the site summed up in plain text for AI assistants" },
   sendEmail: { pt: "Enviar e-mail", en: "Send an email" },
   whatsapp: { pt: "Chamar no WhatsApp", en: "Message me on WhatsApp" },
   linkedin: { pt: "Falar comigo no LinkedIn", en: "Talk to me on LinkedIn" },
   contactTitle: { pt: "Tem uma dúvida de carreira?", en: "Got a career question?" },
   contactText: { pt: "Me manda. As perguntas que mais aparecem viram os próximos artigos.", en: "Send it over. The questions that come up most become the next articles." },
+  contactPick: { pt: "Escolha o assunto. Eu copio a mensagem para você colar.", en: "Pick the topic. I'll copy the message for you to paste." },
+  copied: { pt: "Mensagem copiada. Agora é só colar.", en: "Message copied. Just paste it." },
   filterAll: { pt: "Todos", en: "All" },
   filterAria: { pt: "Filtrar artigos por público", en: "Filter articles by audience" },
   articlesLead: { pt: "Leituras curtas, com o meu pitaco e as referências no fim.", en: "Short reads, with my take and the references at the end." },
 } satisfies Record<string, L>;
 
 export const homeCopy = {
-  title: { pt: "A tecnologia muda toda hora. Quem tem estrada aprende mais rápido.", en: "Technology changes all the time. Experience helps you learn it faster." },
+  badge: { pt: "Missão: ajudar devs e PMs a passar pelo layoff", en: "Mission: helping devs and PMs get through layoffs" },
+  title: { pt: "Do código legado à IA: não deixe o mercado te deixar para trás.", en: "From legacy code to AI: don't let the market leave you behind." },
   lead: {
-    pt: "Para quem conhece sistemas antigos por dentro e quer se atualizar em arquitetura moderna e IA sem recomeçar do zero. Escolha o seu lado:",
-    en: "For people who know legacy systems inside out and want to catch up on modern architecture and AI without starting from scratch. Pick your side:",
+    pt: "Ajudo profissionais experientes a se atualizar sem recomeçar do zero, e apoio quem passou por um layoff a voltar ao mercado. Sem fórmula mágica, só engenharia de verdade.",
+    en: "I help experienced professionals catch up without starting from scratch, and I support people coming back to the market after a layoff. No magic formula, just real engineering.",
   },
-  resultsTitle: { pt: "Resultados reais", en: "Real results" },
-  resultsText: { pt: "Pessoas que eu acompanhei de perto. E contando.", en: "People I mentored closely. And counting." },
+  ctaChoose: { pt: "Escolher minha trilha", en: "Choose my track" },
+  ctaLayoff: { pt: "Preciso de ajuda pós-layoff", en: "I need help after a layoff" },
+  impactTitle: { pt: "Movimento na prática", en: "The movement in practice" },
+  impactText: {
+    pt: "Minha meta pessoal é usar minha rede e minha experiência para destravar carreiras reais. O placar é público.",
+    en: "My personal goal is to use my network and experience to unlock real careers. The score is public.",
+  },
+  placementTitle: { pt: "Recolocação no mercado", en: "Back into the market" },
+  placementText: {
+    pt: "Acompanhamento 1:1 de currículo, arquitetura, portfólio e preparação técnica para entrevistas.",
+    en: "One-on-one help with résumé, architecture, portfolio and technical interview prep.",
+  },
+  placed: { pt: "pessoas recolocadas", en: "people placed" },
+  goalFor: { pt: "Meta", en: "Goal for" },
+  refer: { pt: "Conhece alguém que passou por um layoff? Me indica", en: "Know someone hit by a layoff? Send them my way" },
+  promoTitle: { pt: "Aceleração e promoções", en: "Growth and promotions" },
+  promoText: {
+    pt: "Mentoria prática para quem já está no mercado, mas travou na transição do legado para sistemas modernos e IA.",
+    en: "Hands-on mentoring for people already working who got stuck moving from legacy to modern systems and AI.",
+  },
+  promoted: { pt: "dev promovido", en: "dev promoted" },
   resultsLink: { pt: "Ver os detalhes", en: "See the details" },
   aboutTitle: { pt: "De VB6 a inteligência artificial", en: "From VB6 to artificial intelligence" },
   about: {
     pt: "Sou engenheiro de computação e trabalho com software em São Paulo há mais de 10 anos, construindo sistemas para o mercado financeiro. Comecei no VB6, passei por .NET e Java e hoje trabalho com Python e IA. Precisei me reinventar várias vezes. É esse caminho que eu quero encurtar para você.",
     en: "I'm a computer engineer who has been building software in São Paulo for more than 10 years, mostly systems for the financial market. I started with VB6, went through .NET and Java, and today I work with Python and AI. I had to reinvent myself several times. That is the path I want to shorten for you.",
   },
+  badgeYears: { pt: "+10 anos no mercado financeiro (SP)", en: "10+ years in the financial market (São Paulo)" },
+  badgeStack: { pt: "VB6 → .NET e Java → Python e IA", en: "VB6 → .NET and Java → Python and AI" },
+  badgeStudy: { pt: "Eng. de Computação · MBA USP · IA na FIAP", en: "Computer Eng. · MBA USP · AI at FIAP" },
   codeOn: { pt: "Código e projetos no", en: "Code and projects on" },
   newsOn: { pt: "Novidades no", en: "News on" },
 } satisfies Record<string, L>;
+
+// Quick topics in the contact band: one tap copies a ready message.
+export const contactTopics: L[] = [
+  { pt: "Fui afetado por um layoff e preciso de direção", en: "I was hit by a layoff and need direction" },
+  { pt: "Quero migrar de stack ou aprender IA na prática", en: "I want to switch stacks or learn AI hands-on" },
+  { pt: "Sou recrutador e tenho vagas para indicar", en: "I'm a recruiter with openings to share" },
+];
 
 export const hubCopy = {
   onThisPage: { pt: "Nesta página", en: "On this page" },
@@ -87,14 +123,14 @@ export const contextsEn = {
     label: "Engineering",
     kicker: "I'm in engineering",
     title: "Engineering that survives production",
-    text: "For devs who know legacy systems inside out: legacy, modern architecture and AI in production, without throwing away what you already know.",
+    text: "For devs who know legacy systems inside out and want to master modern architecture, microservices and applied AI without throwing away their experience.",
     topics: ["Legacy vs modernization", "BFF and microservices", "AI with rules", "From commit to live"],
   },
   negocio: {
     label: "Business",
     kicker: "I'm in business",
     title: "Decide without having to code",
-    text: "For PMs, managers and whoever decides the product: understand engineering, prototype with AI and talk to the team as an equal.",
+    text: "For PMs, managers and leaders who need to understand the engineering behind the product, prototype fast with AI and speak the team's language.",
     topics: ["Discovery", "APIs without code", "Event Storming", "AI in the product"],
   },
 };

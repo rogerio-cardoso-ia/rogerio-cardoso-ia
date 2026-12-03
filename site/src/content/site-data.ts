@@ -30,14 +30,14 @@ export const contexts = {
     label: "Engenharia",
     kicker: "Sou de engenharia",
     title: "Engenharia que aguenta produção",
-    text: "Para devs que conhecem sistemas antigos por dentro: legado, arquitetura moderna e IA em produção, sem jogar fora o que você já sabe.",
+    text: "Para devs que conhecem sistemas antigos por dentro e querem dominar arquitetura moderna, microsserviços e IA aplicada sem jogar fora a bagagem.",
     topics: ["Legado x modernização", "BFF e microsserviços", "IA com regras", "Do commit ao ar"],
   },
   negocio: {
     label: "Negócio",
     kicker: "Sou de negócio",
     title: "Decidir sem precisar codar",
-    text: "Para PMs, gestores e quem decide o produto: entender a engenharia, prototipar com IA e conversar de igual com o time.",
+    text: "Para PMs, gestores e líderes que precisam entender a engenharia por trás do produto, prototipar rápido com IA e falar a mesma língua do time.",
     topics: ["Discovery", "APIs sem código", "Event Storming", "IA no produto"],
   },
 };
@@ -310,6 +310,9 @@ export const techStats = [
   { value: "1", label: "dev recolocado no mercado" },
   { value: "1", label: "dev promovido" },
 ];
+
+// Public goal shown on the home ("Movimento na prática"). The current count comes from techStats above.
+export const impactGoal = { year: "2027", placementTarget: 15 };
 
 export const techResults = [
   {

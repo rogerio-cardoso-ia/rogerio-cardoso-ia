@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Menu, MessageCircle } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -12,6 +13,7 @@ import { T } from "@/components/T";
 import { useLang } from "@/components/useLang";
 import { pick, type L } from "@/lib/i18n";
 import { ui } from "@/content/ui-copy";
+import { primaryContact } from "@/content/registry";
 
 type NavLink = { href: string; label: L };
 
@@ -107,7 +109,7 @@ export function Header() {
         <span className="flex-1" aria-hidden="true" />
 
         <div className="flex items-center gap-1 sm:gap-3">
-          <SocialLinks className={agent ? "text-zinc-100" : "text-navy"} />
+          <SocialLinks className={cn("hidden sm:flex", agent ? "text-zinc-100" : "text-navy")} />
           {!agent && <LangSwitch className="text-navy" />}
           {agent && (
             <button
@@ -120,14 +122,15 @@ export function Header() {
           )}
           <Sheet>
             <SheetTrigger
+              aria-label={pick(ui.openMenu, lang)}
               className={cn(
-                "min-h-11 rounded-xl border-2 px-4 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-                agent ? "border-zinc-600 font-mono text-zinc-100 hover:bg-zinc-800" : "border-navy text-navy hover:bg-slate-100",
+                "grid size-11 place-items-center rounded-xl transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                agent ? "text-zinc-100 hover:bg-zinc-800" : "text-navy hover:bg-slate-100",
               )}
             >
-              <T t={ui.menu} />
+              <Menu className="size-6" strokeWidth={1.75} aria-hidden="true" />
             </SheetTrigger>
-            <SheetContent aria-describedby="menu-desc">
+            <SheetContent aria-describedby="menu-desc" closeLabel={pick(ui.closeMenu, lang)}>
               <SheetTitle className="text-xl font-extrabold text-navy"><T t={ui.nav} /></SheetTitle>
               <SheetDescription id="menu-desc" className="sr-only"><T t={ui.navDesc} /></SheetDescription>
               {ctx && <p className="px-3 pt-2 text-sm font-semibold text-slate-500"><T t={ui.youAreIn} /> <T t={contextLabelL[ctx]} /></p>}
@@ -138,6 +141,18 @@ export function Header() {
               <nav aria-label="Mais" className="flex flex-col">
                 {links.more.map(item)}
               </nav>
+              <div className="mt-auto flex flex-col gap-3 pt-4">
+                <a
+                  href={primaryContact.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary w-full active:scale-[0.98]"
+                >
+                  <MessageCircle className="size-5" strokeWidth={1.75} aria-hidden="true" />
+                  <T t={ui.talkCareer} />
+                </a>
+                <SocialLinks className="justify-center text-navy" />
+              </div>
             </SheetContent>
           </Sheet>
         </div>
