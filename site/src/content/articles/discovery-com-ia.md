@@ -9,6 +9,7 @@ readingTime: 4
 category: "Tecnologia"
 diagram: "discovery-com-ia.svg"
 summary: ["O discovery tradicional era trabalhoso: semanas de reunião, atas e planilhas até alguém escrever os requisitos.", "Com IA, você dá o contexto e ela entrevista você, puxando as perguntas que faltavam, os riscos e um protótipo no mesmo dia.", "O que não muda: a IA não é o seu cliente. Valide com pessoas de verdade antes de decidir construir."]
+take: "Com IA ficou muito mais fácil: você conversa por prompt e o discovery anda em horas."
 ---
 
 Quem já participou de um discovery do jeito antigo conhece o roteiro: uma série de reuniões, uma ata por reunião, uma planilha de requisitos que ninguém atualiza e, semanas depois, um documento grande que pouca gente lê.
