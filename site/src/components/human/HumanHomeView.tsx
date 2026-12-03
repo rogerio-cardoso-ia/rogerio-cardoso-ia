@@ -1,8 +1,7 @@
-import Link from "next/link";
-import { ArrowDown, ArrowRight, Building2, GraduationCap, HeartHandshake, Repeat, Rocket, Users } from "lucide-react";
+import { ArrowDown, ArrowRight, Building2, GraduationCap, HeartHandshake, Repeat, Rocket } from "lucide-react";
 import { ChoiceCards } from "@/components/ChoiceCards";
 import { ContactBand } from "@/components/ContactBand";
-import { contact, impactGoal, photo, techResults, techStats } from "@/content/registry";
+import { contact, impactGoal, photo, techStats } from "@/content/registry";
 import { T } from "@/components/T";
 import { homeCopy, ui } from "@/content/ui-copy";
 
@@ -49,65 +48,40 @@ export function HumanHomeView() {
             </a>
           </div>
         </div>
-        <div id="trilhas" className="scroll-mt-24">
-          <ChoiceCards />
-        </div>
-      </section>
-
-      {/* Impact: public goal instead of two lonely numbers */}
-      <section className="border-y border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-[1180px] flex-col gap-8 px-5 py-12 sm:px-6 md:py-16">
-          <div className="flex max-w-[720px] flex-col gap-2">
-            <h2 className="text-3xl font-extrabold tracking-tight text-navy"><T t={homeCopy.impactTitle} /></h2>
-            <p className="text-slate-600"><T t={homeCopy.impactText} /></p>
-          </div>
-          <div className="grid gap-4 md:grid-cols-[1.4fr_1fr] md:gap-6">
-            <article className="flex flex-col gap-4 rounded-3xl border-2 border-slate-200 p-6 sm:p-8">
-              <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="grid size-11 place-items-center rounded-2xl bg-terracotta text-navy">
-                  <Users className="size-5" strokeWidth={1.75} />
-                </span>
-                <h3 className="text-xl font-extrabold text-navy"><T t={homeCopy.placementTitle} /></h3>
-              </div>
-              <p className="flex items-baseline gap-2 text-navy">
-                <span className="text-5xl font-extrabold">{placed}</span>
-                <span className="text-lg font-semibold text-slate-500">/ {target}</span>
-                <span className="text-base font-semibold"><T t={homeCopy.placed} /></span>
-              </p>
+        {/* Public goal as post-its, near the top: it is what catches the eye. */}
+        <div className="flex flex-col gap-3">
+          <div className="grid grid-cols-[1.35fr_1fr] gap-3 sm:max-w-[620px] sm:gap-5">
+            <div className="flex -rotate-2 flex-col gap-2 rounded-[4px] bg-terracotta p-4 shadow-lg transition-transform active:scale-95 sm:p-5">
+              <span className="font-hand text-xl font-bold leading-tight text-navy sm:text-2xl"><T t={homeCopy.placementTitle} /></span>
+              <span className="flex items-baseline gap-1 text-navy">
+                <span className="text-5xl font-extrabold leading-none">{placed}</span>
+                <span className="text-lg font-bold">/ {target}</span>
+              </span>
               <div
                 role="progressbar"
                 aria-valuemin={0}
                 aria-valuemax={target}
                 aria-valuenow={placed}
                 aria-label={`${placed} / ${target}`}
-                className="h-3 w-full overflow-hidden rounded-full bg-slate-100"
+                className="h-2.5 w-full overflow-hidden rounded-full bg-navy/15"
               >
-                <div className="h-full rounded-full bg-emerald-500" style={{ width: `${Math.max(progress, 3)}%` }} />
+                <div className="h-full rounded-full bg-navy" style={{ width: `${Math.max(progress, 4)}%` }} />
               </div>
-              <p className="text-sm font-semibold text-slate-500"><T t={homeCopy.goalFor} /> {impactGoal.year}</p>
-              <p className="leading-relaxed text-slate-600"><T t={homeCopy.placementText} /></p>
-              <a href="#contato" className="inline-flex min-h-11 items-center gap-2 font-bold text-royal underline-offset-4 hover:underline">
-                <T t={homeCopy.refer} />
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </a>
-            </article>
-            <article className="flex flex-col gap-4 rounded-3xl border-2 border-slate-200 p-6 sm:p-8">
-              <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="grid size-11 place-items-center rounded-2xl bg-periwinkle text-navy">
-                  <Rocket className="size-5" strokeWidth={1.75} />
-                </span>
-                <h3 className="text-xl font-extrabold text-navy"><T t={homeCopy.promoTitle} /></h3>
-              </div>
-              <p className="flex items-baseline gap-2 text-navy">
-                <span className="text-5xl font-extrabold">+{promoted}</span>
-                <span className="text-base font-semibold"><T t={homeCopy.promoted} /></span>
-              </p>
-              <p className="leading-relaxed text-slate-600"><T t={homeCopy.promoText} /></p>
-              {techResults.length > 0 && (
-                <Link href="/tecnologia/#resultados" className="mt-auto font-bold text-royal underline-offset-4 hover:underline"><T t={homeCopy.resultsLink} /></Link>
-              )}
-            </article>
+              <span className="font-hand text-lg font-bold leading-tight text-navy"><T t={homeCopy.placed} /> · {impactGoal.year}</span>
+            </div>
+            <div className="flex rotate-2 flex-col justify-between gap-2 rounded-[4px] bg-periwinkle p-4 shadow-lg transition-transform active:scale-95 sm:p-5">
+              <Rocket className="size-6 text-navy" strokeWidth={1.75} aria-hidden="true" />
+              <span className="text-5xl font-extrabold leading-none text-navy">+{promoted}</span>
+              <span className="font-hand text-xl font-bold leading-tight text-navy sm:text-2xl"><T t={homeCopy.promoted} /></span>
+            </div>
           </div>
+          <a href="#contato" className="inline-flex min-h-11 w-fit items-center gap-2 font-bold text-royal underline-offset-4 hover:underline">
+            <T t={homeCopy.refer} />
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </a>
+        </div>
+        <div id="trilhas" className="scroll-mt-24">
+          <ChoiceCards />
         </div>
       </section>
 
