@@ -2,6 +2,7 @@
 // re-exports typed values. Human pages, the Agent view and the agent routes all read from here.
 import { SiteDataSchema } from "@/lib/schemas";
 import * as raw from "./site-data";
+import { ui } from "./ui-copy";
 
 // Anything still holding a template placeholder like [CARGO] or [SEU E-MAIL] stays off the public site.
 // Fill it in site-data.ts and it shows up on the next build.
@@ -51,6 +52,6 @@ export { stageLabel, steps, homeStats, ecosystemPage } from "./site-data";
 
 // Main call to action: WhatsApp when filled in, LinkedIn otherwise.
 export const primaryContact = data.contact.whatsapp
-  ? { href: data.contact.whatsapp, label: "Chamar no WhatsApp" }
-  : { href: data.contact.linkedin, label: "Falar comigo no LinkedIn" };
+  ? { href: data.contact.whatsapp, label: ui.whatsapp }
+  : { href: data.contact.linkedin, label: ui.linkedin };
 

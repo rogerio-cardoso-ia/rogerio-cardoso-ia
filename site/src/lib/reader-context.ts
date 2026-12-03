@@ -9,6 +9,10 @@ import { usePathname } from "next/navigation";
 export type ReaderContext = "engenharia" | "negocio";
 
 export const contextLabel: Record<ReaderContext, string> = { engenharia: "Engenharia", negocio: "Negócio" };
+export const contextLabelL: Record<ReaderContext, { pt: string; en: string }> = {
+  engenharia: { pt: "Engenharia", en: "Engineering" },
+  negocio: { pt: "Negócio", en: "Business" },
+};
 export const contextPath = (c: ReaderContext) => `/${c}/`;
 export const otherContext = (c: ReaderContext): ReaderContext => (c === "engenharia" ? "negocio" : "engenharia");
 

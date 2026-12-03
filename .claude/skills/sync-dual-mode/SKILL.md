@@ -33,6 +33,10 @@ take: "..."                     # optional, the author's one-line opinion
 ---
 ```
 
+## English version (required for new articles)
+
+Next to `slug.md`, add `slug.en.md` with the same body in English and this frontmatter (validated by `ArticleTranslationSchema`): `title`, `description`, and when the Portuguese file has them, `cover`, `summary` (3 lines) and `take`. Optional `readingTime`. Date, audience, tags, diagram and interactive come from the Portuguese file. The site shows the version that matches the reader's phone language, with a PT/EN switch in the header. New tracks, stages or interface text need their English side in `src/content/ui-copy.ts`.
+
 ## Journey maps (/engenharia and /negocio)
 
 Main tracks (`level: "experiente"`) list their topics as ordered `branches` in `site-data.ts`; each topic may have a `slug`. The registry derives the flat `topics` list for the agent views. A `slug` that does not match a published article fails the build. When you publish an article that is on a map, add its `slug` there.

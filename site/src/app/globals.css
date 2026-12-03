@@ -512,12 +512,12 @@ html { scroll-padding-top: 88px; }
 .eco-title { margin: 4px 0 18px; font: 800 22px/1.2 var(--font-display); color: var(--ink); }
 .eco-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .eco-steps a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px 0 6px; border: 2px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--ink-3); text-decoration: none; background: var(--paper); }
-.eco-steps a span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--line); color: var(--ink-2); font-size: 12px; }
+.eco-steps a > span:first-child { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--line); color: var(--ink-2); font-size: 12px; }
 .eco-steps a:hover { border-color: var(--ink); color: var(--ink); }
 .eco-steps .is-done a { color: var(--ink-2); border-color: var(--ink-3); }
-.eco-steps .is-done a span { background: var(--ink); color: #fff; }
+.eco-steps .is-done a > span:first-child { background: var(--ink); color: #fff; }
 .eco-steps .is-here a { color: var(--ink); border-color: var(--accent); background: var(--blue-soft); }
-.eco-steps .is-here a span { background: var(--accent); color: #fff; }
+.eco-steps .is-here a > span:first-child { background: var(--accent); color: #fff; }
 .eco-here { margin-top: 16px; padding: 16px; border-radius: 12px; background: var(--bg); border: 2px solid var(--line); }
 .eco-here p { margin: 0 0 10px; font-size: 16px; color: var(--ink-2); }
 .eco-here p b { color: var(--ink); }
@@ -575,4 +575,28 @@ html { scroll-padding-top: 88px; }
 @media (min-width: 768px) {
   .then-now > li { grid-template-columns: 200px 1fr 1fr; align-items: stretch; }
   .then-now h3 { align-self: center; }
+}
+
+/* Language: both versions ship in the HTML; <html data-lang> (set before paint) picks one. See lib/i18n.ts. */
+html[data-lang="en"] [data-l="pt"],
+html:not([data-lang="en"]) [data-l="en"] {
+  display: none !important;
+}
+.lang-note {
+  margin: 0 0 1.25rem;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  color: #475569;
+}
+.lang-tag {
+  margin-left: 0.4rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
 }

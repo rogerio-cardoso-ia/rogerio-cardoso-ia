@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { contact, primaryContact } from "@/content/registry";
+import { T } from "@/components/T";
 
 export const metadata: Metadata = {
   title: "Case: assistente de pedidos para o comércio local",
@@ -90,7 +91,7 @@ export default function CaseAssistente() {
 
           <div className="cta-box">
             <p>Quer algo assim no seu negócio?</p>
-            <a className="btn btn-primary" href={primaryContact.href}>{primaryContact.label}</a>
+            <a className="btn btn-primary" href={primaryContact.href}><T t={primaryContact.label} /></a>
           </div>
         </article>
       </main>

@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { Marked, type Tokens } from "marked";
-import { type Audience, ArticleFrontmatterSchema, type ArticleFrontmatter } from "@/lib/schemas";
+import { type Audience, ArticleFrontmatterSchema, type ArticleFrontmatter, ArticleTranslationSchema, type ArticleTranslation } from "@/lib/schemas";
 
 const dir = path.join(process.cwd(), "src/content/articles");
 const diagramDir = path.join(process.cwd(), "src/content/diagrams");
@@ -13,7 +13,8 @@ export function getDiagram(file: string): string {
   return fs.readFileSync(path.join(diagramDir, file), "utf8").replace(/<\?xml[^>]*>\s*/, "");
 }
 
-export type ArticleMeta = ArticleFrontmatter & { slug: string };
+// `en` is set when the article has an English file (slug.en.md). Without it the article is Portuguese only.
+export type ArticleMeta = ArticleFrontmatter & { slug: string; en?: ArticleTranslation };
 export type TocItem = { id: string; text: string };
 
 // Category used for posts aimed at devs and PMs. Everything else is for families and students.
@@ -26,7 +27,7 @@ function parseValue(raw: string): unknown {
   return v.replace(/^"|"$/g, "");
 }
 
-function parse(file: string): { meta: ArticleMeta; body: string } {
+function readFile(file: string): { fields: Record<string, unknown>; body: string } {
   const raw = fs.readFileSync(path.join(dir, file), "utf8");
   const match = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!match) throw new Error(`Missing frontmatter in ${file}`);
@@ -35,14 +36,33 @@ function parse(file: string): { meta: ArticleMeta; body: string } {
     const i = line.indexOf(":");
     if (i > 0) fields[line.slice(0, i).trim()] = parseValue(line.slice(i + 1));
   }
-  const result = ArticleFrontmatterSchema.safeParse(fields);
-  if (!result.success) {
-    throw new Error(`Invalid frontmatter in ${file}: ${result.error.issues.map((e) => `${e.path.join(".")}: ${e.message}`).join("; ")}`);
-  }
-  return { meta: { ...result.data, slug: file.replace(/\.md$/, "") }, body: match[2] };
+  return { fields, body: match[2] };
 }
 
-const files = () => fs.readdirSync(dir).filter((f) => f.endsWith(".md") && !f.startsWith("_"));
+const issues = (file: string, e: { issues: { path: PropertyKey[]; message: string }[] }) =>
+  new Error(`Invalid frontmatter in ${file}: ${e.issues.map((x) => `${x.path.join(".")}: ${x.message}`).join("; ")}`);
+
+function parseEn(slug: string): { meta: ArticleTranslation; body: string } | null {
+  const file = `${slug}.en.md`;
+  if (!fs.existsSync(path.join(dir, file))) return null;
+  const { fields, body } = readFile(file);
+  const result = ArticleTranslationSchema.safeParse(fields);
+  if (!result.success) throw issues(file, result.error);
+  return { meta: result.data, body };
+}
+
+function parse(file: string): { meta: ArticleMeta; body: string } {
+  const { fields, body } = readFile(file);
+  const result = ArticleFrontmatterSchema.safeParse(fields);
+  if (!result.success) throw issues(file, result.error);
+  const slug = file.replace(/\.md$/, "");
+  const en = parseEn(slug);
+  if (en?.meta.summary && !result.data.summary) throw new Error(`${slug}.en.md has a summary but ${file} does not`);
+  return { meta: { ...result.data, slug, ...(en ? { en: en.meta } : {}) }, body };
+}
+
+// slug.md is the article (pt-BR); slug.en.md is its optional English version, never listed on its own.
+const files = () => fs.readdirSync(dir).filter((f) => f.endsWith(".md") && !f.startsWith("_") && !f.endsWith(".en.md"));
 
 export function listArticles(filter: "all" | "people" | "devs" = "all"): ArticleMeta[] {
   return files()
@@ -74,13 +94,23 @@ export function slugify(text: string): string {
 
 const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+/** English body of an article, or null when it is Portuguese only. Heading ids get an "en-" prefix so both versions can share the page. */
+export function getArticleEn(slug: string): { html: string; toc: TocItem[] } | null {
+  const en = parseEn(slug);
+  return en ? render(en.body, "en-") : null;
+}
+
 export function getArticle(slug: string): { meta: ArticleMeta; html: string; toc: TocItem[] } {
   const { meta, body } = parse(`${slug}.md`);
+  return { meta, ...render(body) };
+}
+
+function render(body: string, idPrefix = ""): { html: string; toc: TocItem[] } {
   const toc: TocItem[] = [];
   const marked = new Marked({
     renderer: {
       heading(this: { parser: { parseInline: (t: Tokens.Generic[]) => string } }, { tokens, depth, text }: Tokens.Heading) {
-        const id = slugify(text);
+        const id = idPrefix + slugify(text);
         if (depth === 2) toc.push({ id, text });
         return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
       },
@@ -91,7 +121,7 @@ export function getArticle(slug: string): { meta: ArticleMeta; html: string; toc
     },
   });
   const html = marked.parse(body, { async: false }) as string;
-  return { meta, html, toc };
+  return { html, toc };
 }
 
 export { formatDate } from "@/lib/format";

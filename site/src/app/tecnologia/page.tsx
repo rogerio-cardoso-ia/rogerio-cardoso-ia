@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ContactBand } from "@/components/ContactBand";
 import { devTracks, techResults, techStats } from "@/content/registry";
 import { ChoiceCards } from "@/components/ChoiceCards";
+import { ui } from "@/content/ui-copy";
 
 export const metadata: Metadata = {
   title: "Trilhas",
@@ -86,8 +87,8 @@ export default function Tecnologia() {
         </section>
 
         <ContactBand
-          title="Tem uma dúvida de carreira?"
-          text="Me manda. As perguntas que mais aparecem viram os próximos artigos."
+          title={ui.contactTitle}
+          text={ui.contactText}
         />
       </main>
     </>

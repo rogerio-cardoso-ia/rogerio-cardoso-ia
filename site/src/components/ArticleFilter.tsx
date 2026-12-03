@@ -4,18 +4,23 @@ import { useEffect, useState } from "react";
 import type { ArticleMeta } from "@/lib/articles";
 import { ArticleCards } from "@/components/ArticleCards";
 import { cn } from "@/lib/utils";
-import { saveReaderContext } from "@/lib/reader-context";
+import { contextLabelL, saveReaderContext } from "@/lib/reader-context";
+import { T } from "@/components/T";
+import { useLang } from "@/components/useLang";
+import { type L, pick } from "@/lib/i18n";
+import { ui } from "@/content/ui-copy";
 
 type Filter = "todos" | "engenharia" | "negocio";
-const options: { id: Filter; label: string }[] = [
-  { id: "todos", label: "Todos" },
-  { id: "engenharia", label: "Engenharia" },
-  { id: "negocio", label: "Negócio" },
+const options: { id: Filter; label: L }[] = [
+  { id: "todos", label: ui.filterAll },
+  { id: "engenharia", label: contextLabelL.engenharia },
+  { id: "negocio", label: contextLabelL.negocio },
 ];
 
 // Audience filter for the article list. Reads ?para=engenharia|negocio so the home can link straight to a filtered list.
 export function ArticleFilter({ articles }: { articles: ArticleMeta[] }) {
   const [filter, setFilter] = useState<Filter>("todos");
+  const lang = useLang();
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search).get("para");
@@ -36,7 +41,7 @@ export function ArticleFilter({ articles }: { articles: ArticleMeta[] }) {
 
   return (
     <div className="flex flex-col gap-8">
-      <div role="radiogroup" aria-label="Filtrar artigos por público" className="flex flex-wrap gap-2">
+      <div role="radiogroup" aria-label={pick(ui.filterAria, lang)} className="flex flex-wrap gap-2">
         {options.map((o) => (
           <button
             key={o.id}
@@ -49,12 +54,12 @@ export function ArticleFilter({ articles }: { articles: ArticleMeta[] }) {
               filter === o.id ? "border-ink bg-ink text-white" : "border-slate-300 bg-white text-ink hover:border-ink",
             )}
           >
-            {o.label}
+            <T t={o.label} />
           </button>
         ))}
       </div>
       <p className="sr-only" role="status" aria-live="polite">
-        {shown.length} artigos
+        {shown.length} {pick(ui.articles, lang).toLowerCase()}
       </p>
       <ArticleCards articles={shown} />
     </div>

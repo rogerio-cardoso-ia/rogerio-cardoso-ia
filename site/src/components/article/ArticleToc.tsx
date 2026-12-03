@@ -5,7 +5,7 @@ import type { TocItem } from "@/lib/articles";
 import { cn } from "@/lib/utils";
 
 // Lateral index on desktop, collapsible list on phones. Highlights the section in view.
-export function ArticleToc({ items }: { items: TocItem[] }) {
+export function ArticleToc({ items, label = "Neste artigo" }: { items: TocItem[]; label?: string }) {
   const [active, setActive] = useState(items[0]?.id ?? "");
 
   useEffect(() => {
@@ -44,11 +44,11 @@ export function ArticleToc({ items }: { items: TocItem[] }) {
   return (
     <>
       <details className="mb-6 rounded-xl border border-slate-200 bg-white p-4 lg:hidden">
-        <summary className="min-h-6 cursor-pointer font-bold text-ink">Neste artigo</summary>
-        <nav aria-label="Índice do artigo" className="mt-3">{list}</nav>
+        <summary className="min-h-6 cursor-pointer font-bold text-ink">{label}</summary>
+        <nav aria-label={label} className="mt-3">{list}</nav>
       </details>
-      <nav aria-label="Índice do artigo" className="sticky top-[96px] hidden max-h-[calc(100vh-120px)] overflow-auto lg:block">
-        <p className="mb-3 text-sm font-bold text-ink">Neste artigo</p>
+      <nav aria-label={label} className="sticky top-[96px] hidden max-h-[calc(100vh-120px)] overflow-auto lg:block">
+        <p className="mb-3 text-sm font-bold text-ink">{label}</p>
         {list}
       </nav>
     </>

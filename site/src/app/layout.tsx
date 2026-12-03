@@ -10,6 +10,9 @@ import { DualModeShell } from "@/components/DualModeShell";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BottomNav } from "@/components/BottomNav";
+import { T } from "@/components/T";
+import { ui } from "@/content/ui-copy";
+import { langBootScript } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -19,7 +22,7 @@ export const metadata: Metadata = {
   },
   description:
     "Engenharia e negócio para quem tem estrada: arquitetura moderna e IA sem recomeçar do zero.",
-  openGraph: { type: "website", locale: "pt_BR", siteName: "Rogério Cardoso" },
+  openGraph: { type: "website", locale: "pt_BR", alternateLocale: ["en_US"], siteName: "Rogério Cardoso" },
   twitter: { card: "summary_large_image" },
   alternates: { types: { "text/plain": "/llms.txt", "application/rss+xml": "/feed.xml" } },
 };
@@ -29,10 +32,14 @@ export const viewport: Viewport = { themeColor: "#fafafa" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const context = getAgentContext();
   return (
-    <html lang="pt-BR" data-mode="human">
+    // data-lang and lang are set before paint from the saved choice or the phone language (lib/i18n.ts).
+    <html lang="pt-BR" data-lang="pt" data-mode="human" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: langBootScript }} />
+      </head>
       <body className="font-sans text-ink antialiased">
         <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
-          Pular para o conteúdo
+          <T t={ui.skip} />
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: context.jsonLd.replace(/</g, "\\u003c") }} />
         <DualModeProvider>
