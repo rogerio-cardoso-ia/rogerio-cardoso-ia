@@ -83,7 +83,7 @@ export const homeCopy = {
   },
   promoted: { pt: "dev promovido", en: "dev promoted" },
   resultsLink: { pt: "Ver os detalhes", en: "See the details" },
-  aboutTitle: { pt: "De VB6 a inteligência artificial", en: "From VB6 to artificial intelligence" },
+  aboutTitle: { pt: "Do Visual Basic à IA", en: "From Visual Basic to AI" },
   about: {
     pt: "Sou engenheiro de computação e trabalho com software em São Paulo há mais de 10 anos, construindo sistemas para o mercado financeiro. Comecei no VB6, passei por .NET e Java e hoje trabalho com Python e IA. Precisei me reinventar várias vezes. É esse caminho que eu quero encurtar para você.",
     en: "I'm a computer engineer who has been building software in São Paulo for more than 10 years, mostly systems for the financial market. I started with VB6, went through .NET and Java, and today I work with Python and AI. I had to reinvent myself several times. That is the path I want to shorten for you.",
