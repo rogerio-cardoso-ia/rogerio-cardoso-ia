@@ -131,7 +131,7 @@ export const ecosystem = {
         { title: "Spec testável e ADR: decidir antes de codar" },
         { title: "O que é uma API, explicado sem código", slug: "o-que-e-uma-api" },
         { title: "BFF: por que o app não chama os microsserviços direto?", slug: "bff-backend-for-frontend" },
-        { title: "Eventos e mensageria: avisar sem esperar" },
+        { title: "Eventos e mensageria: avisar sem esperar", slug: "eventos-e-mensageria" },
       ],
     },
     {
@@ -190,7 +190,7 @@ export const ecosystemPage = {
     { name: "BFF", slug: "bff-backend-for-frontend" },
     { name: "Login e token", topic: "Segurança e LGPD desde o primeiro dia" },
     { name: "Serviços conversando", slug: "o-que-e-uma-api" },
-    { name: "Fila de eventos", topic: "Eventos e mensageria: avisar sem esperar" },
+    { name: "Fila de eventos", slug: "eventos-e-mensageria" },
     { name: "Enxergar quando dá errado", topic: "Logs, métricas e alertas: enxergar antes do cliente reclamar" },
   ],
 };
@@ -258,6 +258,7 @@ export const devTracks = [
         title: "Entender a engenharia",
         topics: [
           { title: "O que é uma API, explicado sem código", slug: "o-que-e-uma-api" },
+          { title: "Eventos e mensageria: avisar sem esperar", slug: "eventos-e-mensageria" },
           { title: "Legado x modernização: acabou a era do projeto de milhões", slug: "legado-x-modernizacao" },
           { title: "BFF: por que o app não chama os microsserviços direto?", slug: "bff-backend-for-frontend" },
         ],

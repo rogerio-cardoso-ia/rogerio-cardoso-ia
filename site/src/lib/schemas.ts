@@ -101,7 +101,7 @@ export const ArticleFrontmatterSchema = z.object({
   summary: z.array(z.string().min(10)).length(3, "summary must have exactly 3 lines").optional(),
   take: z.string().min(10).optional(),
   // Animated diagram rendered by a client component (mapped in src/app/artigos/[slug]/page.tsx). Same visual-first layout as diagram.
-  interactive: z.enum(["bff-flow", "pod-flow"]).optional(),
+  interactive: z.enum(["bff-flow", "pod-flow", "event-flow"]).optional(),
 }).refine((a) => !(a.diagram || a.interactive) || a.summary, { message: "an article with a diagram needs a summary", path: ["summary"] });
 export type ArticleFrontmatter = z.infer<typeof ArticleFrontmatterSchema>;
 
