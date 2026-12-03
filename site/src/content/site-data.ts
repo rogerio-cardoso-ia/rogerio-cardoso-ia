@@ -149,6 +149,7 @@ export const ecosystem = {
       question: "Como o código chega em produção?",
       topics: [
         { title: "Jar, Docker, imagem, container e pod: quem é quem", slug: "jar-docker-imagem-container-pod" },
+        { title: "Cofre de senhas: o código guarda o nome, não a senha", slug: "cofre-de-senhas" },
         { title: "Esteira de CI/CD: do commit ao ar" },
         { title: "Nuvem com custo perto de zero" },
       ],
@@ -204,6 +205,7 @@ export const ecosystemPage = {
     { name: "DNS e CDN", slug: "dns-e-cdn" },
     { name: "Load balancer e 2 pods", slug: "pod-x-load-balancer" },
     { name: "O que roda em cada pod", slug: "jar-docker-imagem-container-pod" },
+    { name: "Senhas fora do código", slug: "cofre-de-senhas" },
     { name: "BFF", slug: "bff-backend-for-frontend" },
     { name: "Login e token", topic: "Segurança e LGPD desde o primeiro dia" },
     { name: "Serviços conversando", slug: "o-que-e-uma-api" },
