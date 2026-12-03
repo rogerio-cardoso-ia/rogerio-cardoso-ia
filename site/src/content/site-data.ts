@@ -158,7 +158,7 @@ export const ecosystem = {
       title: "Rodar",
       question: "Como fica de pé quando aperta?",
       topics: [
-        { title: "DNS e CDN: como o clique acha o servidor" },
+        { title: "DNS e CDN: como o clique acha o servidor", slug: "dns-e-cdn" },
         { title: "Pod x load balancer: por que rodar pelo menos 2 pods?", slug: "pod-x-load-balancer" },
         { title: "Logs, métricas e alertas: enxergar antes do cliente reclamar" },
       ],
@@ -201,7 +201,7 @@ export const ecosystemPage = {
   },
   piecesTitle: "Cada peça, um artigo",
   pieces: [
-    { name: "DNS e CDN", topic: "DNS e CDN: como o clique acha o servidor" },
+    { name: "DNS e CDN", slug: "dns-e-cdn" },
     { name: "Load balancer e 2 pods", slug: "pod-x-load-balancer" },
     { name: "O que roda em cada pod", slug: "jar-docker-imagem-container-pod" },
     { name: "BFF", slug: "bff-backend-for-frontend" },
