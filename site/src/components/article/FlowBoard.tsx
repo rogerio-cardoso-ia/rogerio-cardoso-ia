@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { STOP, createFlowEngine, type Edge } from "./flow-engine";
 
 // Generic animated flow board: scenario buttons, columns of cards, wires with particles
@@ -54,7 +54,7 @@ export function FlowBoard({ copy, edges, build }: Props) {
   }, []);
 
   return (
-    <div className="bff">
+    <div className={`bff${copy.columns.length > 4 ? " bff-wide" : ""}`}>
       <div className="bff-tabs" role="group" aria-label="Cenários">
         {copy.scenarios.map((s) => (
           <button key={s.id} type="button" aria-pressed={active === s.id} onClick={() => startRef.current(s.id)}>
@@ -63,7 +63,7 @@ export function FlowBoard({ copy, edges, build }: Props) {
         ))}
       </div>
       <div className="bff-board">
-        <div className="bff-stage" ref={stageRef} role="img" aria-label={copy.ariaLabel}>
+        <div className="bff-stage" ref={stageRef} role="img" aria-label={copy.ariaLabel} style={{ "--cols": copy.columns.length } as CSSProperties}>
           {copy.columns.map((col) => (
             <div className="bff-col" key={col.label}>
               <span className="bff-lab">{col.label}</span>

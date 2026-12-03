@@ -10,6 +10,7 @@ import { SocialLinks } from "@/components/SocialLinks";
 const links = [
   { href: "/", label: "Início" },
   { href: "/tecnologia/", label: "Trilhas" },
+  { href: "/ecossistema/", label: "Ecossistema" },
   { href: "/artigos/", label: "Artigos" },
   { href: "/#arquitetura", label: "Arquitetura & IA" },
   { href: "/#contato", label: "Contato" },

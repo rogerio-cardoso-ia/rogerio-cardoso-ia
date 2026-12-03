@@ -52,7 +52,18 @@ export function createFlowEngine(els: FlowEls, edges: Edge[]) {
     for (const [a, b] of edges) {
       const r1 = node(a).getBoundingClientRect(), r2 = node(b).getBoundingClientRect();
       let p0: Pt, p3: Pt, p1: Pt, p2: Pt;
-      if (vertical) {
+      // Two cards in the same column (side by side in the same row on phones) connect across their facing edges.
+      const sameColumn = !vertical && r2.left < r1.right && r1.left < r2.right;
+      const sameRow = vertical && r2.top < r1.bottom && r1.top < r2.bottom;
+      if (sameRow) {
+        p0 = { x: r1.right - s.left, y: r1.top + r1.height / 2 - s.top };
+        p3 = { x: r2.left - s.left, y: r2.top + r2.height / 2 - s.top };
+        p1 = { x: (p0.x + p3.x) / 2, y: p0.y }; p2 = { x: (p0.x + p3.x) / 2, y: p3.y };
+      } else if (sameColumn) {
+        p0 = { x: r1.left + r1.width / 2 - s.left, y: r1.bottom - s.top };
+        p3 = { x: r2.left + r2.width / 2 - s.left, y: r2.top - s.top };
+        p1 = { x: p0.x, y: (p0.y + p3.y) / 2 }; p2 = { x: p3.x, y: (p0.y + p3.y) / 2 };
+      } else if (vertical) {
         p0 = { x: r1.left + r1.width / 2 - s.left, y: r1.bottom - s.top };
         p3 = { x: r2.left + r2.width / 2 - s.left, y: r2.top - s.top };
         const d = (p3.y - p0.y) / 2;

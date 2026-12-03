@@ -47,7 +47,7 @@ export const {
 export const devTracks = data.tracks;
 
 // UI-only content (not part of the agent contract).
-export { stageLabel, steps, homeStats } from "./site-data";
+export { stageLabel, steps, homeStats, ecosystemPage } from "./site-data";
 
 // Main call to action: WhatsApp when filled in, LinkedIn otherwise.
 export const primaryContact = data.contact.whatsapp

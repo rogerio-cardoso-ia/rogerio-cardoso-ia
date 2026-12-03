@@ -46,18 +46,21 @@ export const TrackSchema = z.object({
 });
 export type Track = z.infer<typeof TrackSchema>;
 
-// The ecosystem: one ordered path from the problem to the system running. Each stage lists article slugs in reading order.
+// The ecosystem: the product cycle, from the problem to the product running and back.
+// Each stage answers one question and lists its topics in reading order; a topic with slug links to a published article,
+// without slug it shows as "em breve".
 export const EcosystemStageSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string().min(1),
-  text: z.string().min(1),
-  slugs: z.array(z.string().regex(/^[a-z0-9-]+$/)).min(1),
+  question: z.string().min(1),
+  topics: z.array(MapTopicSchema).min(1),
 });
 export const EcosystemSchema = z.object({
   title: z.string().min(1),
   text: z.string().min(1),
   stages: z.array(EcosystemStageSchema).min(2),
 }).refine((e) => {
-  const all = e.stages.flatMap((s) => s.slugs);
+  const all = e.stages.flatMap((s) => s.topics.flatMap((t) => (t.slug ? [t.slug] : [])));
   return new Set(all).size === all.length;
 }, { message: "an article can appear only once in the ecosystem", path: ["stages"] });
 export type Ecosystem = z.infer<typeof EcosystemSchema>;

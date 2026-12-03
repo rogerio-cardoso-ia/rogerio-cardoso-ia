@@ -1,32 +1,38 @@
 import Link from "next/link";
 import { getEcosystemPosition } from "@/lib/ecosystem";
 
-// "Onde isso se encaixa": the ecosystem path with the current article highlighted,
-// plus cards for the previous and next stop. Renders nothing for articles outside the ecosystem.
+// "Onde isso se encaixa": the product cycle with the current stage highlighted,
+// plus cards for the previous and next published stop. Renders nothing for articles outside the ecosystem.
 
 export function EcosystemTrail({ slug }: { slug: string }) {
   const pos = getEcosystemPosition(slug);
   if (!pos) return null;
+  const here = pos.stages[pos.stage];
   return (
     <nav className="eco" aria-label={`${pos.title}: parada ${pos.step} de ${pos.total}`}>
       <p className="eco-label">Onde isso se encaixa</p>
       <p className="eco-title">{pos.title}</p>
-      <ol className="eco-stages">
+      <ol className="eco-steps" aria-label="Etapas do ciclo">
         {pos.stages.map((s, i) => (
-          <li key={s.title} className={i === pos.stage ? "is-here" : i < pos.stage ? "is-done" : undefined}>
-            <span className="eco-stage"><b>{s.title}</b> {s.text}</span>
-            <ul>
-              {s.articles.map((a) =>
-                a.slug === slug ? (
-                  <li key={a.slug} aria-current="page"><span>{a.title}</span></li>
-                ) : (
-                  <li key={a.slug}><Link href={`/artigos/${a.slug}/`}>{a.title}</Link></li>
-                ),
-              )}
-            </ul>
+          <li key={s.id} className={i === pos.stage ? "is-here" : i < pos.stage ? "is-done" : undefined} aria-current={i === pos.stage ? "step" : undefined}>
+            <Link href={`/ecossistema/#${s.id}`}><span>{i + 1}</span>{s.title}</Link>
           </li>
         ))}
       </ol>
+      <div className="eco-here">
+        <p><b>{here.title}:</b> {here.question}</p>
+        <ul>
+          {here.topics.map((t) =>
+            t.article?.slug === slug ? (
+              <li key={t.title} aria-current="page"><span>{t.title}</span></li>
+            ) : t.article ? (
+              <li key={t.title}><Link href={`/artigos/${t.article.slug}/`}>{t.title}</Link></li>
+            ) : (
+              <li key={t.title} className="is-soon">{t.title} <em>em breve</em></li>
+            ),
+          )}
+        </ul>
+      </div>
       <div className="eco-nav">
         {pos.prev ? (
           <Link className="eco-card" href={`/artigos/${pos.prev.article.slug}/`}>
@@ -41,6 +47,7 @@ export function EcosystemTrail({ slug }: { slug: string }) {
           </Link>
         )}
       </div>
+      <Link className="eco-all" href="/ecossistema/">Ver o ecossistema inteiro, com a simulação de um clique</Link>
     </nav>
   );
 }

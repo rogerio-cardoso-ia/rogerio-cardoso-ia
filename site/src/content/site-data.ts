@@ -97,16 +97,101 @@ export const projects: {
   },
 ];
 
-// The ecosystem: how the articles connect into one path, from the problem to the system running.
-// Each article page shows where it sits, with the previous and next stop. Slugs must exist (the build fails otherwise).
+// The ecosystem: the product cycle seen by a product engineer (FDE), from the problem to the product running and back.
+// Shown on /ecossistema and at the end of each article (previous and next published stop).
+// A topic with slug links to that article (the build fails if it does not exist); without slug it shows as "em breve".
 export const ecosystem = {
-  title: "Do problema ao sistema no ar",
-  text: "Cada artigo é uma parada do mesmo caminho. Veja onde este se encaixa e siga para a próxima.",
+  title: "Do problema ao produto rodando",
+  text: "O ciclo de quem constrói produto com IA: cada etapa responde uma pergunta, e cada artigo é uma parada do caminho.",
   stages: [
-    { title: "Descobrir", text: "o problema certo", slugs: ["para-que-serve-discovery", "discovery-com-ia"] },
-    { title: "Modelar", text: "o fluxo do negócio", slugs: ["event-storming-para-pm-e-po", "legado-x-modernizacao"] },
-    { title: "Integrar", text: "os sistemas", slugs: ["o-que-e-uma-api", "bff-backend-for-frontend"] },
-    { title: "Rodar", text: "em produção", slugs: ["jar-docker-imagem-container-pod", "pod-x-load-balancer"] },
+    {
+      id: "descobrir",
+      title: "Descobrir",
+      question: "Qual problema vale resolver?",
+      topics: [
+        { title: "Discovery: para que serve, de verdade", slug: "para-que-serve-discovery" },
+        { title: "Discovery com IA: de semanas para horas", slug: "discovery-com-ia" },
+        { title: "Quanto investir: validação, MVP, piloto ou produto" },
+      ],
+    },
+    {
+      id: "modelar",
+      title: "Modelar",
+      question: "Como o negócio funciona de verdade?",
+      topics: [
+        { title: "Event Storming explicado para PMs", slug: "event-storming-para-pm-e-po" },
+        { title: "Legado x modernização: acabou a era do projeto de milhões", slug: "legado-x-modernizacao" },
+      ],
+    },
+    {
+      id: "desenhar",
+      title: "Desenhar",
+      question: "Qual é a solução, e por quê?",
+      topics: [
+        { title: "Spec testável e ADR: decidir antes de codar" },
+        { title: "O que é uma API, explicado sem código", slug: "o-que-e-uma-api" },
+        { title: "BFF: por que o app não chama os microsserviços direto?", slug: "bff-backend-for-frontend" },
+        { title: "Eventos e mensageria: avisar sem esperar" },
+      ],
+    },
+    {
+      id: "construir",
+      title: "Construir com IA",
+      question: "Como codar rápido sem perder o controle?",
+      topics: [
+        { title: "IA com regras: skills, revisão e testes" },
+        { title: "Segurança e LGPD desde o primeiro dia" },
+      ],
+    },
+    {
+      id: "entregar",
+      title: "Entregar",
+      question: "Como o código chega em produção?",
+      topics: [
+        { title: "Jar, Docker, imagem, container e pod: quem é quem", slug: "jar-docker-imagem-container-pod" },
+        { title: "Esteira de CI/CD: do commit ao ar" },
+        { title: "Nuvem com custo perto de zero" },
+      ],
+    },
+    {
+      id: "rodar",
+      title: "Rodar",
+      question: "Como fica de pé quando aperta?",
+      topics: [
+        { title: "DNS e CDN: como o clique acha o servidor" },
+        { title: "Pod x load balancer: por que rodar pelo menos 2 pods?", slug: "pod-x-load-balancer" },
+        { title: "Logs, métricas e alertas: enxergar antes do cliente reclamar" },
+      ],
+    },
+    {
+      id: "aprender",
+      title: "Medir e aprender",
+      question: "Deu certo? O que muda agora?",
+      topics: [{ title: "Métricas de produto: o que medir depois de lançar" }],
+    },
+  ],
+};
+
+// UI copy for /ecossistema. Each piece of the click simulation points to the article that explains it
+// (slug) or to the upcoming topic of the same name in the ecosystem.
+export const ecosystemPage = {
+  eyebrow: "Ecossistema",
+  heading: "Do problema ao produto rodando.",
+  lead: "É o ciclo de quem constrói produto com IA, pensando como engenheiro de produto: descobrir, modelar, desenhar, construir, entregar, rodar e aprender. Cada etapa responde uma pergunta, e cada artigo é uma parada do caminho.",
+  cycleTitle: "O ciclo, em 7 perguntas",
+  loop: "E volta para o começo: o que você aprendeu vira o próximo discovery.",
+  clickTitle: "Um clique, do começo ao fim",
+  clickText: "Agora o sistema está no ar. Veja o que acontece quando alguém toca em Finalizar compra, e troque de cenário para ver o que dá errado e como cada peça segura.",
+  piecesTitle: "Cada peça, um artigo",
+  pieces: [
+    { name: "DNS e CDN", topic: "DNS e CDN: como o clique acha o servidor" },
+    { name: "Load balancer e 2 pods", slug: "pod-x-load-balancer" },
+    { name: "O que roda em cada pod", slug: "jar-docker-imagem-container-pod" },
+    { name: "BFF", slug: "bff-backend-for-frontend" },
+    { name: "Login e token", topic: "Segurança e LGPD desde o primeiro dia" },
+    { name: "Serviços conversando", slug: "o-que-e-uma-api" },
+    { name: "Fila de eventos", topic: "Eventos e mensageria: avisar sem esperar" },
+    { name: "Enxergar quando dá errado", topic: "Logs, métricas e alertas: enxergar antes do cliente reclamar" },
   ],
 };
 
