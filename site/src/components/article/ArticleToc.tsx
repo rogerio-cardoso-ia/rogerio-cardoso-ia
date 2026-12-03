@@ -43,7 +43,7 @@ export function ArticleToc({ items, label = "Neste artigo" }: { items: TocItem[]
 
   return (
     <>
-      <details className="mb-6 rounded-xl border border-slate-200 bg-white p-4 lg:hidden">
+      <details className="mb-6 rounded-xl border border-slate-200 bg-surface p-4 lg:hidden">
         <summary className="min-h-6 cursor-pointer font-bold text-ink">{label}</summary>
         <nav aria-label={label} className="mt-3">{list}</nav>
       </details>

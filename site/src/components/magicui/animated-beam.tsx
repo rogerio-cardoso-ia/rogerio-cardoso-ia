@@ -45,7 +45,7 @@ export function AnimatedBeam({ containerRef, fromRef, toRef, vertical = false, d
 
   return (
     <svg aria-hidden="true" width={box.w} height={box.h} viewBox={`0 0 ${box.w} ${box.h}`} className="pointer-events-none absolute left-0 top-0">
-      <path d={path} stroke="oklch(92.9% 0.013 255.508)" strokeWidth={3} strokeLinecap="round" fill="none" />
+      <path d={path} stroke="#26262C" strokeWidth={3} strokeLinecap="round" fill="none" />
       <path d={path} stroke={`url(#${id})`} strokeWidth={3} strokeLinecap="round" fill="none" />
       <defs>
         <motion.linearGradient

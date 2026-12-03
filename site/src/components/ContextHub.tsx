@@ -65,7 +65,7 @@ export function ContextHub({ audience }: { audience: Audience }) {
       <section id="ecossistema" className="wrap section" aria-labelledby="eco-titulo" style={{ paddingBottom: 0 }}>
         <Link
           href="/ecossistema/"
-          className="group flex flex-col gap-4 rounded-3xl border-2 border-slate-200 bg-white p-6 transition-colors hover:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal sm:p-8"
+          className="group flex flex-col gap-4 rounded-3xl border-2 border-slate-200 bg-surface p-6 transition-colors hover:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal sm:p-8"
         >
           <span className="eyebrow"><T t={ui.ecosystem} /></span>
           <h2 id="eco-titulo" className="text-2xl font-extrabold tracking-tight text-navy sm:text-3xl"><T pt={eco.title} en={ecosystemEn.title} /></h2>
@@ -91,7 +91,7 @@ export function ContextHub({ audience }: { audience: Audience }) {
             <h2 id="ia-producao"><T t={hubCopy.aiProdTitle} /></h2>
             <p className="muted"><T t={hubCopy.aiProdHint} /></p>
           </div>
-          <div className="rounded-3xl border border-slate-200 bg-white p-4 sm:p-6"><ArchitectureFlow /></div>
+          <div className="rounded-3xl border border-slate-200 bg-surface p-4 sm:p-6"><ArchitectureFlow /></div>
           <dl className="stats">
             {techStats.map((s) => (
               <div key={s.label}>

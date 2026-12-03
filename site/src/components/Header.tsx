@@ -9,6 +9,7 @@ import { useDualMode } from "@/components/DualModeProvider";
 import { SocialLinks } from "@/components/SocialLinks";
 import { type ReaderContext, contextLabelL, contextPath, otherContext, useReaderContext } from "@/lib/reader-context";
 import { LangSwitch } from "@/components/LangSwitch";
+import { ModeSwitch } from "@/components/ModeSwitch";
 import { T } from "@/components/T";
 import { useLang } from "@/components/useLang";
 import { pick, type L } from "@/lib/i18n";
@@ -56,7 +57,7 @@ function menuLinks(ctx: ReaderContext | null): { main: NavLink[]; more: NavLink[
 }
 
 export function Header() {
-  const { mode, setMode } = useDualMode();
+  const { mode } = useDualMode();
   const pathname = usePathname();
   const ctx = useReaderContext();
   const agent = mode === "agent";
@@ -83,14 +84,14 @@ export function Header() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-40 border-b backdrop-blur-md transition-colors",
-        agent ? "border-zinc-800 bg-terminal/85" : "border-slate-200/70 bg-white/80",
+        agent ? "border-zinc-800 bg-terminal/85" : "border-white/[0.08] bg-paper/70 backdrop-saturate-150",
       )}
     >
       <div className="mx-auto flex h-[72px] max-w-[1180px] items-center justify-between gap-3 px-4 sm:px-6">
         <Link href="/" className="group flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-accent" aria-label={pick(ui.homeAria, lang)}>
           <span
             aria-hidden="true"
-            className="grid size-10 shrink-0 -rotate-6 place-items-center rounded-[4px] bg-terracotta font-hand text-[22px] font-bold text-navy shadow-md transition-transform group-hover:rotate-0"
+            className="grid size-10 shrink-0 place-items-center rounded-[10px] border-[1.5px] border-engine text-[15px] font-extrabold tracking-tighter text-ink shadow-[0_0_18px_rgba(255,107,0,0.25),inset_0_0_12px_rgba(255,107,0,0.15)] transition-shadow group-hover:shadow-[0_0_26px_rgba(255,107,0,0.45),inset_0_0_12px_rgba(255,107,0,0.2)]"
           >
             RC
           </span>
@@ -101,7 +102,7 @@ export function Header() {
         {ctx && !agent && (
           <Link
             href={contextPath(ctx)}
-            className="hidden min-h-11 shrink-0 items-center rounded-full bg-slate-100 px-4 text-sm font-bold text-navy hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-accent md:inline-flex"
+            className="hidden min-h-11 shrink-0 items-center rounded-full border border-white/10 bg-slate-100 px-4 text-sm font-bold text-navy hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-accent md:inline-flex"
           >
             <T t={contextLabelL[ctx]} />
           </Link>
@@ -109,23 +110,15 @@ export function Header() {
         <span className="flex-1" aria-hidden="true" />
 
         <div className="flex items-center gap-1 sm:gap-3">
-          <SocialLinks className={cn("hidden sm:flex", agent ? "text-zinc-100" : "text-navy")} />
+          <SocialLinks className={cn("hidden md:flex", agent ? "text-zinc-100" : "text-navy")} />
           {!agent && <LangSwitch className="text-navy" />}
-          {agent && (
-            <button
-              type="button"
-              onClick={() => setMode("human")}
-              className="min-h-11 rounded-xl bg-terminal-accent px-4 font-mono text-sm font-bold text-terminal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-accent"
-            >
-              <T t={ui.backToSite} />
-            </button>
-          )}
+          <ModeSwitch />
           <Sheet>
             <SheetTrigger
               aria-label={pick(ui.openMenu, lang)}
               className={cn(
                 "grid size-11 place-items-center rounded-xl transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-                agent ? "text-zinc-100 hover:bg-zinc-800" : "text-navy hover:bg-slate-100",
+                agent ? "text-zinc-100 hover:bg-zinc-800" : "border border-white/10 bg-[#0E0E11] text-navy hover:bg-slate-100",
               )}
             >
               <Menu className="size-6" strokeWidth={1.75} aria-hidden="true" />

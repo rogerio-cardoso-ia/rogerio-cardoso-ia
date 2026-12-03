@@ -47,7 +47,7 @@ export const ui = {
   linkedin: { pt: "Falar comigo no LinkedIn", en: "Talk to me on LinkedIn" },
   contactTitle: { pt: "Tem uma dúvida de carreira?", en: "Got a career question?" },
   contactText: { pt: "Me manda. As perguntas que mais aparecem viram os próximos artigos.", en: "Send it over. The questions that come up most become the next articles." },
-  contactPick: { pt: "Escolha o assunto. Eu copio a mensagem para você colar.", en: "Pick the topic. I'll copy the message for you to paste." },
+  contactPick: { pt: "O que você precisa?", en: "What do you need?" },
   copied: { pt: "Mensagem copiada. Agora é só colar.", en: "Message copied. Just paste it." },
   filterAll: { pt: "Todos", en: "All" },
   filterAria: { pt: "Filtrar artigos por público", en: "Filter articles by audience" },
@@ -55,52 +55,92 @@ export const ui = {
 } satisfies Record<string, L>;
 
 export const homeCopy = {
-  badge: { pt: "Missão: ajudar devs e PMs a passar pelo layoff", en: "Mission: helping devs and PMs get through layoffs" },
-  title: { pt: "Do código legado à IA: não deixe o mercado te deixar para trás.", en: "From legacy code to AI: don't let the market leave you behind." },
+  badgeMission: { pt: "Missão", en: "Mission" },
+  badge: { pt: "Recolocação pós-layoff & evolução tech", en: "Post-layoff comeback & tech growth" },
+  title: { pt: "Do código legado à IA em produção. Sem recomeçar do zero.", en: "From legacy code to AI in production. Without starting from scratch." },
   lead: {
-    pt: "Ajudo profissionais experientes a se atualizar sem recomeçar do zero, e apoio quem passou por um layoff a voltar ao mercado. Sem fórmula mágica, só engenharia de verdade.",
-    en: "I help experienced professionals catch up without starting from scratch, and I support people coming back to the market after a layoff. No magic formula, just real engineering.",
+    pt: "Ajudo devs e líderes a dominarem arquitetura moderna, e apoio amigos e talentos a conquistarem a recolocação depois de um layoff.",
+    en: "I help devs and leaders master modern architecture, and I support friends and talented people getting back to work after a layoff.",
   },
-  ctaChoose: { pt: "Escolher minha trilha", en: "Choose my track" },
-  ctaLayoff: { pt: "Preciso de ajuda pós-layoff", en: "I need help after a layoff" },
-  impactTitle: { pt: "Movimento na prática", en: "The movement in practice" },
-  impactText: {
-    pt: "Minha meta pessoal é usar minha rede e minha experiência para destravar carreiras reais. O placar é público.",
-    en: "My personal goal is to use my network and experience to unlock real careers. The score is public.",
+  leadStrong: { pt: "Engenharia real para quem quer voltar ou subir de nível no mercado.", en: "Real engineering for people who want to come back or level up." },
+  ctaChoose: { pt: "Explorar trilhas", en: "Explore the tracks" },
+  ctaLayoff: { pt: "Fui afetado por layoff", en: "I was hit by a layoff" },
+  archCaption: { pt: "arquitetura.viva // legado → produção", en: "living.architecture // legacy → production" },
+  archAria: {
+    pt: "Diagrama animado: pulsos saem do sistema legado, passam por BFF e microsserviços e chegam em Cloud e IA em produção.",
+    en: "Animated diagram: pulses leave the legacy system, go through a BFF and microservices and reach cloud and AI in production.",
   },
-  placementTitle: { pt: "Meta: ajudar amigos no layoff", en: "Goal: helping friends through layoffs" },
+  goalHeader: { pt: "Meta pública: recolocação & mercado", en: "Public goal: back to work" },
+  inProgress: { pt: "Em andamento", en: "In progress" },
+  placed: { pt: "amigos e devs recolocados", en: "friends and devs back at work" },
+  ofGoal: { pt: "da meta", en: "of the goal" },
   placementText: {
-    pt: "Acompanhamento 1:1 de currículo, arquitetura, portfólio e preparação técnica para entrevistas.",
-    en: "One-on-one help with résumé, architecture, portfolio and technical interview prep.",
+    pt: "Acompanhamento prático 1:1 (revisão de currículo, arquitetura, portfólio e simulação técnica) para recolocar quem perdeu espaço em layoffs ou quer entrar forte na área.",
+    en: "Hands-on one-on-one help (résumé review, architecture, portfolio and mock technical interviews) for people who lost their seat in a layoff or want to come in strong.",
   },
-  placed: { pt: "amigos recolocados", en: "friends back at work" },
-  goalFor: { pt: "Meta", en: "Goal for" },
-  refer: { pt: "Conhece alguém que passou por um layoff? Me indica", en: "Know someone hit by a layoff? Send them my way" },
-  promoTitle: { pt: "Aceleração e promoções", en: "Growth and promotions" },
-  promoText: {
-    pt: "Mentoria prática para quem já está no mercado, mas travou na transição do legado para sistemas modernos e IA.",
-    en: "Hands-on mentoring for people already working who got stuck moving from legacy to modern systems and AI.",
-  },
-  promoted: { pt: "dev promovido", en: "dev promoted" },
-  resultsLink: { pt: "Ver os detalhes", en: "See the details" },
-  aboutTitle: { pt: "Do Visual Basic à IA", en: "From Visual Basic to AI" },
+  refer: { pt: "Indicar um amigo de layoff ou pedir apoio", en: "Refer a friend hit by a layoff or ask for help" },
+  statPlaced: { pt: "recolocado", en: "placed" },
+  statPromoted: { pt: "promovido", en: "promoted" },
+  statOpen: { pt: "vagas na meta", en: "spots left" },
+  logPlaced: { pt: "Recolocado", en: "Placed" },
+  logPlacedText: { pt: "Dev backend • transição para stack moderna", en: "Backend dev • move to a modern stack" },
+  logPromoted: { pt: "Promovido", en: "Promoted" },
+  logPromotedText: { pt: "Engenheiro de software • evolução de senioridade", en: "Software engineer • stepped up in seniority" },
+  logNext: { pt: "Próximo", en: "Next" },
+  logNextText: { pt: "sua história pode entrar aqui", en: "your story could be here" },
+  tracksTitle: { pt: "Escolha sua trilha", en: "Pick your track" },
+  tracksHint: { pt: "2 jornadas • 1 ecossistema", en: "2 journeys • 1 ecosystem" },
+  aboutTitle: { pt: "De VB6 à Inteligência Artificial", en: "From VB6 to Artificial Intelligence" },
   about: {
     pt: "Sou engenheiro de computação e trabalho com software em São Paulo há mais de 10 anos, construindo sistemas para o mercado financeiro. Comecei no VB6, passei por .NET e Java e hoje trabalho com Python e IA. Precisei me reinventar várias vezes. É esse caminho que eu quero encurtar para você.",
     en: "I'm a computer engineer who has been building software in São Paulo for more than 10 years, mostly systems for the financial market. I started with VB6, went through .NET and Java, and today I work with Python and AI. I had to reinvent myself several times. That is the path I want to shorten for you.",
   },
-  badgeYears: { pt: "+10 anos no mercado financeiro (SP)", en: "10+ years in the financial market (São Paulo)" },
-  badgeStack: { pt: "VB6 → .NET e Java → Python e IA", en: "VB6 → .NET and Java → Python and AI" },
-  badgeStudy: { pt: "Eng. de Computação · MBA USP · IA na FIAP", en: "Computer Eng. · MBA USP · AI at FIAP" },
+  credEng: { pt: "Eng. Computação", en: "Computer Eng." },
+  credEngSub: { pt: "graduação", en: "degree" },
+  credMba: { pt: "MBA USP", en: "MBA USP" },
+  credMbaSub: { pt: "Eng. de Software", en: "Software Eng." },
+  credAi: { pt: "IA na FIAP", en: "AI at FIAP" },
+  credAiSub: { pt: "especialização", en: "specialization" },
   aiSkillsLabel: { pt: "Na prática com IA", en: "Hands-on AI" },
   codeOn: { pt: "Código e projetos no", en: "Code and projects on" },
   newsOn: { pt: "Novidades no", en: "News on" },
+  contactTitle: { pt: "Bora destravar seu próximo passo?", en: "Ready to unlock your next step?" },
+  contactText: { pt: "Seja para sair do layoff, migrar de stack ou tirar uma dúvida de arquitetura.", en: "Bouncing back from a layoff, switching stacks or an architecture question: it all starts here." },
 } satisfies Record<string, L>;
 
-// Quick topics in the contact band: one tap copies a ready message.
-export const contactTopics: L[] = [
-  { pt: "Fui afetado por um layoff e preciso de direção", en: "I was hit by a layoff and need direction" },
-  { pt: "Quero migrar de stack ou aprender IA na prática", en: "I want to switch stacks or learn AI hands-on" },
-  { pt: "Sou recrutador e tenho vagas para indicar", en: "I'm a recruiter with openings to share" },
+// Header switch between the human site and the Agent view.
+export const modeCopy = {
+  aria: { pt: "Modo de visualização", en: "View mode" },
+  human: { pt: "UI", en: "UI" },
+  agent: { pt: ">_ IA", en: ">_ AI" },
+} satisfies Record<string, L>;
+
+// Contact palette: one tap copies a ready message to paste on LinkedIn (or opens WhatsApp with it).
+export const contactTopics: { label: L; hint: L; message: L }[] = [
+  {
+    label: { pt: "Preciso de ajuda para recolocação", en: "I need help getting back to work" },
+    hint: { pt: "Layoff ou mercado", en: "Layoff or job market" },
+    message: {
+      pt: "Oi Rogério! Vi a meta de recolocação no seu site. Fui afetado(a) por um layoff (ou conheço alguém que foi) e queria apoio com currículo, portfólio e preparação técnica.",
+      en: "Hi Rogério! I saw the placement goal on your site. I was hit by a layoff (or know someone who was) and would like help with résumé, portfolio and technical prep.",
+    },
+  },
+  {
+    label: { pt: "Tenho uma dúvida técnica ou de carreira", en: "I have a technical or career question" },
+    hint: { pt: "Pode virar artigo!", en: "It might become an article!" },
+    message: {
+      pt: "Oi Rogério! Vim pelo seu site e tenho uma dúvida de arquitetura ou carreira que talvez renda artigo:",
+      en: "Hi Rogério! I came from your site and have an architecture or career question that might make a good article:",
+    },
+  },
+  {
+    label: { pt: "Sou recrutador e tenho vagas", en: "I'm a recruiter with openings" },
+    hint: { pt: "Para a comunidade", en: "For the community" },
+    message: {
+      pt: "Oi Rogério! Sou recrutador(a) e tenho vagas que podem servir para a comunidade que você apoia.",
+      en: "Hi Rogério! I'm a recruiter and have openings that could fit the community you support.",
+    },
+  },
 ];
 
 export const hubCopy = {

@@ -10,6 +10,7 @@ import { DualModeShell } from "@/components/DualModeShell";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BottomNav } from "@/components/BottomNav";
+import { Spotlight } from "@/components/Spotlight";
 import { T } from "@/components/T";
 import { ui } from "@/content/ui-copy";
 import { langBootScript } from "@/lib/i18n";
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
   alternates: { types: { "text/plain": "/llms.txt", "application/rss+xml": "/feed.xml" } },
 };
 
-export const viewport: Viewport = { themeColor: "#fafafa" };
+export const viewport: Viewport = { themeColor: "#09090B" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const context = getAgentContext();
@@ -38,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: langBootScript }} />
       </head>
       <body className="font-sans text-ink antialiased">
-        <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
+        <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2">
           <T t={ui.skip} />
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: context.jsonLd.replace(/</g, "\\u003c") }} />
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
           </DualModeShell>
           <BottomNav />
+          <Spotlight />
         </DualModeProvider>
       </body>
     </html>

@@ -51,7 +51,7 @@ export function ArticleFilter({ articles }: { articles: ArticleMeta[] }) {
             onClick={() => choose(o.id)}
             className={cn(
               "min-h-11 rounded-full border-2 px-5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-              filter === o.id ? "border-ink bg-ink text-white" : "border-slate-300 bg-white text-ink hover:border-ink",
+              filter === o.id ? "border-ink bg-ink text-paper" : "border-slate-300 bg-surface text-ink hover:border-ink",
             )}
           >
             <T t={o.label} />

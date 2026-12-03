@@ -44,7 +44,7 @@ export function ArchitectureFlow() {
               className={cn(
                 "flex min-h-11 w-full items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold transition-colors md:w-auto md:flex-col md:gap-1.5 md:px-3 md:py-3",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-                active === i ? "border-ink bg-ink text-white" : "border-slate-200 bg-white text-ink hover:border-ink",
+                active === i ? "border-ink bg-ink text-paper" : "border-slate-200 bg-surface text-ink hover:border-ink",
               )}
             >
               <s.Icon className="size-5 shrink-0" aria-hidden="true" />

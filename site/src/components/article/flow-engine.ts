@@ -9,9 +9,9 @@ type Pt = { x: number; y: number };
 type Curve = { p0: Pt; p1: Pt; p2: Pt; p3: Pt };
 
 const COLOR: Record<Kind, { fill: string; text: string }> = {
-  req: { fill: "#2563eb", text: "#ffffff" },
-  ok: { fill: "#0f172a", text: "#ffffff" },
-  err: { fill: "#fb923c", text: "#0f172a" },
+  req: { fill: "#38BDF8", text: "#082F49" },
+  ok: { fill: "#10B981", text: "#052E1F" },
+  err: { fill: "#FF6B00", text: "#0A0A0A" },
 };
 const NS = "http://www.w3.org/2000/svg";
 export const STOP = Symbol("stop");

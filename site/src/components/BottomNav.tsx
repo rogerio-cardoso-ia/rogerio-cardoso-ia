@@ -34,7 +34,7 @@ export function BottomNav() {
       <div className="h-[calc(64px+env(safe-area-inset-bottom))] md:hidden" aria-hidden="true" />
       <nav
         aria-label={`Menu ${pick(contextLabelL[ctx], lang)}`}
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-slate-200 bg-paper/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
       >
         {items.map(({ href, label, Icon, match }) => {
           const current = match(pathname);
@@ -48,7 +48,7 @@ export function BottomNav() {
                 current ? "text-navy" : "text-slate-500",
               )}
             >
-              <span className={cn("grid size-8 place-items-center rounded-full transition-colors", current ? "bg-navy text-white" : "bg-slate-100 text-navy")}>
+              <span className={cn("grid size-8 place-items-center rounded-full transition-colors", current ? "bg-ink text-paper" : "bg-slate-100 text-navy")}>
                 <Icon className="size-[18px]" aria-hidden="true" />
               </span>
               <T t={label} />
