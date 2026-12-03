@@ -7,6 +7,8 @@ tags: ["Engenharia", "IA"]
 audience: ["engenharia", "negocio"]
 readingTime: 5
 category: "Tecnologia"
+diagram: "legado-x-modernizacao.svg"
+summary: ["O caro não é mais escrever código, é entender a esteira que faz o negócio andar.", "Use dois meses, sem código de produção, para mapear integrações, desenhar a jornada sem o legado e descartar o que é disfunção.", "Depois, ofereça um contrato novo (eventos, API ou webhook), dê prazo a cada ofensor e marque a data de desligar o legado."]
 ---
 
 Durante anos, modernizar um sistema legado tinha um roteiro conhecido: uma estimativa de dezenas de milhões, um projeto de três anos e uma reescrita completa. Muitos desses projetos atrasaram, estouraram o orçamento ou foram cancelados no meio do caminho.
@@ -71,15 +73,6 @@ Os ofensores só migram se tiverem para onde ir. Ofereça formas claras de integ
 - **Webhook**, para parceiros externos que só precisam ser avisados, sem se conectar à sua infraestrutura.
 
 Com o contrato pronto, migrar deixa de ser um favor e vira um caminho fácil.
-
-## Resumo
-
-- O caro não é mais o código, é entender a esteira.
-- Estrangulamento sem destino vira convivência eterna.
-- Não comece lendo o código antigo: ele mostra como era feito, não o que o negócio precisa.
-- Invista dois meses em integrações, jornada e dependências, sem código de produção.
-- Descarte as integrações que são disfunção. Regras críticas se validam pelo comportamento.
-- Dê prazo a cada ofensor e ofereça eventos, API ou webhook.
 
 ---
 

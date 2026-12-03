@@ -69,6 +69,7 @@ export function buildLlmsFullTxt(): string {
       "",
       `> ${a.description}`,
       "",
+      ...(a.summary ? ["Em 30 segundos:", ...a.summary.map((l, i) => `${i + 1}. ${l}`), ...(a.take ? [`Opinião do autor: ${a.take}`] : []), ""] : []),
       getArticleMarkdown(a.slug).trim(),
       "",
     ].join("\n"),

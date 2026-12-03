@@ -6,6 +6,12 @@ import { Marked, type Tokens } from "marked";
 import { type Audience, ArticleFrontmatterSchema, type ArticleFrontmatter } from "@/lib/schemas";
 
 const dir = path.join(process.cwd(), "src/content/articles");
+const diagramDir = path.join(process.cwd(), "src/content/diagrams");
+
+// Inline SVG (not <img>): text stays crisp on phones, selectable and indexable.
+export function getDiagram(file: string): string {
+  return fs.readFileSync(path.join(diagramDir, file), "utf8").replace(/<\?xml[^>]*>\s*/, "");
+}
 
 export type ArticleMeta = ArticleFrontmatter & { slug: string };
 export type TocItem = { id: string; text: string };

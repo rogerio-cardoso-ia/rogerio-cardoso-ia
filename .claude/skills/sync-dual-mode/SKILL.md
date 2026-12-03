@@ -27,8 +27,22 @@ tags: ["Engenharia", "IA"]
 readingTime: 5
 category: "Tecnologia"
 series: "Fundamentos"           # optional
+diagram: "my-topic.svg"         # optional, file in site/src/content/diagrams
+summary: ["...", "...", "..."]  # exactly 3 lines, required when diagram is set
+take: "..."                     # optional, the author's one-line opinion
 ---
 ```
+
+## Visual-first articles (preferred for new articles)
+
+Readers skim. When `diagram` is set, the page shows title, diagram, the 3 summary lines and the optional take; the full text is collapsed under "Quero o detalhe". `llms-full.txt` gets the summary plus the full text.
+
+- One diagram per article, 5 to 7 blocks, vertical, `viewBox` 560 wide. Body text at least 18 units so it reads at 390px.
+- Include `<title>` and `<desc>` in the SVG with the full idea in words (accessibility and indexing).
+- Colors from `globals.css`: ink `#0f172a`, accent `#2563eb`, orange `#fb923c`, muted `#64748b`.
+- The summary must stand alone: someone who reads only the 3 lines gets the idea.
+- Do not repeat a "Resumo" section in the body.
+- `take` is written by the author. Never invent it.
 
 ## Steps when content changes
 

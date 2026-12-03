@@ -69,7 +69,12 @@ export const ArticleFrontmatterSchema = z.object({
   category: z.string().min(1),
   series: z.string().optional(),
   cover: z.string().optional(),
-});
+  // Visual-first format: a diagram file in src/content/diagrams, three takeaway lines and an optional one-line take.
+  // When diagram is set, the full text is collapsed under "Quero o detalhe".
+  diagram: z.string().regex(/^[a-z0-9-]+\.svg$/, "diagram must be a file name like my-topic.svg").optional(),
+  summary: z.array(z.string().min(10)).length(3, "summary must have exactly 3 lines").optional(),
+  take: z.string().min(10).optional(),
+}).refine((a) => !a.diagram || a.summary, { message: "an article with a diagram needs a summary", path: ["summary"] });
 export type ArticleFrontmatter = z.infer<typeof ArticleFrontmatterSchema>;
 
 export const SiteDataSchema = z.object({

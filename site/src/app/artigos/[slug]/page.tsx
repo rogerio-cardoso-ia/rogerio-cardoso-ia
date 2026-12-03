@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleToc } from "@/components/article/ArticleToc";
 import { CodeCopy } from "@/components/article/CodeCopy";
-import { DEV_CATEGORY, formatDate, getArticle, listArticles } from "@/lib/articles";
+import { DEV_CATEGORY, formatDate, getArticle, getDiagram, listArticles } from "@/lib/articles";
 
 export const dynamicParams = false;
 
@@ -19,9 +19,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const { meta, html, toc } = getArticle(slug);
+  // Visual-first articles: diagram, three takeaways, full text collapsed. Single centered column, no side index.
+  const visual = Boolean(meta.diagram && meta.summary);
   return (
     <>
-      <main className="mx-auto grid max-w-[1180px] grid-cols-[minmax(0,1fr)] gap-10 px-4 pb-24 pt-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_240px]">
+      <main className={`mx-auto grid max-w-[1180px] grid-cols-[minmax(0,1fr)] gap-10 px-4 pb-24 pt-10 sm:px-6 ${visual ? "" : "lg:grid-cols-[minmax(0,1fr)_240px]"}`}>
         <article className="article w-full min-w-0">
           {meta.category === DEV_CATEGORY ? (
             <Link className="back" href="/tecnologia/">Voltar para as trilhas</Link>
@@ -30,12 +32,31 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           )}
           <p className="article-meta">{meta.series ?? meta.category}, {formatDate(meta.date)}, {meta.readingTime} min de leitura</p>
           <h1>{meta.title}</h1>
-          <p className="article-lead">{meta.description}</p>
-          <div className="lg:hidden"><ArticleToc items={toc} /></div>
-          <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+          {visual ? (
+            <>
+              <figure className="diagram" dangerouslySetInnerHTML={{ __html: getDiagram(meta.diagram!) }} />
+              <div className="takeaways">
+                <p className="takeaways-label">Em 30 segundos</p>
+                <ol>
+                  {meta.summary!.map((line) => <li key={line}>{line}</li>)}
+                </ol>
+                {meta.take && <p className="take"><strong>Meu pitaco:</strong> {meta.take}</p>}
+              </div>
+              <details className="more">
+                <summary>Quero o detalhe <span>({meta.readingTime} min)</span></summary>
+                <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+              </details>
+            </>
+          ) : (
+            <>
+              <p className="article-lead">{meta.description}</p>
+              <div className="lg:hidden"><ArticleToc items={toc} /></div>
+              <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+            </>
+          )}
           <CodeCopy />
         </article>
-        <aside className="hidden lg:block"><ArticleToc items={toc} /></aside>
+        {!visual && <aside className="hidden lg:block"><ArticleToc items={toc} /></aside>}
       </main>
     </>
   );
