@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useDualMode } from "@/components/DualModeProvider";
+import { SocialLinks } from "@/components/SocialLinks";
 
 const links = [
   { href: "/", label: "Início" },
@@ -39,6 +40,7 @@ export function Header() {
         </Link>
 
         <div className="flex items-center gap-2 sm:gap-3">
+          <SocialLinks className={agent ? "text-zinc-100" : "text-navy"} />
           {agent && (
             <button
               type="button"

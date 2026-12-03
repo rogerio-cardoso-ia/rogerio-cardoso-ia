@@ -44,7 +44,6 @@ export function HumanHomeView() {
       {/* Hero */}
       <section className={`mx-auto grid max-w-[1180px] items-center gap-12 px-4 pb-16 pt-12 sm:px-6 md:pb-24 md:pt-20 ${photo ? "md:grid-cols-[1.25fr_1fr]" : "[&>div]:max-w-[820px]"}`}>
         <div className="flex flex-col gap-6">
-          <p className="font-hand text-3xl font-bold leading-none text-royal">Oi, eu sou o Rogério.</p>
           <h1 className="text-[clamp(38px,5.6vw,64px)] font-extrabold leading-[1.04] tracking-tight text-navy text-balance">
             A tecnologia muda toda hora. Quem tem estrada aprende mais rápido.
           </h1>
