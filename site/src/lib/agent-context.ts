@@ -4,6 +4,7 @@
 import { z } from "zod";
 import { author, contact, credentials, devTracks, siteUrl } from "@/content/registry";
 import { type ArticleMeta, getArticleMarkdown, listArticles } from "@/lib/articles";
+import { getEcosystem } from "@/lib/ecosystem";
 import { Audience, AuthorSchema, TrackSchema } from "@/lib/schemas";
 
 export type AgentContext = {
@@ -22,6 +23,7 @@ const levelLabel: Record<string, string> = { experiente: "quem já tem experiên
 export function buildLlmsTxt(): string {
   const articles = listArticles("all");
   const main = articles;
+  const eco = getEcosystem();
   const line = (a: ArticleMeta) =>
     `- [${a.title}](${articleUrl(a)}): ${a.description} (${a.readingTime} min; público: ${a.audience.map((x) => audienceLabel[x]).join(" e ")}; tags: ${a.tags.join(", ")})`;
 
@@ -41,6 +43,12 @@ export function buildLlmsTxt(): string {
     "## Trilhas",
     "",
     ...devTracks.map((t) => `- [${t.title}](${siteUrl}/tecnologia/): ${t.text} (público: ${audienceLabel[t.audience]}; para ${levelLabel[t.level]})`),
+    "",
+    `## Ecossistema: ${eco.title}`,
+    "",
+    "Os artigos formam um caminho só, nesta ordem:",
+    "",
+    ...eco.stages.map((s, i) => `${i + 1}. ${s.title} ${s.text}: ${s.articles.map((a) => `[${a.title}](${articleUrl(a)})`).join("; ")}`),
     "",
     "## Artigos",
     "",

@@ -46,6 +46,22 @@ export const TrackSchema = z.object({
 });
 export type Track = z.infer<typeof TrackSchema>;
 
+// The ecosystem: one ordered path from the problem to the system running. Each stage lists article slugs in reading order.
+export const EcosystemStageSchema = z.object({
+  title: z.string().min(1),
+  text: z.string().min(1),
+  slugs: z.array(z.string().regex(/^[a-z0-9-]+$/)).min(1),
+});
+export const EcosystemSchema = z.object({
+  title: z.string().min(1),
+  text: z.string().min(1),
+  stages: z.array(EcosystemStageSchema).min(2),
+}).refine((e) => {
+  const all = e.stages.flatMap((s) => s.slugs);
+  return new Set(all).size === all.length;
+}, { message: "an article can appear only once in the ecosystem", path: ["stages"] });
+export type Ecosystem = z.infer<typeof EcosystemSchema>;
+
 export const BentoTrackSchema = z.object({
   kicker: z.string().min(1),
   title: z.string().min(1),
@@ -94,6 +110,7 @@ export const SiteDataSchema = z.object({
   credentials: z.array(z.string().min(1)).min(1),
   timeline: z.array(TimelineItemSchema).min(1),
   tracks: z.array(TrackSchema).min(1),
+  ecosystem: EcosystemSchema,
   bentoTracks: z.object({ devs: BentoTrackSchema, product: BentoTrackSchema }),
   projects: z.array(ProjectSchema),
   techStats: z.array(StatSchema),

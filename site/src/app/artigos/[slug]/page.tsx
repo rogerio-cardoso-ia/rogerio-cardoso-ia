@@ -4,6 +4,7 @@ import { ArticleToc } from "@/components/article/ArticleToc";
 import { BffFlow } from "@/components/article/BffFlow";
 import { PodFlow } from "@/components/article/PodFlow";
 import { CodeCopy } from "@/components/article/CodeCopy";
+import { EcosystemTrail } from "@/components/article/EcosystemTrail";
 import { DEV_CATEGORY, formatDate, getArticle, getDiagram, listArticles } from "@/lib/articles";
 
 export const dynamicParams = false;
@@ -64,6 +65,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
             </>
           )}
+          <EcosystemTrail slug={slug} />
           <CodeCopy />
         </article>
         {!visual && <aside className="hidden lg:block"><ArticleToc items={toc} /></aside>}

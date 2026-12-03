@@ -23,6 +23,7 @@ const data = SiteDataSchema.parse({
   timeline: raw.timeline,
   // Tracks with a journey map list their topics in the branches; the flat list is derived for the agent views.
   tracks: raw.devTracks.map((t) => ("branches" in t && t.branches ? { ...t, topics: t.branches.flatMap((b) => b.topics.map((x) => x.title)) } : t)),
+  ecosystem: raw.ecosystem,
   bentoTracks: raw.bentoTracks,
   projects: filled(raw.projects),
   techStats: raw.techStats,
@@ -37,6 +38,7 @@ export const {
   photo,
   credentials,
   timeline,
+  ecosystem,
   bentoTracks,
   projects,
   techStats,

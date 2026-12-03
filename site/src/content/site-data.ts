@@ -97,6 +97,19 @@ export const projects: {
   },
 ];
 
+// The ecosystem: how the articles connect into one path, from the problem to the system running.
+// Each article page shows where it sits, with the previous and next stop. Slugs must exist (the build fails otherwise).
+export const ecosystem = {
+  title: "Do problema ao sistema no ar",
+  text: "Cada artigo é uma parada do mesmo caminho. Veja onde este se encaixa e siga para a próxima.",
+  stages: [
+    { title: "Descobrir", text: "o problema certo", slugs: ["para-que-serve-discovery", "discovery-com-ia"] },
+    { title: "Modelar", text: "o fluxo do negócio", slugs: ["event-storming-para-pm-e-po", "legado-x-modernizacao"] },
+    { title: "Integrar", text: "os sistemas", slugs: ["o-que-e-uma-api", "bff-backend-for-frontend"] },
+    { title: "Rodar", text: "em produção", slugs: ["jar-docker-imagem-container-pod", "pod-x-load-balancer"] },
+  ],
+};
+
 // Experienced people come first: they are the main focus. Beginners have their own track.
 // Main tracks are journeys: branches are ordered steps, shown as a mind map on /tecnologia.
 // A topic with slug links to that article (the build fails if it does not exist); without slug it shows as "em breve".
