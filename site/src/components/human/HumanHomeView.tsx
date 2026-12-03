@@ -3,7 +3,7 @@ import { ChoiceCards } from "@/components/ChoiceCards";
 import { ContactBand } from "@/components/ContactBand";
 import { contact, impactGoal, photo, techStats } from "@/content/registry";
 import { T } from "@/components/T";
-import { homeCopy, ui } from "@/content/ui-copy";
+import { aiSkills, homeCopy, ui } from "@/content/ui-copy";
 
 // Counts come from techStats (site-data.ts): first entry is placements, second is promotions.
 const placed = Number(techStats[0]?.value ?? 0);
@@ -107,6 +107,16 @@ export function HumanHomeView() {
               </li>
             ))}
           </ul>
+          <div className="flex flex-col gap-2">
+            <p className="text-sm font-bold uppercase tracking-wide text-slate-500"><T t={homeCopy.aiSkillsLabel} /></p>
+            <ul className="flex flex-wrap gap-2">
+              {aiSkills.map((t) => (
+                <li key={t.pt} className="rounded-full border border-royal/30 bg-royal/10 px-3 py-1 text-sm font-semibold text-royal">
+                  <T t={t} />
+                </li>
+              ))}
+            </ul>
+          </div>
           <p className="leading-relaxed text-slate-600"><T t={homeCopy.about} /></p>
           <p className="text-slate-600">
             <T t={homeCopy.codeOn} /> <a className="font-semibold text-royal underline-offset-4 hover:underline" href={contact.github}>GitHub</a>.{" "}

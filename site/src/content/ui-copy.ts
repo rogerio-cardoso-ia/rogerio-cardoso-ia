@@ -91,6 +91,7 @@ export const homeCopy = {
   badgeYears: { pt: "+10 anos no mercado financeiro (SP)", en: "10+ years in the financial market (São Paulo)" },
   badgeStack: { pt: "VB6 → .NET e Java → Python e IA", en: "VB6 → .NET and Java → Python and AI" },
   badgeStudy: { pt: "Eng. de Computação · MBA USP · IA na FIAP", en: "Computer Eng. · MBA USP · AI at FIAP" },
+  aiSkillsLabel: { pt: "Na prática com IA", en: "Hands-on AI" },
   codeOn: { pt: "Código e projetos no", en: "Code and projects on" },
   newsOn: { pt: "Novidades no", en: "News on" },
 } satisfies Record<string, L>;
@@ -190,4 +191,20 @@ export const credentialsEn = [
   "MBA in Software Engineering from USP",
   "Specialization in Artificial Intelligence from FIAP",
   "More than 10 years building systems for the financial market",
+];
+
+// AI keywords shown as chips in the About section (FIAP AI Experts program).
+export const aiSkills: L[] = [
+  { pt: "RAG", en: "RAG" },
+  { pt: "Embeddings", en: "Embeddings" },
+  { pt: "Busca híbrida (BM25 + semântica)", en: "Hybrid search (BM25 + semantic)" },
+  { pt: "LangGraph", en: "LangGraph" },
+  { pt: "Multi-agentes (CrewAI)", en: "Multi-agent (CrewAI)" },
+  { pt: "MCP", en: "MCP" },
+  { pt: "Google ADK", en: "Google ADK" },
+  { pt: "Guardrails", en: "Guardrails" },
+  { pt: "Observabilidade (Langfuse, LangSmith)", en: "Observability (Langfuse, LangSmith)" },
+  { pt: "n8n", en: "n8n" },
+  { pt: "Ollama", en: "Ollama" },
+  { pt: "FinOps de LLM", en: "LLM FinOps" },
 ];
