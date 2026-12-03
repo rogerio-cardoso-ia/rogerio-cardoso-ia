@@ -33,6 +33,10 @@ take: "..."                     # optional, the author's one-line opinion
 ---
 ```
 
+## Journey maps (/tecnologia)
+
+Main tracks (`level: "experiente"`) list their topics as ordered `branches` in `site-data.ts`; each topic may have a `slug`. The registry derives the flat `topics` list for the agent views. A `slug` that does not match a published article fails the build. When you publish an article that is on a map, add its `slug` there.
+
 ## Visual-first articles (preferred for new articles)
 
 Readers skim. When `diagram` is set, the page shows title, diagram, the 3 summary lines and the optional take; the full text is collapsed under "Quero o detalhe". `llms-full.txt` gets the summary plus the full text.

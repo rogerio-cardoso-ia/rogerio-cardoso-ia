@@ -30,6 +30,10 @@ export const ContactSchema = z.object({
 export const Level = z.enum(["experiente", "comecando"]);
 export type Level = z.infer<typeof Level>;
 
+// A topic in a journey map. With slug it links to a published article; without it, it is shown as "em breve".
+export const MapTopicSchema = z.object({ title: z.string().min(1), slug: z.string().regex(/^[a-z0-9-]+$/).optional() });
+export const MapBranchSchema = z.object({ title: z.string().min(1), topics: z.array(MapTopicSchema).min(1) });
+
 export const TrackSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   audience: Audience,
@@ -37,7 +41,10 @@ export const TrackSchema = z.object({
   title: z.string().min(1),
   text: z.string().min(1),
   topics: z.array(z.string().min(1)).min(1),
+  // Ordered branches of the journey mind map (main tracks). topics is derived from them in the registry.
+  branches: z.array(MapBranchSchema).min(2).optional(),
 });
+export type Track = z.infer<typeof TrackSchema>;
 
 export const BentoTrackSchema = z.object({
   kicker: z.string().min(1),

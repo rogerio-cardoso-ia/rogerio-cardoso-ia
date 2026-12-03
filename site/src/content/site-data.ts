@@ -98,6 +98,8 @@ export const projects: {
 ];
 
 // Experienced people come first: they are the main focus. Beginners have their own track.
+// Main tracks are journeys: branches are ordered steps, shown as a mind map on /tecnologia.
+// A topic with slug links to that article (the build fails if it does not exist); without slug it shows as "em breve".
 export const devTracks = [
   {
     id: "lapidar-quem-tem-estrada",
@@ -105,12 +107,29 @@ export const devTracks = [
     level: "experiente" as const,
     title: "Lapidar quem já tem estrada",
     text: "Para devs que conhecem sistemas e fluxos antigos por dentro e querem se atualizar sem jogar fora o que já sabem.",
-    topics: [
-      "Legado x modernização: acabou a era do projeto de milhões",
-      "Do VB6, .NET e Java para arquitetura moderna: o que muda de verdade",
-      "Como entender um sistema que ninguém documentou",
-      "IA com regras: como evitar que o modelo erre no que importa",
-      "Usar IA no trabalho sem ficar dependente dela",
+    branches: [
+      {
+        title: "Legado e modernização",
+        topics: [
+          { title: "Legado x modernização: acabou a era do projeto de milhões", slug: "legado-x-modernizacao" },
+          { title: "Como entender um sistema que ninguém documentou" },
+          { title: "Do VB6, .NET e Java para arquitetura moderna: o que muda de verdade" },
+        ],
+      },
+      {
+        title: "IA no dia a dia",
+        topics: [
+          { title: "IA com regras: como evitar que o modelo erre no que importa" },
+          { title: "Usar IA no trabalho sem ficar dependente dela" },
+        ],
+      },
+      {
+        title: "Falar a língua do negócio",
+        topics: [
+          { title: "Event Storming explicado para PMs", slug: "event-storming-para-pm-e-po" },
+          { title: "O que é uma API, explicado sem código", slug: "o-que-e-uma-api" },
+        ],
+      },
     ],
   },
   {
@@ -119,13 +138,32 @@ export const devTracks = [
     level: "experiente" as const,
     title: "De PM a product builder",
     text: "Para PMs (que muitas vezes também fazem o papel de PO), gestores e quem decide o produto: entender engenharia, prototipar com IA e conversar de igual com o time, sem virar programador.",
-    topics: [
-      "De PM a product builder: o que muda e como se preparar",
-      "PM e PO: qual a diferença?",
-      "Discovery: para que serve, de verdade",
-      "Event Storming explicado para PMs",
-      "O que é uma API, explicado sem código",
-      "IA no produto: quando faz sentido e quanto custa",
+    branches: [
+      {
+        title: "Entender o papel",
+        topics: [
+          { title: "PM e PO: qual a diferença?", slug: "pm-e-po-qual-a-diferenca" },
+          { title: "De PM a product builder: o que muda e como se preparar", slug: "do-po-ao-product-builder" },
+        ],
+      },
+      {
+        title: "Descobrir o problema certo",
+        topics: [
+          { title: "Discovery: para que serve, de verdade", slug: "para-que-serve-discovery" },
+          { title: "Event Storming explicado para PMs", slug: "event-storming-para-pm-e-po" },
+        ],
+      },
+      {
+        title: "Entender a engenharia",
+        topics: [
+          { title: "O que é uma API, explicado sem código", slug: "o-que-e-uma-api" },
+          { title: "Legado x modernização: acabou a era do projeto de milhões", slug: "legado-x-modernizacao" },
+        ],
+      },
+      {
+        title: "IA no produto",
+        topics: [{ title: "IA no produto: quando faz sentido e quanto custa" }],
+      },
     ],
   },
   {

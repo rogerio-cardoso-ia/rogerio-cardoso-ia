@@ -412,3 +412,42 @@ html { scroll-padding-top: 88px; }
   .prose .code-block .code-copy:focus-visible { outline: 2px solid var(--color-terminal-accent); outline-offset: 2px; }
   .prose h2 { scroll-margin-top: 96px; }
 }
+
+/* Journey mind map (/tecnologia). Phones: vertical tree. Desktop: center on the left, branches to the right. */
+.mm-tabs { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.mm-tabs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; }
+.mm-tabs a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.mm { margin-top: 40px; scroll-margin-top: 96px; display: grid; gap: 0; }
+.mm-root { position: relative; z-index: 1; padding: 20px 22px; border-radius: 20px; background: var(--ink); color: #fff; }
+.mm-root h3 { font-size: 24px; line-height: 1.2; color: #fff; margin-top: 4px; }
+.mm-root p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: #cbd5e1; }
+.mm-kicker { font-size: 13px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #93c5fd; }
+.mm-branches { list-style: none; margin: 0 0 0 18px; padding: 0; }
+.mm-branch { position: relative; padding: 18px 0 6px 20px; }
+.mm-branch::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ink); }
+.mm-branch:last-child::after { bottom: auto; height: 36px; }
+.mm-branch::before { content: ""; position: absolute; left: 0; top: 34px; width: 14px; border-top: 2px solid var(--ink); }
+.mm-node { display: inline-flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; color: var(--ink); }
+.mm-step { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--color-accent); color: #fff; font-size: 16px; }
+.mm-leaves { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.mm-leaf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; padding: 10px 14px; border-radius: 12px; font-size: 16px; line-height: 1.35; }
+.mm-leaf.is-live { background: #fff; border: 2px solid var(--ink); color: var(--ink); font-weight: 700; text-decoration: none; transition: transform .15s; }
+.mm-leaf.is-live:hover { transform: translateX(3px); }
+.mm-leaf.is-live:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.mm-leaf.is-soon { border: 2px dashed #cbd5e1; color: var(--ink-3); }
+.mm-meta, .mm-badge { flex: none; font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.mm-badge { padding: 2px 8px; border-radius: 999px; background: #f1f5f9; }
+@media (min-width: 900px) {
+  .mm { grid-template-columns: 280px 1fr; align-items: center; column-gap: 32px; }
+  .mm-root { align-self: center; }
+  .mm-branches { margin: 0 0 0 0; padding: 0; border-left: 0; position: relative; }
+  .mm-branches::after { content: ""; position: absolute; left: -32px; top: 50%; width: 32px; border-top: 2px solid var(--ink); }
+  .mm-branch { display: grid; grid-template-columns: 250px 1fr; align-items: start; gap: 16px; padding: 12px 0 12px 32px; }
+  .mm-branch::before { top: 40px; width: 28px; }
+  .mm-branch:first-child::after { top: 40px; }
+  .mm-branch:last-child::after { height: 40px; }
+  .mm-branch:only-child::after { display: none; }
+  .mm-leaf { flex-wrap: nowrap; }
+  .mm-node { margin-top: 6px; }
+  .mm-leaves { margin: 0; padding-left: 20px; border-left: 2px dashed var(--line); }
+}

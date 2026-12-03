@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactBand } from "@/components/ContactBand";
-import { contact, devTracks, techResults, techStats } from "@/content/registry";
-import { formatDate, listArticles, listSeries } from "@/lib/articles";
-import { ArticleCards } from "@/components/ArticleCards";
+import { devTracks, techResults, techStats } from "@/content/registry";
+import { JourneyMap } from "@/components/JourneyMap";
 
 export const metadata: Metadata = {
   title: "Trilhas",
@@ -17,8 +16,8 @@ const levels = [
 ] as const;
 
 export default function Tecnologia() {
-  const articles = listArticles("devs");
-  const fundamentals = listSeries("Fundamentos");
+  const main = devTracks.filter((t) => t.level === "experiente" && t.branches);
+  const beginners = devTracks.filter((t) => t.level === "comecando");
   return (
     <>
       <main>
@@ -58,66 +57,39 @@ export default function Tecnologia() {
             </p>
           </div>
 
-          {levels.map((lv) => {
-            const tracks = devTracks.filter((t) => t.level === lv.id);
-            if (tracks.length === 0) return null;
-            return (
-              <div key={lv.id} className="stack" style={{ marginTop: 48 }}>
-                <h2 id={`trilhas-${lv.id}`}>{lv.title}</h2>
-                <p className="muted">{lv.text}</p>
-                <div className="tracks" aria-labelledby={`trilhas-${lv.id}`}>
-                  {tracks.map((t) => (
-                    <div className="track" key={t.id}>
-                      <h3>{t.title}</h3>
-                      <p className="muted">{t.text}</p>
-                      <ul>
-                        {t.topics.map((topic) => <li key={topic}>{topic}</li>)}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </section>
-
-        {fundamentals.length > 0 && (
-          <section className="wrap section" aria-labelledby="fundamentos" style={{ paddingTop: 0 }}>
-            <div className="stack intro">
-              <h2 id="fundamentos">Fundamentos</h2>
-              <p className="lead">
-                O porquê das práticas que todo PM e dev encontra no trabalho. Comece por aqui.
-              </p>
+          <div className="stack" style={{ marginTop: 48 }}>
+            <h2 id="trilhas-experiente">Escolha a sua jornada</h2>
+            <p className="muted">Siga os passos na ordem. O que já está publicado tem link; o resto está na fila.</p>
+            <div className="mm-tabs" role="navigation" aria-label="Jornadas">
+              <a href="#mapa-engenharia">Sou de engenharia</a>
+              <a href="#mapa-negocio">Sou de negócio</a>
             </div>
-            <ArticleCards articles={fundamentals} />
-          </section>
-        )}
+          </div>
+          {main.map((t) => (
+            <JourneyMap key={t.id} track={t} label={t.audience === "engenharia" ? "Jornada Engenharia" : "Jornada Negócio"} />
+          ))}
 
-        <section className="surface">
-          <div className="wrap section">
-            <h2 className="intro">Todos os artigos</h2>
-            {articles.length > 0 ? (
-              <div className="rows">
-                {articles.map((a) => (
-                  <Link key={a.slug} href={`/artigos/${a.slug}/`} className="row article-row">
-                    <span className="row-body">
-                      <span className="article-row-title">{a.title}</span>
-                      <span className="muted">{a.description}</span>
-                    </span>
-                    <span className="article-row-meta">{formatDate(a.date)}, {a.readingTime} min</span>
-                  </Link>
+          {beginners.length > 0 && (
+            <div className="stack" style={{ marginTop: 64 }}>
+              <h2 id="trilhas-comecando">{levels[1].title}</h2>
+              <p className="muted">{levels[1].text}</p>
+              <div className="tracks" aria-labelledby="trilhas-comecando">
+                {beginners.map((t) => (
+                  <div className="track" key={t.id}>
+                    <h3>{t.title}</h3>
+                    <p className="muted">{t.text}</p>
+                    <ul>
+                      {t.topics.map((topic) => <li key={topic}>{topic}</li>)}
+                    </ul>
+                  </div>
                 ))}
               </div>
-            ) : (
-              <div className="empty">
-                <h3>O primeiro artigo está sendo escrito</h3>
-                <p className="muted">
-                  Os temas acima são a fila. Enquanto isso, acompanhe pelo <a href={contact.linkedin}>LinkedIn</a> e
-                  veja o código no <a href={contact.github}>GitHub</a>.
-                </p>
-              </div>
-            )}
-          </div>
+            </div>
+          )}
+
+          <p style={{ marginTop: 40 }}>
+            <Link href="/artigos/" className="back">Ver todos os artigos</Link>
+          </p>
         </section>
 
         <ContactBand
