@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleToc } from "@/components/article/ArticleToc";
+import { BffFlow } from "@/components/article/BffFlow";
 import { CodeCopy } from "@/components/article/CodeCopy";
 import { DEV_CATEGORY, formatDate, getArticle, getDiagram, listArticles } from "@/lib/articles";
 
 export const dynamicParams = false;
+
+// Animated diagrams, keyed by the article's `interactive` frontmatter field.
+const INTERACTIVES = { "bff-flow": BffFlow } as const;
 
 export function generateStaticParams() {
   return listArticles().map((a) => ({ slug: a.slug }));
@@ -20,7 +24,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const { meta, html, toc } = getArticle(slug);
   // Visual-first articles: diagram, three takeaways, full text collapsed. Single centered column, no side index.
-  const visual = Boolean(meta.diagram && meta.summary);
+  const visual = Boolean((meta.diagram || meta.interactive) && meta.summary);
+  const Interactive = meta.interactive ? INTERACTIVES[meta.interactive] : null;
   return (
     <>
       <main className={`mx-auto grid max-w-[1180px] grid-cols-[minmax(0,1fr)] gap-10 px-4 pb-24 pt-10 sm:px-6 ${visual ? "" : "lg:grid-cols-[minmax(0,1fr)_240px]"}`}>
@@ -34,7 +39,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <h1>{meta.title}</h1>
           {visual ? (
             <>
-              <figure className="diagram" dangerouslySetInnerHTML={{ __html: getDiagram(meta.diagram!) }} />
+              {Interactive ? (
+                <figure className="diagram diagram-live"><Interactive /></figure>
+              ) : (
+                <figure className="diagram" dangerouslySetInnerHTML={{ __html: getDiagram(meta.diagram!) }} />
+              )}
               <div className="takeaways">
                 <p className="takeaways-label">Em 30 segundos</p>
                 <ol>

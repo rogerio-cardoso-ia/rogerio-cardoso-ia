@@ -81,7 +81,9 @@ export const ArticleFrontmatterSchema = z.object({
   diagram: z.string().regex(/^[a-z0-9-]+\.svg$/, "diagram must be a file name like my-topic.svg").optional(),
   summary: z.array(z.string().min(10)).length(3, "summary must have exactly 3 lines").optional(),
   take: z.string().min(10).optional(),
-}).refine((a) => !a.diagram || a.summary, { message: "an article with a diagram needs a summary", path: ["summary"] });
+  // Animated diagram rendered by a client component (mapped in src/app/artigos/[slug]/page.tsx). Same visual-first layout as diagram.
+  interactive: z.enum(["bff-flow"]).optional(),
+}).refine((a) => !(a.diagram || a.interactive) || a.summary, { message: "an article with a diagram needs a summary", path: ["summary"] });
 export type ArticleFrontmatter = z.infer<typeof ArticleFrontmatterSchema>;
 
 export const SiteDataSchema = z.object({
