@@ -23,19 +23,22 @@ export const author = {
     "Ajuda quem tem estrada em engenharia e em negócio a se atualizar em arquitetura moderna e IA sem recomeçar do zero. Escreve artigos curtos sobre arquitetura, IA em produção, produto e carreira.",
 };
 
-// Bento cards on the home page.
-export const bentoTracks = {
-  devs: {
-    kicker: "Trilha Engenharia",
+// The two contexts. The home only asks "engenharia or negócio?"; each one opens its own page
+// (/engenharia/ and /negocio/) with the journey, the articles and the ecosystem for that reader.
+export const contexts = {
+  engenharia: {
+    label: "Engenharia",
+    kicker: "Sou de engenharia",
     title: "Engenharia que aguenta produção",
-    text: "Para quem já tem estrada: legado, arquitetura e IA em produção, sem jogar fora o que você já sabe.",
-    topics: ["Legado x modernização", "Guardrails", "RAG", "Avaliação determinística"],
+    text: "Para devs que conhecem sistemas antigos por dentro: legado, arquitetura moderna e IA em produção, sem jogar fora o que você já sabe.",
+    topics: ["Legado x modernização", "BFF e microsserviços", "IA com regras", "Do commit ao ar"],
   },
-  product: {
-    kicker: "Trilha Negócio",
+  negocio: {
+    label: "Negócio",
+    kicker: "Sou de negócio",
     title: "Decidir sem precisar codar",
-    text: "Para PMs, gestores e quem decide o produto: decisões técnicas e o que está por trás de um produto com IA.",
-    topics: ["Custo de LLMs", "Latência", "APIs", "Ciclo de vida de software"],
+    text: "Para PMs, gestores e quem decide o produto: entender a engenharia, prototipar com IA e conversar de igual com o time.",
+    topics: ["Discovery", "APIs sem código", "Event Storming", "IA no produto"],
   },
 };
 
@@ -215,7 +218,7 @@ export const ecosystemPage = {
 };
 
 // Experienced people come first: they are the main focus. Beginners have their own track.
-// Main tracks are journeys: branches are ordered steps, shown as a mind map on /tecnologia.
+// Main tracks are journeys: branches are ordered steps, shown as a mind map on /engenharia and /negocio.
 // A topic with slug links to that article (the build fails if it does not exist); without slug it shows as "em breve".
 export const devTracks = [
   {

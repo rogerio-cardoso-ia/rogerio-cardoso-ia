@@ -65,7 +65,8 @@ export const EcosystemSchema = z.object({
 }, { message: "an article can appear only once in the ecosystem", path: ["stages"] });
 export type Ecosystem = z.infer<typeof EcosystemSchema>;
 
-export const BentoTrackSchema = z.object({
+export const ContextSchema = z.object({
+  label: z.string().min(1),
   kicker: z.string().min(1),
   title: z.string().min(1),
   text: z.string().min(1),
@@ -114,7 +115,7 @@ export const SiteDataSchema = z.object({
   timeline: z.array(TimelineItemSchema).min(1),
   tracks: z.array(TrackSchema).min(1),
   ecosystem: EcosystemSchema,
-  bentoTracks: z.object({ devs: BentoTrackSchema, product: BentoTrackSchema }),
+  contexts: z.object({ engenharia: ContextSchema, negocio: ContextSchema }),
   projects: z.array(ProjectSchema),
   techStats: z.array(StatSchema),
   techResults: z.array(ResultSchema),

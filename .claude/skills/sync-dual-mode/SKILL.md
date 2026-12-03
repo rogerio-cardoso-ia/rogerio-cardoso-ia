@@ -10,7 +10,7 @@ The site has two views of the same content. Never edit one without the other: bo
 ## Source of truth
 
 - `site/src/lib/schemas.ts`: Zod schemas. Change the schema first when a field is new.
-- `site/src/content/site-data.ts`: raw content (author, tracks, projects, results).
+- `site/src/content/site-data.ts`: raw content (author, contexts, tracks, projects, results). `contexts` drives the home choice and the /engenharia and /negocio pages.
 - `site/src/content/registry.ts`: validates `site-data.ts` with Zod at build time. Components import only from here.
 - `site/src/content/articles/*.md`: articles. Files starting with `_` are templates and are not published.
 - `site/src/lib/agent-context.ts`: builds every machine view (llms.txt, llms-full.txt, schema.json, agent card, JSON-LD).
@@ -33,7 +33,7 @@ take: "..."                     # optional, the author's one-line opinion
 ---
 ```
 
-## Journey maps (/tecnologia)
+## Journey maps (/engenharia and /negocio)
 
 Main tracks (`level: "experiente"`) list their topics as ordered `branches` in `site-data.ts`; each topic may have a `slug`. The registry derives the flat `topics` list for the agent views. A `slug` that does not match a published article fails the build. When you publish an article that is on a map, add its `slug` there.
 

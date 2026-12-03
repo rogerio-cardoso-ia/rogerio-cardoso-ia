@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { BackToContext } from "@/components/BackToContext";
 import { ArticleToc } from "@/components/article/ArticleToc";
 import { BffFlow } from "@/components/article/BffFlow";
 import { PodFlow } from "@/components/article/PodFlow";
@@ -8,7 +8,7 @@ import { DnsFlow } from "@/components/article/DnsFlow";
 import { SecretFlow } from "@/components/article/SecretFlow";
 import { CodeCopy } from "@/components/article/CodeCopy";
 import { EcosystemTrail } from "@/components/article/EcosystemTrail";
-import { DEV_CATEGORY, formatDate, getArticle, getDiagram, listArticles } from "@/lib/articles";
+import { formatDate, getArticle, getDiagram, listArticles } from "@/lib/articles";
 
 export const dynamicParams = false;
 
@@ -35,11 +35,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     <>
       <main className={`mx-auto grid max-w-[1180px] grid-cols-[minmax(0,1fr)] gap-10 px-4 pb-24 pt-10 sm:px-6 ${visual ? "" : "lg:grid-cols-[minmax(0,1fr)_240px]"}`}>
         <article className="article w-full min-w-0">
-          {meta.category === DEV_CATEGORY ? (
-            <Link className="back" href="/tecnologia/">Voltar para as trilhas</Link>
-          ) : (
-            <Link className="back" href="/artigos/">Todos os artigos</Link>
-          )}
+          <BackToContext />
           <p className="article-meta">{meta.series ?? meta.category}, {formatDate(meta.date)}, {meta.readingTime} min de leitura</p>
           <h1>{meta.title}</h1>
           {visual ? (

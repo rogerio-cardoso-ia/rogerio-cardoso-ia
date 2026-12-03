@@ -1,118 +1,33 @@
 import Link from "next/link";
-import { ArrowUpRight, Clock } from "lucide-react";
+import { ChoiceCards } from "@/components/ChoiceCards";
 import { ContactBand } from "@/components/ContactBand";
-import { ArchitectureFlow } from "@/components/human/ArchitectureFlow";
-import { BentoCard, BentoGrid } from "@/components/magicui/bento-grid";
-import { bentoTracks, contact, credentials, photo, techResults, techStats } from "@/content/registry";
-import { formatDate, listArticles } from "@/lib/articles";
+import { contact, credentials, photo, techResults, techStats } from "@/content/registry";
 
-const card = "rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_1px_0_rgba(15,23,42,0.04)] sm:p-7";
-
-function TrackCard({ track, tone }: { track: (typeof bentoTracks)["devs"]; tone: "terracotta" | "periwinkle" }) {
-  return (
-    <Link
-      href="/tecnologia/"
-      className={`${card} group flex flex-col gap-4 transition-colors hover:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal`}
-    >
-      <span
-        className={`self-start rounded-[4px] px-3 py-1 font-hand text-xl font-bold text-navy shadow-sm ${
-          tone === "terracotta" ? "-rotate-2 bg-terracotta" : "rotate-2 bg-periwinkle"
-        }`}
-      >
-        {track.kicker}
-      </span>
-      <h3 className="text-2xl font-extrabold leading-tight tracking-tight text-navy">{track.title}</h3>
-      <p className="text-[15px] leading-relaxed text-slate-600">{track.text}</p>
-      <ul className="flex flex-wrap gap-2" aria-label="Temas">
-        {track.topics.map((t) => (
-          <li key={t} className="rounded-full border border-slate-200 px-3 py-1 text-[13px] font-medium text-slate-700">
-            {t}
-          </li>
-        ))}
-      </ul>
-      <span className="mt-auto inline-flex items-center gap-1 text-sm font-bold text-royal">
-        Ver a trilha <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-      </span>
-    </Link>
-  );
-}
-
+// The home is one choice: engenharia or negócio. Everything else lives behind it, on /engenharia/ and /negocio/.
 export function HumanHomeView() {
-  const latest = listArticles("devs").slice(0, 4);
   return (
     <main>
-      {/* Hero */}
-      <section className={`mx-auto grid max-w-[1180px] items-center gap-12 px-4 pb-16 pt-12 sm:px-6 md:pb-24 md:pt-20 ${photo ? "md:grid-cols-[1.25fr_1fr]" : "[&>div]:max-w-[820px]"}`}>
-        <div className="flex flex-col gap-6">
-          <h1 className="text-[clamp(38px,5.6vw,64px)] font-extrabold leading-[1.04] tracking-tight text-navy text-balance">
-            A tecnologia muda toda hora. Quem tem estrada aprende mais rápido.
-          </h1>
-          <p className="max-w-[60ch] text-lg leading-relaxed text-slate-600">
-            Para quem tem estrada em engenharia ou em negócio, conhece sistemas antigos por dentro e quer se atualizar em arquitetura
-            moderna e IA sem recomeçar do zero. Conteúdo direto, de um engenheiro de computação que constrói sistemas há
-            mais de 10 anos.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <Link href="/artigos/?para=engenharia" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-navy px-6 font-bold text-white shadow-[0_4px_0_#020617] transition-transform hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal">
-              Sou de engenharia
-            </Link>
-            <Link href="/artigos/?para=negocio" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-navy px-6 font-bold text-white shadow-[0_4px_0_#020617] transition-transform hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal">
-              Sou de negócio
-            </Link>
-            </div>
-            <Link
-              href="/tecnologia/"
-              className="inline-flex min-h-12 items-center px-2 font-bold text-navy underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal"
-            >
-              Ver as trilhas
-            </Link>
+      {/* Hero + choice */}
+      <section className="mx-auto flex max-w-[1180px] flex-col gap-10 px-4 pb-16 pt-10 sm:px-6 md:pb-24 md:pt-16">
+        <div className={`grid items-center gap-10 ${photo ? "md:grid-cols-[1.4fr_1fr]" : ""}`}>
+          <div className="flex max-w-[820px] flex-col gap-5">
+            <h1 className="text-[clamp(36px,5.2vw,60px)] font-extrabold leading-[1.04] tracking-tight text-navy text-balance">
+              A tecnologia muda toda hora. Quem tem estrada aprende mais rápido.
+            </h1>
+            <p className="max-w-[60ch] text-lg leading-relaxed text-slate-600">
+              Para quem conhece sistemas antigos por dentro e quer se atualizar em arquitetura moderna e IA sem recomeçar do zero.
+              Escolha o seu lado:
+            </p>
           </div>
+          {/* Photo only when there is a real one: a placeholder card filled a whole phone screen. */}
+          {photo && (
+            <figure className="mx-auto w-full max-w-[220px] md:max-w-[300px]" aria-label="Rogério Cardoso">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={photo} alt="Rogério Cardoso" className="aspect-[4/5] w-full rounded-3xl object-cover shadow-[0_30px_60px_-30px_rgba(15,23,42,0.7)]" />
+            </figure>
+          )}
         </div>
-
-        {/* Photo only when there is a real one: a placeholder card filled a whole phone screen. */}
-        {photo && (
-          <figure className="mx-auto w-full max-w-[220px] md:max-w-[340px]" aria-label="Rogério Cardoso">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photo} alt="Rogério Cardoso" className="aspect-[4/5] w-full rounded-3xl object-cover shadow-[0_30px_60px_-30px_rgba(15,23,42,0.7)]" />
-          </figure>
-        )}
-      </section>
-
-      {/* Bento grid */}
-      <section id="arquitetura" aria-label="Trilhas, arquitetura e artigos" className="mx-auto max-w-[1180px] px-4 pb-20 sm:px-6">
-        <BentoGrid>
-          <TrackCard track={bentoTracks.devs} tone="terracotta" />
-          <TrackCard track={bentoTracks.product} tone="periwinkle" />
-
-          <BentoCard className="lg:row-span-2">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-xl font-extrabold text-navy">Últimos artigos</h2>
-              <Link href="/artigos/" className="text-sm font-bold text-royal hover:underline">Ver todos</Link>
-            </div>
-            <ul className="flex flex-col divide-y divide-slate-100">
-              {latest.map((a) => (
-                <li key={a.slug}>
-                  <Link href={`/artigos/${a.slug}/`} className="group flex flex-col gap-2 py-4 focus-visible:outline-2 focus-visible:outline-royal">
-                    <span className="font-bold leading-snug text-navy group-hover:underline group-hover:underline-offset-4">{a.title}</span>
-                    <span className="line-clamp-2 text-sm text-slate-600">{a.description}</span>
-                    <span className="inline-flex items-center gap-1.5 text-[13px] text-slate-500">
-                      <Clock className="size-3.5" aria-hidden="true" /> {a.readingTime} min, {formatDate(a.date)}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </BentoCard>
-
-          <BentoCard className="gap-5 lg:col-span-2">
-            <div className="relative flex flex-col gap-1">
-              <h2 className="text-xl font-extrabold text-navy">Como um sistema de IA funciona em produção</h2>
-              <p className="text-[15px] text-slate-600">Passe o mouse ou toque em cada etapa.</p>
-            </div>
-            <div className="relative"><ArchitectureFlow /></div>
-          </BentoCard>
-        </BentoGrid>
+        <ChoiceCards />
       </section>
 
       {/* Results */}

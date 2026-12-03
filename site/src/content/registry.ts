@@ -24,7 +24,7 @@ const data = SiteDataSchema.parse({
   // Tracks with a journey map list their topics in the branches; the flat list is derived for the agent views.
   tracks: raw.devTracks.map((t) => ("branches" in t && t.branches ? { ...t, topics: t.branches.flatMap((b) => b.topics.map((x) => x.title)) } : t)),
   ecosystem: raw.ecosystem,
-  bentoTracks: raw.bentoTracks,
+  contexts: raw.contexts,
   projects: filled(raw.projects),
   techStats: raw.techStats,
   techResults: filled(raw.techResults),
@@ -39,7 +39,7 @@ export const {
   credentials,
   timeline,
   ecosystem,
-  bentoTracks,
+  contexts,
   projects,
   techStats,
   techResults,
@@ -53,3 +53,4 @@ export { stageLabel, steps, homeStats, ecosystemPage } from "./site-data";
 export const primaryContact = data.contact.whatsapp
   ? { href: data.contact.whatsapp, label: "Chamar no WhatsApp" }
   : { href: data.contact.linkedin, label: "Falar comigo no LinkedIn" };
+

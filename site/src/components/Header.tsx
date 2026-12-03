@@ -6,20 +6,66 @@ import { cn } from "@/lib/utils";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useDualMode } from "@/components/DualModeProvider";
 import { SocialLinks } from "@/components/SocialLinks";
+import { type ReaderContext, contextLabel, contextPath, otherContext, useReaderContext } from "@/lib/reader-context";
 
-const links = [
-  { href: "/", label: "Início" },
-  { href: "/tecnologia/", label: "Trilhas" },
-  { href: "/ecossistema/", label: "Ecossistema" },
-  { href: "/artigos/", label: "Artigos" },
-  { href: "/#arquitetura", label: "Arquitetura & IA" },
-  { href: "/#contato", label: "Contato" },
-];
+type NavLink = { href: string; label: string };
+
+// No context yet: the menu offers the choice. With a context: only what belongs to it, plus a way to switch.
+function menuLinks(ctx: ReaderContext | null): { main: NavLink[]; more: NavLink[] } {
+  if (!ctx) {
+    return {
+      main: [
+        { href: "/", label: "Início" },
+        { href: contextPath("engenharia"), label: "Sou de engenharia" },
+        { href: contextPath("negocio"), label: "Sou de negócio" },
+      ],
+      more: [
+        { href: "/ecossistema/", label: "Ecossistema" },
+        { href: "/artigos/", label: "Todos os artigos" },
+        { href: "/laboratorio/", label: "Laboratório" },
+        { href: "/#contato", label: "Contato" },
+      ],
+    };
+  }
+  const other = otherContext(ctx);
+  return {
+    main: [
+      { href: contextPath(ctx), label: "Minha jornada" },
+      { href: `/artigos/?para=${ctx}`, label: `Artigos de ${contextLabel[ctx].toLowerCase()}` },
+      { href: "/ecossistema/", label: "Ecossistema" },
+      { href: "/laboratorio/", label: "Laboratório" },
+    ],
+    more: [
+      { href: contextPath(other), label: `Trocar para ${contextLabel[other]}` },
+      { href: "/", label: "Início" },
+      { href: "/#contato", label: "Contato" },
+    ],
+  };
+}
 
 export function Header() {
   const { mode, setMode } = useDualMode();
   const pathname = usePathname();
+  const ctx = useReaderContext();
   const agent = mode === "agent";
+  const links = menuLinks(ctx);
+  const item = (l: NavLink) => {
+    const current = l.href === pathname;
+    return (
+      <SheetClose asChild key={l.href}>
+        <Link
+          href={l.href}
+          aria-current={current ? "page" : undefined}
+          className={cn(
+            "rounded-xl px-3 py-3 text-lg font-semibold text-navy hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-accent",
+            current && "bg-slate-100",
+          )}
+        >
+          {l.label}
+        </Link>
+      </SheetClose>
+    );
+  };
   return (
     <header
       className={cn(
@@ -39,6 +85,15 @@ export function Header() {
             Rogério Cardoso
           </span>
         </Link>
+        {ctx && !agent && (
+          <Link
+            href={contextPath(ctx)}
+            className="hidden min-h-11 shrink-0 items-center rounded-full bg-slate-100 px-4 text-sm font-bold text-navy hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-accent md:inline-flex"
+          >
+            {contextLabel[ctx]}
+          </Link>
+        )}
+        <span className="flex-1" aria-hidden="true" />
 
         <div className="flex items-center gap-2 sm:gap-3">
           <SocialLinks className={agent ? "text-zinc-100" : "text-navy"} />
@@ -63,24 +118,13 @@ export function Header() {
             <SheetContent aria-describedby="menu-desc">
               <SheetTitle className="text-xl font-extrabold text-navy">Navegação</SheetTitle>
               <SheetDescription id="menu-desc" className="sr-only">Links principais do site</SheetDescription>
+              {ctx && <p className="px-3 pt-2 text-sm font-semibold text-slate-500">Você está em {contextLabel[ctx]}</p>}
               <nav aria-label="Principal" className="flex flex-col">
-                {links.map((l) => {
-                  const current = l.href === pathname;
-                  return (
-                    <SheetClose asChild key={l.href}>
-                      <Link
-                        href={l.href}
-                        aria-current={current ? "page" : undefined}
-                        className={cn(
-                          "rounded-xl px-3 py-3 text-lg font-semibold text-navy hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-accent",
-                          current && "bg-slate-100",
-                        )}
-                      >
-                        {l.label}
-                      </Link>
-                    </SheetClose>
-                  );
-                })}
+                {links.main.map(item)}
+              </nav>
+              <hr className="my-2 border-slate-200" />
+              <nav aria-label="Mais" className="flex flex-col">
+                {links.more.map(item)}
               </nav>
             </SheetContent>
           </Sheet>

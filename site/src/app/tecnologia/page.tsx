@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactBand } from "@/components/ContactBand";
 import { devTracks, techResults, techStats } from "@/content/registry";
-import { JourneyMap } from "@/components/JourneyMap";
+import { ChoiceCards } from "@/components/ChoiceCards";
 
 export const metadata: Metadata = {
   title: "Trilhas",
@@ -16,7 +16,6 @@ const levels = [
 ] as const;
 
 export default function Tecnologia() {
-  const main = devTracks.filter((t) => t.level === "experiente" && t.branches);
   const beginners = devTracks.filter((t) => t.level === "comecando");
   return (
     <>
@@ -59,15 +58,9 @@ export default function Tecnologia() {
 
           <div className="stack" style={{ marginTop: 48 }}>
             <h2 id="trilhas-experiente">Escolha a sua jornada</h2>
-            <p className="muted">Siga os passos na ordem. O que já está publicado tem link; o resto está na fila.</p>
-            <div className="mm-tabs" role="navigation" aria-label="Jornadas">
-              <a href="#mapa-engenharia">Sou de engenharia</a>
-              <a href="#mapa-negocio">Sou de negócio</a>
-            </div>
+            <p className="muted">Cada lado tem a sua página, com a jornada passo a passo, os artigos e o ecossistema.</p>
+            <ChoiceCards headingLevel="h3" />
           </div>
-          {main.map((t) => (
-            <JourneyMap key={t.id} track={t} label={t.audience === "engenharia" ? "Jornada Engenharia" : "Jornada Negócio"} />
-          ))}
 
           {beginners.length > 0 && (
             <div className="stack" style={{ marginTop: 64 }}>

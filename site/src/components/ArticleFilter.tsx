@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { ArticleMeta } from "@/lib/articles";
 import { ArticleCards } from "@/components/ArticleCards";
 import { cn } from "@/lib/utils";
+import { saveReaderContext } from "@/lib/reader-context";
 
 type Filter = "todos" | "engenharia" | "negocio";
 const options: { id: Filter; label: string }[] = [
@@ -23,6 +24,8 @@ export function ArticleFilter({ articles }: { articles: ArticleMeta[] }) {
 
   function choose(f: Filter) {
     setFilter(f);
+    // Picking a side on the list is the same choice as on the home: the menu follows it.
+    saveReaderContext(f === "todos" ? null : f);
     const url = new URL(window.location.href);
     if (f === "todos") url.searchParams.delete("para");
     else url.searchParams.set("para", f);
