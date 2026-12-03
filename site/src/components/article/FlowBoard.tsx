@@ -10,7 +10,7 @@ export type FlowCopy = {
   ariaLabel: string;
   again: string;
   note: string;
-  columns: readonly { label: string; nodes: readonly { id: string; name: string; detail: string; db?: boolean }[] }[];
+  columns: readonly { label: string; nodes: readonly { id: string; name: string; detail: string; api?: string; db?: boolean }[] }[];
   scenarios: readonly { id: string; label: string }[];
 };
 export type Tone = "ok" | "warn";
@@ -71,6 +71,7 @@ export function FlowBoard({ copy, edges, build }: Props) {
                 <div key={n.id} data-node={n.id} className={`bff-node${n.db ? " bff-db" : ""}`}>
                   <b>{n.name}</b>
                   <small>{n.detail}</small>
+                  {"api" in n && n.api ? <code className="bff-api">{n.api}</code> : null}
                 </div>
               ))}
             </div>

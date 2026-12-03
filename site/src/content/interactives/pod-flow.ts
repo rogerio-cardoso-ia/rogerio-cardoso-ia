@@ -17,10 +17,10 @@ export const podFlow = {
       nodes: [{ id: "lb", name: "Load balancer", detail: "Só manda para pod pronto" }],
     },
     {
-      label: "Pods",
+      label: "Pods · mesma API",
       nodes: [
-        { id: "pod1", name: "Pod 1", detail: "no servidor A" },
-        { id: "pod2", name: "Pod 2", detail: "no servidor B" },
+        { id: "pod1", name: "Pod 1", detail: "no servidor A", api: "GET /operacao" },
+        { id: "pod2", name: "Pod 2", detail: "no servidor B", api: "GET /operacao" },
       ],
     },
     {
@@ -41,8 +41,8 @@ export const podFlow = {
   tags: { down: "caiu", none: "não existe", back: "recriado", session: "sessão aqui", out: "fora da lista" },
   messages: {
     one: [
-      "O app manda uma requisição. Ela chega primeiro no load balancer.",
-      "O load balancer escolhe um pod pronto: o Pod 1.",
+      "O app chama GET /operacao. A requisição chega primeiro no load balancer.",
+      "Os dois pods rodam a mesma API. O load balancer escolhe um pronto: o Pod 1.",
       "Com uma requisição só, um pod dá conta. O Pod 2 nem trabalhou.",
     ],
     many: [
