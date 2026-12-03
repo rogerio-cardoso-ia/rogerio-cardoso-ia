@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleToc } from "@/components/article/ArticleToc";
 import { BffFlow } from "@/components/article/BffFlow";
+import { PodFlow } from "@/components/article/PodFlow";
 import { CodeCopy } from "@/components/article/CodeCopy";
 import { DEV_CATEGORY, formatDate, getArticle, getDiagram, listArticles } from "@/lib/articles";
 
 export const dynamicParams = false;
 
 // Animated diagrams, keyed by the article's `interactive` frontmatter field.
-const INTERACTIVES = { "bff-flow": BffFlow } as const;
+const INTERACTIVES = { "bff-flow": BffFlow, "pod-flow": PodFlow } as const;
 
 export function generateStaticParams() {
   return listArticles().map((a) => ({ slug: a.slug }));

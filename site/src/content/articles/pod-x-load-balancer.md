@@ -7,7 +7,7 @@ tags: ["Engenharia", "Infraestrutura"]
 audience: ["engenharia", "negocio"]
 readingTime: 4
 category: "Tecnologia"
-diagram: "pod-x-load-balancer.svg"
+interactive: "pod-flow"
 summary: ["O pod é uma cópia do seu sistema rodando. O load balancer fica na frente e decide qual cópia atende cada requisição.", "Quando chegam muitas requisições, ele divide entre os pods e ninguém fica esperando na fila.", "Com 2 pods, se um cai ou o servidor dele para, o outro segura tudo e o usuário nem percebe. Com 1, o sistema sai do ar."]
 ---
 
@@ -45,6 +45,8 @@ Por isso 2 é o **mínimo** para qualquer coisa que não pode parar. Não é o n
 - **Health check configurado.** A readiness probe diz ao balanceador quando o pod está pronto. Sem ela, ele manda requisição para pod que ainda está subindo.
 - **Sem estado na memória do pod.** Se a sessão do usuário mora no pod A e ele cai, o pod B não sabe quem é o usuário. Guarde sessão e cache fora (banco, Redis).
 - **Cada pod aguenta o pico sozinho?** Se cada um só aguenta metade da carga, quando um cai o outro vai junto. Dimensione pensando no dia em que um falta.
+
+**Leia também:** [Jar, Docker, imagem, container e pod: quem é quem](/artigos/jar-docker-imagem-container-pod/), para entender o que roda dentro de cada pod.
 
 ---
 
