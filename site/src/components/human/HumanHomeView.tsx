@@ -7,9 +7,10 @@ import { contact, impactGoal, photo, techStats } from "@/content/registry";
 import { T } from "@/components/T";
 import { aiSkills, homeCopy } from "@/content/ui-copy";
 
-// Counts come from techStats (site-data.ts): first entry is placements, second is promotions.
+// Counts come from techStats (site-data.ts): placements after a layoff, new devs in the market, promotions.
 const placed = Number(techStats[0]?.value ?? 0);
-const promoted = Number(techStats[1]?.value ?? 0);
+const newDevs = Number(techStats[1]?.value ?? 0);
+const promoted = Number(techStats[2]?.value ?? 0);
 const target = impactGoal.placementTarget;
 
 const creds = [
@@ -18,7 +19,7 @@ const creds = [
   { Icon: Bot, t: homeCopy.credAi, s: homeCopy.credAiSub },
 ];
 
-// Mission Control home: hero with the living architecture, the public goal, the track choice, tech specs and contact.
+// Mission Control home: hero, the public goal, the living architecture, the track choice, tech specs and contact.
 export function HumanHomeView() {
   return (
     <main>
@@ -47,12 +48,16 @@ export function HumanHomeView() {
             <T t={homeCopy.ctaLayoff} />
           </a>
         </div>
-        <HeroBeam />
       </section>
 
       {/* Public goal */}
       <section id="meta" className="mx-auto max-w-[1180px] scroll-mt-24 px-4 py-6 sm:px-6">
-        <ImpactPanel placed={placed} promoted={promoted} target={target} />
+        <ImpactPanel placed={placed} newDevs={newDevs} promoted={promoted} target={target} />
+      </section>
+
+      {/* Living architecture */}
+      <section className="mx-auto max-w-[1180px] px-4 py-6 sm:px-6">
+        <HeroBeam />
       </section>
 
       {/* Track choice */}
@@ -68,7 +73,7 @@ export function HumanHomeView() {
       <section id="sobre" className="mx-auto max-w-[1180px] scroll-mt-24 px-4 py-6 sm:px-6">
         <div className="spot bento grid items-center gap-8 p-5 sm:p-8 md:grid-cols-[200px_minmax(0,1fr)]" style={{ "--glow": "#38BDF8" } as React.CSSProperties}>
           <div className="relative mx-auto w-[180px] md:w-[200px]">
-            <div className="aspect-square rounded-3xl bg-[conic-gradient(from_210deg,#FF6B00,#38BDF8,#10B981,#FF6B00)] p-[2px] shadow-[0_0_40px_rgba(56,189,248,0.18)]">
+            <div className="aspect-square rounded-3xl bg-[conic-gradient(from_210deg,#38BDF8,#818CF8,#10B981,#38BDF8)] p-[2px] shadow-[0_0_40px_rgba(56,189,248,0.18)]">
               {photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={photo} alt="Rogério Cardoso" className="size-full rounded-[22px] object-cover" />
@@ -80,7 +85,7 @@ export function HumanHomeView() {
             </div>
             <span className="absolute -bottom-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/10 bg-[#0B0B0E] px-2.5 py-1.5 font-mono text-[11px] font-semibold text-slate-600">
               <MapPin className="size-3.5 text-engine" aria-hidden="true" />
-              SP • BRASIL
+              <T pt="SP • BRASIL" en="SP • BRAZIL" />
             </span>
           </div>
           <div className="flex flex-col gap-4">

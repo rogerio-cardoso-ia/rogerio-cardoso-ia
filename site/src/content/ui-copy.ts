@@ -1,7 +1,7 @@
 import type { L } from "@/lib/i18n";
 
-// Interface copy in both languages (pt-BR and en). The site picks one from the phone or browser
-// language, and the PT/EN switch in the header changes it. Articles have their own English file
+// Interface copy in both languages (pt-BR and en). The site opens in English, and the PT/EN
+// switch in the header changes it. Articles have their own English file
 // (slug.en.md, see lib/articles.ts); articles without one stay in Portuguese only.
 // The Portuguese side of contexts and tracks lives in site-data.ts; here is only its English overlay.
 
@@ -79,13 +79,12 @@ export const homeCopy = {
     en: "Hands-on one-on-one help (résumé review, architecture, portfolio and mock technical interviews) for people who lost their seat in a layoff or want to come in strong.",
   },
   refer: { pt: "Indicar um amigo de layoff ou pedir apoio", en: "Refer a friend hit by a layoff or ask for help" },
-  statPlaced: { pt: "recolocado", en: "placed" },
-  statPromoted: { pt: "promovido", en: "promoted" },
-  statOpen: { pt: "vagas na meta", en: "spots left" },
+  statPlaced: { pt: "recolocados após layoff", en: "back at work after a layoff" },
+  statNew: { pt: "devs novos no mercado", en: "new devs in the market" },
+  statPromoted: { pt: "promovidos", en: "promoted" },
   logPlaced: { pt: "Recolocado", en: "Placed" },
   logPlacedText: { pt: "Dev backend • transição para stack moderna", en: "Backend dev • move to a modern stack" },
-  logPromoted: { pt: "Promovido", en: "Promoted" },
-  logPromotedText: { pt: "Engenheiro de software • evolução de senioridade", en: "Software engineer • stepped up in seniority" },
+  logPlacedMore: { pt: "mais 2 amigos de volta ao mercado após layoff", en: "2 more friends back at work after a layoff" },
   logNext: { pt: "Próximo", en: "Next" },
   logNextText: { pt: "sua história pode entrar aqui", en: "your story could be here" },
   tracksTitle: { pt: "Escolha sua trilha", en: "Pick your track" },

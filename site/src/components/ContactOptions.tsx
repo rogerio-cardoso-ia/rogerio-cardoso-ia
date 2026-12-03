@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 const looks = [
   { Icon: Handshake, cls: "bg-emerald-500/15 text-emerald-400" },
   { Icon: Brain, cls: "bg-engine/15 text-engine" },
-  { Icon: Briefcase, cls: "bg-accent/15 text-accent" },
+  { Icon: Briefcase, cls: "bg-business/15 text-business" },
 ];
 
 // Command-palette style quick topics. No backend: with WhatsApp the message goes in the link,

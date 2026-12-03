@@ -24,7 +24,7 @@ Rules for any AI agent working in this repository.
 
 ## Languages
 
-- The site shows English or Brazilian Portuguese. On the first visit it follows the phone or browser language (Portuguese for `pt-*`, English otherwise); the PT/EN switch in the header changes it and the choice is kept in localStorage.
+- The site shows English or Brazilian Portuguese. It opens in English on the first visit; the PT button in the header switches to Portuguese (and EN back), and the choice is kept in localStorage.
 - Static export, so both languages ship in the HTML: wrap copy in `<T pt="..." en="..." />` (`site/src/components/T.tsx`) and CSS shows the active one. Use `useLang()` + `pick()` only for attributes such as `aria-label`.
 - Interface copy and the English overlay for contexts, tracks and the ecosystem live in `site/src/content/ui-copy.ts`.
 - Every new article ships in both languages: `slug.md` (pt-BR, full frontmatter) and `slug.en.md` (English: title, description, optional cover, summary, take, readingTime). Older articles without `.en.md` stay Portuguese only and show a note in English mode.

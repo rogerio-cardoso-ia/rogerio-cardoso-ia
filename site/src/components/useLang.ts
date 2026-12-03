@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { type Lang, LANG_EVENT, readLang } from "@/lib/i18n";
 
-/** Current language for client components that need a plain string (aria-label, title). Starts as "pt" to match the static HTML. */
+/** Current language for client components that need a plain string (aria-label, title). Starts as "en" to match the static HTML. */
 export function useLang(): Lang {
-  const [lang, setLangState] = useState<Lang>("pt");
+  const [lang, setLangState] = useState<Lang>("en");
   useEffect(() => {
     const sync = () => setLangState(readLang());
     sync();

@@ -1,7 +1,7 @@
 // Site language: Brazilian Portuguese or English. Browser-safe (no Node APIs).
 // Static export, no server: both languages ship in the HTML and CSS hides the inactive one
 // (see `T` and the [data-l] rules in globals.css). The language comes from the reader's choice
-// (PT/EN switch in the header, kept in localStorage) or, on the first visit, from the phone or browser language.
+// (PT/EN switch in the header, kept in localStorage). The first visit is always English.
 
 export type Lang = "pt" | "en";
 
@@ -12,11 +12,11 @@ export const LANG_KEY = "lang";
 export const LANG_EVENT = "lang-change";
 
 // Runs in <head> before the first paint, so there is no flash of the wrong language.
-export const langBootScript = `(function(){try{var l=localStorage.getItem("${LANG_KEY}");if(l!=="pt"&&l!=="en"){var n=(navigator.languages&&navigator.languages[0])||navigator.language||"";l=/^pt/i.test(n)?"pt":"en"}var d=document.documentElement;d.dataset.lang=l;d.lang=l==="pt"?"pt-BR":"en"}catch(e){}})();`;
+export const langBootScript = `(function(){try{var l=localStorage.getItem("${LANG_KEY}");if(l!=="pt"&&l!=="en")l="en";var d=document.documentElement;d.dataset.lang=l;d.lang=l==="pt"?"pt-BR":"en"}catch(e){}})();`;
 
 export function readLang(): Lang {
-  if (typeof document === "undefined") return "pt";
-  return document.documentElement.dataset.lang === "en" ? "en" : "pt";
+  if (typeof document === "undefined") return "en";
+  return document.documentElement.dataset.lang === "pt" ? "pt" : "en";
 }
 
 export function setLang(lang: Lang) {

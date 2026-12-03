@@ -33,8 +33,8 @@ export const viewport: Viewport = { themeColor: "#09090B" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const context = getAgentContext();
   return (
-    // data-lang and lang are set before paint from the saved choice or the phone language (lib/i18n.ts).
-    <html lang="pt-BR" data-lang="pt" data-mode="human" suppressHydrationWarning>
+    // data-lang and lang are set before paint from the saved choice; English by default (lib/i18n.ts).
+    <html lang="en" data-lang="en" data-mode="human" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: langBootScript }} />
       </head>

@@ -307,8 +307,9 @@ export const devTracks = [
 
 // Real results only. Ask each person before publishing. Use a first name only with their permission.
 export const techStats = [
-  { value: "1", label: "dev recolocado no mercado" },
-  { value: "1", label: "dev promovido" },
+  { value: "3", label: "amigos e devs recolocados após layoff" },
+  { value: "0", label: "devs novos no mercado" },
+  { value: "0", label: "devs promovidos" },
 ];
 
 // Public goal shown on the home ("Movimento na prática"). The current count comes from techStats above.

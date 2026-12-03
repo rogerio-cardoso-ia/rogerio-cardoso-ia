@@ -14,8 +14,8 @@ const items = [
     en: contextsEn.engenharia,
     Icon: SquareTerminal,
     icons: [Layers, Network, Cpu, Rocket],
-    glow: "#FF6B00",
-    tone: { icon: "bg-engine/15 text-engine ring-engine/30", badge: "border-engine/30 bg-engine/15 text-orange-300", chip: "hover:border-engine/50", cta: "text-engine" },
+    glow: "#38BDF8",
+    tone: { icon: "bg-engine/15 text-engine ring-engine/30", badge: "border-engine/30 bg-engine/15 text-sky-300", chip: "hover:border-engine/50", cta: "text-engine" },
   },
   {
     id: "negocio",
@@ -23,8 +23,8 @@ const items = [
     en: contextsEn.negocio,
     Icon: Briefcase,
     icons: [Compass, Zap, GitMerge, Sparkles],
-    glow: "#38BDF8",
-    tone: { icon: "bg-accent/15 text-accent ring-accent/30", badge: "border-accent/30 bg-accent/15 text-sky-300", chip: "hover:border-accent/50", cta: "text-accent" },
+    glow: "#818CF8",
+    tone: { icon: "bg-business/15 text-business ring-business/30", badge: "border-business/40 bg-business/15 text-indigo-200", chip: "hover:border-business/50", cta: "text-business" },
   },
 ] as const;
 

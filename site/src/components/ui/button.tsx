@@ -7,7 +7,7 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-engine text-[#0A0A0A] shadow-[0_8px_30px_-6px_rgba(255,107,0,0.55)] hover:-translate-y-px",
+        default: "bg-engine text-[#030712] shadow-[0_8px_30px_-6px_rgba(56,189,248,0.4)] hover:-translate-y-px",
         outline: "border border-white/15 bg-white/5 text-ink hover:bg-white/10",
         ghost: "text-ink hover:bg-slate-100",
         terminal: "bg-terminal-accent text-terminal hover:brightness-110 focus-visible:outline-terminal-accent",

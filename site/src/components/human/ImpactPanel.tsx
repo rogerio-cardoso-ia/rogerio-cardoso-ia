@@ -6,7 +6,7 @@ import { T } from "@/components/T";
 import { homeCopy } from "@/content/ui-copy";
 
 // Public goal as a "build in public" panel: count-up and a liquid progress bar when it enters the screen.
-export function ImpactPanel({ placed, promoted, target }: { placed: number; promoted: number; target: number }) {
+export function ImpactPanel({ placed, newDevs, promoted, target }: { placed: number; newDevs: number; promoted: number; target: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [t, setT] = useState(0); // 0..1 animation progress
   useEffect(() => {
@@ -40,15 +40,14 @@ export function ImpactPanel({ placed, promoted, target }: { placed: number; prom
 
   const pct = Math.min(100, Math.round((placed / target) * 100));
   const n = (v: number) => Math.round(v * t);
-  const open = Math.max(0, target - placed);
   const stats = [
     { v: placed, l: homeCopy.statPlaced },
+    { v: newDevs, l: homeCopy.statNew },
     { v: promoted, l: homeCopy.statPromoted },
-    { v: open, l: homeCopy.statOpen },
   ];
   const log = [
     { h: "a3f9c1e", tag: homeCopy.logPlaced, text: homeCopy.logPlacedText, c: "text-emerald-300" },
-    { h: "7be20d4", tag: homeCopy.logPromoted, text: homeCopy.logPromotedText, c: "text-sky-300" },
+    { h: "+2", tag: homeCopy.logPlaced, text: homeCopy.logPlacedMore, c: "text-emerald-300" },
   ];
 
   return (
@@ -100,7 +99,7 @@ export function ImpactPanel({ placed, promoted, target }: { placed: number; prom
       <div className="flex flex-col gap-3">
         <dl className="grid grid-cols-3 gap-2.5">
           {stats.map((s) => (
-            <div key={s.l.pt} className="flex flex-col-reverse gap-1.5 rounded-2xl border border-white/10 bg-[#0E0E11] p-3.5">
+            <div key={s.l.pt} className="flex flex-col-reverse justify-end gap-1.5 rounded-2xl border border-white/10 bg-[#0E0E11] p-3.5">
               <dt className="text-[12.5px] leading-snug text-slate-500"><T t={s.l} /></dt>
               <dd className="font-mono text-[28px] font-bold leading-none text-ink tabular-nums">{n(s.v)}</dd>
             </div>

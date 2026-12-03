@@ -8,14 +8,14 @@ import { homeCopy } from "@/content/ui-copy";
 // Drawn at real pixel size; horizontal on wide screens, vertical on phones.
 type Node = { id: "L" | "B" | "M" | "C"; t: [string, string]; s: [string, string]; c: string };
 const NODES: Node[] = [
-  { id: "L", t: ["Legado", "Legacy"], s: ["monólito • VB6 • WebForms", "monolith • VB6 • WebForms"], c: "#FF6B00" },
+  { id: "L", t: ["Legado", "Legacy"], s: ["monólito • VB6 • WebForms", "monolith • VB6 • WebForms"], c: "#F59E0B" },
   { id: "B", t: ["BFF", "BFF"], s: ["contrato por tela", "one contract per screen"], c: "#A1A1AA" },
   { id: "M", t: ["Microsserviços", "Microservices"], s: ["domínios isolados", "isolated domains"], c: "#A1A1AA" },
-  { id: "C", t: ["Cloud + IA", "Cloud + AI"], s: ["em produção", "in production"], c: "#10B981" },
+  { id: "C", t: ["Cloud + IA", "Cloud + AI"], s: ["em produção", "in production"], c: "#38BDF8" },
 ];
 const EDGES: [Node["id"], Node["id"], string, number][] = [
-  ["L", "B", "#FF6B00", 0],
-  ["L", "M", "#FF6B00", 0.6],
+  ["L", "B", "#F59E0B", 0],
+  ["L", "M", "#F59E0B", 0.6],
   ["B", "C", "#38BDF8", 1.2],
   ["M", "C", "#38BDF8", 1.8],
 ];
@@ -51,7 +51,7 @@ export function HeroBeam() {
   const tiny = w < 380;
 
   return (
-    <div ref={box} className="spot bento relative mt-10 overflow-hidden" style={{ height: H, "--glow": "#38BDF8" } as React.CSSProperties}>
+    <div ref={box} className="spot bento relative overflow-hidden" style={{ height: H, "--glow": "#38BDF8" } as React.CSSProperties}>
       <span className="absolute left-4 top-3 z-10 font-mono text-[11px] text-slate-500"><T t={homeCopy.archCaption} /></span>
       {w > 0 && (
         <svg role="img" width={w} height={H} viewBox={`0 0 ${w} ${H}`} className="absolute inset-0">

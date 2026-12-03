@@ -91,7 +91,7 @@ export function Header() {
         <Link href="/" className="group flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-accent" aria-label={pick(ui.homeAria, lang)}>
           <span
             aria-hidden="true"
-            className="grid size-10 shrink-0 place-items-center rounded-[10px] border-[1.5px] border-engine text-[15px] font-extrabold tracking-tighter text-ink shadow-[0_0_18px_rgba(255,107,0,0.25),inset_0_0_12px_rgba(255,107,0,0.15)] transition-shadow group-hover:shadow-[0_0_26px_rgba(255,107,0,0.45),inset_0_0_12px_rgba(255,107,0,0.2)]"
+            className="grid size-10 shrink-0 place-items-center rounded-[10px] border border-engine/40 text-[15px] font-extrabold tracking-tighter text-ink shadow-[inset_0_0_12px_rgba(56,189,248,0.12)] transition-shadow group-hover:shadow-[0_0_22px_rgba(56,189,248,0.3),inset_0_0_12px_rgba(56,189,248,0.18)]"
           >
             RC
           </span>
