@@ -119,6 +119,7 @@ export const devTracks = [
       {
         title: "IA no dia a dia",
         topics: [
+          { title: "Discovery com IA: de semanas para horas", slug: "discovery-com-ia" },
           { title: "IA com regras: como evitar que o modelo erre no que importa" },
           { title: "Usar IA no trabalho sem ficar dependente dela" },
         ],
@@ -150,6 +151,7 @@ export const devTracks = [
         title: "Descobrir o problema certo",
         topics: [
           { title: "Discovery: para que serve, de verdade", slug: "para-que-serve-discovery" },
+          { title: "Discovery com IA: de semanas para horas", slug: "discovery-com-ia" },
           { title: "Event Storming explicado para PMs", slug: "event-storming-para-pm-e-po" },
         ],
       },

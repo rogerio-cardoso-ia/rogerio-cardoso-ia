@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 880" role="img" aria-labelledby="d-title d-desc" font-family="Plus Jakarta Sans Variable, system-ui, sans-serif">
+  <title id="d-title">Discovery tradicional x discovery com IA</title>
+  <desc id="d-desc">Antes: semanas de reunião, atas e planilhas até ter requisitos. Agora, com IA, em horas: dar o contexto, deixar a IA entrevistar você com as perguntas que faltavam, colocar hipóteses e riscos na mesa e prototipar. Depois, validar com pessoas de verdade, porque a IA não é o cliente, e só então decidir se vale construir.</desc>
+  <defs>
+    <marker id="d-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0f172a"/>
+    </marker>
+  </defs>
+
+  <!-- Before -->
+  <rect x="20" y="16" width="520" height="96" rx="16" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="6 6"/>
+  <text x="44" y="50" font-size="17" font-weight="700" fill="#64748b">ANTES</text>
+  <text x="44" y="86" font-size="21" fill="#64748b" text-decoration="line-through">Reuniões, atas e planilhas soltas</text>
+  <text x="516" y="50" font-size="17" font-weight="700" fill="#64748b" text-anchor="end">semanas</text>
+
+  <!-- Phase 1 -->
+  <text x="20" y="160" font-size="17" font-weight="800" fill="#2563eb">COM IA · HORAS, NÃO SEMANAS</text>
+
+  <rect x="20" y="176" width="520" height="92" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="60" cy="222" r="20" fill="#2563eb"/>
+  <text x="60" y="229" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+  <text x="96" y="214" font-size="22" font-weight="800" fill="#0f172a">Dar o contexto</text>
+  <text x="96" y="244" font-size="18" fill="#334155">O problema, para quem e o que não pode</text>
+
+  <line x1="280" y1="270" x2="280" y2="292" stroke="#0f172a" stroke-width="2" marker-end="url(#d-arrow)"/>
+
+  <rect x="20" y="298" width="520" height="92" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="60" cy="344" r="20" fill="#2563eb"/>
+  <text x="60" y="351" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">2</text>
+  <text x="96" y="336" font-size="22" font-weight="800" fill="#0f172a">A IA entrevista você</text>
+  <text x="96" y="366" font-size="18" fill="#334155">As perguntas que ninguém lembrou de fazer</text>
+
+  <line x1="280" y1="392" x2="280" y2="414" stroke="#0f172a" stroke-width="2" marker-end="url(#d-arrow)"/>
+
+  <rect x="20" y="420" width="520" height="92" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="60" cy="466" r="20" fill="#2563eb"/>
+  <text x="60" y="473" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+  <text x="96" y="458" font-size="22" font-weight="800" fill="#0f172a">Hipóteses e riscos na mesa</text>
+  <text x="96" y="488" font-size="18" fill="#334155">Valor, uso, técnica e negócio</text>
+
+  <line x1="280" y1="514" x2="280" y2="536" stroke="#0f172a" stroke-width="2" marker-end="url(#d-arrow)"/>
+
+  <rect x="20" y="542" width="520" height="92" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="60" cy="588" r="20" fill="#2563eb"/>
+  <text x="60" y="595" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">4</text>
+  <text x="96" y="580" font-size="22" font-weight="800" fill="#0f172a">Protótipo no mesmo dia</text>
+  <text x="96" y="610" font-size="18" fill="#334155">Um desenho ou uma tela clicável</text>
+
+  <!-- Phase 2 -->
+  <text x="20" y="684" font-size="17" font-weight="800" fill="#fb923c">O QUE A IA NÃO FAZ POR VOCÊ</text>
+
+  <rect x="20" y="700" width="520" height="92" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="60" cy="746" r="20" fill="#fb923c"/>
+  <text x="60" y="753" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">5</text>
+  <text x="96" y="738" font-size="22" font-weight="800" fill="#0f172a">Validar com gente de verdade</text>
+  <text x="96" y="768" font-size="18" fill="#334155">A IA não é o seu cliente</text>
+
+  <line x1="280" y1="794" x2="280" y2="816" stroke="#0f172a" stroke-width="2" marker-end="url(#d-arrow)"/>
+
+  <rect x="150" y="822" width="260" height="34" rx="17" fill="#0f172a"/>
+  <text x="280" y="845" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">Decidir: construir ou não</text>
+</svg>
