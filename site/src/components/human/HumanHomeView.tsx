@@ -3,7 +3,7 @@ import { ArrowUpRight, Clock } from "lucide-react";
 import { ContactBand } from "@/components/ContactBand";
 import { ArchitectureFlow } from "@/components/human/ArchitectureFlow";
 import { BentoCard, BentoGrid } from "@/components/magicui/bento-grid";
-import { bentoTracks, contact, credentials, photo, techStats } from "@/content/registry";
+import { bentoTracks, contact, credentials, photo, techResults, techStats } from "@/content/registry";
 import { formatDate, listArticles } from "@/lib/articles";
 
 const card = "rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_1px_0_rgba(15,23,42,0.04)] sm:p-7";
@@ -122,7 +122,9 @@ export function HumanHomeView() {
           <div className="flex min-w-[240px] flex-1 flex-col gap-2">
             <h2 className="text-3xl font-extrabold tracking-tight text-navy">Resultados reais</h2>
             <p className="text-slate-600">Pessoas que eu acompanhei de perto. E contando.</p>
-            <Link href="/tecnologia/#resultados" className="font-bold text-royal underline-offset-4 hover:underline">Ver os detalhes</Link>
+            {techResults.length > 0 && (
+              <Link href="/tecnologia/#resultados" className="font-bold text-royal underline-offset-4 hover:underline">Ver os detalhes</Link>
+            )}
           </div>
           {techStats.map((s, i) => (
             <div

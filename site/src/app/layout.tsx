@@ -19,7 +19,8 @@ export const metadata: Metadata = {
   description:
     "Engenharia e negócio para quem tem estrada: arquitetura moderna e IA sem recomeçar do zero.",
   openGraph: { type: "website", locale: "pt_BR", siteName: "Rogério Cardoso" },
-  alternates: { types: { "text/plain": "/llms.txt" } },
+  twitter: { card: "summary_large_image" },
+  alternates: { types: { "text/plain": "/llms.txt", "application/rss+xml": "/feed.xml" } },
 };
 
 export const viewport: Viewport = { themeColor: "#fafafa" };

@@ -42,7 +42,7 @@ export default function Tecnologia() {
                 </div>
               ))}
             </dl>
-            <div className="results">
+            {techResults.length > 0 && <div className="results">
               {techResults.map((r) => (
                 <figure key={r.result} className="result">
                   <p className="result-grade">{r.result}</p>
@@ -52,7 +52,7 @@ export default function Tecnologia() {
                   </figcaption>
                 </figure>
               ))}
-            </div>
+            </div>}
             <p className="caption" style={{ marginTop: 20, fontSize: 14 }}>
               Resultados reais, publicados com autorização. O mérito é de quem fez o trabalho.
             </p>

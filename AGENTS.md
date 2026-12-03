@@ -11,7 +11,7 @@ Rules for any AI agent working in this repository.
 
 1. Never add employer names, internal system names, client names, internal domains, screenshots, logs or real data.
 2. Never commit secrets. The deny-list lives only in the `PUBLIC_DENYLIST` secret and in `~/.config/public-denylist.txt`.
-3. Agents open pull requests. Merge and deploy happen only after the owner reviews.
+3. Site changes go straight to `main` when the owner asks for them in the session. Deploy happens only after the owner reviews.
 4. Commits are authored by the owner only, with no AI co-author lines.
 5. Code, file names and docs in English. User-facing copy on the site in Brazilian Portuguese.
 
