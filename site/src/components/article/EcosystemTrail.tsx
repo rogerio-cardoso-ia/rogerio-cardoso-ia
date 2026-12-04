@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getEcosystemPosition } from "@/lib/ecosystem";
 import { T } from "@/components/T";
+import { KnownFlowButton } from "@/components/KnownFlow";
 import { ecosystemEn, ui } from "@/content/ui-copy";
 
 // "Onde isso se encaixa": the product cycle with the current stage highlighted,
@@ -35,6 +36,7 @@ export function EcosystemTrail({ slug }: { slug: string }) {
           )}
         </ul>
       </div>
+      <KnownFlowButton slug={slug} />
       <div className="eco-nav">
         {pos.prev ? (
           <Link className="eco-card" href={`/artigos/${pos.prev.article.slug}/`}>

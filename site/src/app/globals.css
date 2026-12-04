@@ -693,3 +693,22 @@ html[data-lang="pt"] [data-l="en"] {
   @keyframes shimmer { to { transform: translateX(250%); } }
   @media (prefers-reduced-motion: reduce) { .shimmer::after, .spot::before, .spot::after { display: none; } }
 }
+
+/* "I know this flow": thumbs up at the end of ecosystem articles and the review progress on /ecossistema */
+.known-flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding: 16px; border: 2px dashed var(--line-strong); border-radius: 12px; }
+.known-flow.is-on { border-style: solid; border-color: #10B981; background: rgba(16, 185, 129, 0.08); }
+.known-flow-q { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+.known-flow-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 2px solid var(--accent); background: transparent; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.known-flow-btn:hover { background: var(--blue-soft); }
+.known-flow-btn:focus-visible, .flow-progress-send:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.known-flow.is-on .known-flow-btn { border-color: var(--line-strong); color: var(--ink-2); }
+.known-mark { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 4px; vertical-align: -3px; border-radius: 999px; background: #10B981; color: #0B0B0E; }
+.flow-progress { display: grid; gap: 10px; padding: 20px; border: 2px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); }
+.flow-progress-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.flow-progress-title { margin: 0; font-size: 18px; font-weight: 800; color: var(--ink); }
+.flow-progress-count { margin: 0; font-size: 15px; color: var(--ink-2); }
+.flow-progress-count b { font-size: 22px; color: var(--ink); }
+.flow-progress-bar { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.flow-progress-bar span { display: block; height: 100%; border-radius: 999px; background: #10B981; transition: width .4s; }
+.flow-progress-text { margin: 0; font-size: 15px; color: var(--ink-2); }
+.flow-progress-send { width: fit-content; }

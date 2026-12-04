@@ -248,3 +248,25 @@ export const aiSkills: L[] = [
   { pt: "Ollama", en: "Ollama" },
   { pt: "FinOps de LLM", en: "LLM FinOps" },
 ];
+
+// Thumbs up "I know this flow" at the end of ecosystem articles and the progress on /ecossistema.
+export const knownFlowCopy = {
+  question: { pt: "Consegue explicar esse fluxo para alguém, sem olhar?", en: "Can you explain this flow to someone without looking?" },
+  button: { pt: "Conheço esse fluxo", en: "I know this flow" },
+  done: { pt: "Você marcou que conhece esse fluxo.", en: "You marked that you know this flow." },
+  undo: { pt: "Desfazer joinha", en: "Undo thumbs up" },
+  markLabel: { pt: "Você conhece esse fluxo", en: "You know this flow" },
+  progressTitle: { pt: "Sua revisão de fundamentos", en: "Your fundamentals review" },
+  flows: { pt: "fluxos", en: "flows" },
+  howTo: {
+    pt: "Leia cada artigo do ciclo e, no fim, dê joinha só se conseguir explicar o fluxo sem olhar. Fica salvo neste navegador.",
+    en: "Read each article in the cycle and, at the end, give it a thumbs up only if you can explain the flow without looking. It stays saved in this browser.",
+  },
+  allDone: { pt: "Todos os fluxos revisados. Hora de mostrar isso numa entrevista.", en: "Every flow reviewed. Time to show it in an interview." },
+  send: { pt: "Enviar meu progresso para o Rogério", en: "Send my progress to Rogério" },
+  copy: { pt: "Copiar meu progresso", en: "Copy my progress" },
+  copied: { pt: "Copiado. Cole na conversa com o Rogério.", en: "Copied. Paste it in your chat with Rogério." },
+  msgIntro: { pt: "Oi Rogério! Revisão de fundamentos do ecossistema:", en: "Hi Rogério! Ecosystem fundamentals review:" },
+  msgKnown: { pt: "Conheço:", en: "I know:" },
+  msgMissing: { pt: "Falta revisar:", en: "Still to review:" },
+} satisfies Record<string, L>;

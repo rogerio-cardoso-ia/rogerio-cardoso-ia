@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 990" role="img" aria-labelledby="d-title d-desc" font-family="Plus Jakarta Sans Variable, system-ui, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 1112" role="img" aria-labelledby="d-title d-desc" font-family="Plus Jakarta Sans Variable, system-ui, sans-serif">
   <title id="d-title">Do layoff à vaga de liderança</title>
-  <desc id="d-desc">Antes: aplicar para vagas de Dev e filtrar vagas de gestão pela stack, o que derruba o nível. Fase 1, posicionamento: parar de descer de nível, montar a tese em uma frase (liderança, domínio de negócio e IA) e alinhar LinkedIn, currículo e pitch. Fase 2, mercado: mirar Engineering Manager, Head e Tech Manager no seu domínio, abordar por indicação e direto com o gestor, e chegar à entrevista com casos de entrega e IA no time. Resultado: vaga de liderança.</desc>
+  <desc id="d-desc">Antes: aplicar para vagas de Dev e filtrar vagas de gestão pela stack, o que derruba o nível. Fase 1, posicionamento: parar de descer de nível, montar a tese em uma frase (liderança, domínio de negócio e IA) e alinhar LinkedIn, currículo e pitch, e revisar os fundamentos dando joinha em cada fluxo do ecossistema que sabe explicar. Fase 2, mercado: mirar Engineering Manager, Head e Tech Manager no seu domínio, abordar por indicação e direto com o gestor, e chegar à entrevista com casos de entrega e IA no time. Resultado: vaga de liderança.</desc>
   <defs>
     <marker id="d-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#0f172a"/>
@@ -38,33 +38,41 @@
   <text x="96" y="458" font-size="22" font-weight="800" fill="#0f172a">Ativos alinhados</text>
   <text x="96" y="488" font-size="18" fill="#334155">LinkedIn, currículo e pitch de 30 segundos</text>
 
+  <line x1="280" y1="514" x2="280" y2="536" stroke="#0f172a" stroke-width="2" marker-end="url(#d-arrow)"/>
+
+  <rect x="20" y="542" width="520" height="92" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="60" cy="588" r="20" fill="#2563eb"/>
+  <text x="60" y="595" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">4</text>
+  <text x="96" y="580" font-size="22" font-weight="800" fill="#0f172a">Fundamentos em dia</text>
+  <text x="96" y="610" font-size="18" fill="#334155">Joinha em cada fluxo do ecossistema</text>
+
   <!-- Phase 2 -->
-  <text x="20" y="562" font-size="17" font-weight="800" fill="#fb923c">FASE 2 · MERCADO</text>
-
-  <rect x="20" y="578" width="520" height="92" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-  <circle cx="60" cy="624" r="20" fill="#fb923c"/>
-  <text x="60" y="631" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">4</text>
-  <text x="96" y="616" font-size="22" font-weight="800" fill="#0f172a">Alvos certos</text>
-  <text x="96" y="646" font-size="18" fill="#334155">EM, Head e Tech Manager no seu domínio</text>
-
-  <line x1="280" y1="672" x2="280" y2="694" stroke="#0f172a" stroke-width="2" marker-end="url(#d-arrow)"/>
+  <text x="20" y="684" font-size="17" font-weight="800" fill="#fb923c">FASE 2 · MERCADO</text>
 
   <rect x="20" y="700" width="520" height="92" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
   <circle cx="60" cy="746" r="20" fill="#fb923c"/>
   <text x="60" y="753" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">5</text>
-  <text x="96" y="738" font-size="22" font-weight="800" fill="#0f172a">Abordagem direta</text>
-  <text x="96" y="768" font-size="18" fill="#334155">Indicação e gestor antes do portal de vagas</text>
+  <text x="96" y="738" font-size="22" font-weight="800" fill="#0f172a">Alvos certos</text>
+  <text x="96" y="768" font-size="18" fill="#334155">EM, Head e Tech Manager no seu domínio</text>
 
   <line x1="280" y1="794" x2="280" y2="816" stroke="#0f172a" stroke-width="2" marker-end="url(#d-arrow)"/>
 
   <rect x="20" y="822" width="520" height="92" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
   <circle cx="60" cy="868" r="20" fill="#fb923c"/>
   <text x="60" y="875" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">6</text>
-  <text x="96" y="860" font-size="22" font-weight="800" fill="#0f172a">Entrevista e proposta</text>
-  <text x="96" y="890" font-size="18" fill="#334155">Casos de entrega e IA no time, com números</text>
+  <text x="96" y="860" font-size="22" font-weight="800" fill="#0f172a">Abordagem direta</text>
+  <text x="96" y="890" font-size="18" fill="#334155">Indicação e gestor antes do portal de vagas</text>
 
   <line x1="280" y1="916" x2="280" y2="938" stroke="#0f172a" stroke-width="2" marker-end="url(#d-arrow)"/>
 
-  <rect x="150" y="944" width="260" height="34" rx="17" fill="#0f172a"/>
-  <text x="280" y="967" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">Vaga de liderança</text>
+  <rect x="20" y="944" width="520" height="92" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="60" cy="990" r="20" fill="#fb923c"/>
+  <text x="60" y="997" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">7</text>
+  <text x="96" y="982" font-size="22" font-weight="800" fill="#0f172a">Entrevista e proposta</text>
+  <text x="96" y="1012" font-size="18" fill="#334155">Casos de entrega e IA no time, com números</text>
+
+  <line x1="280" y1="1038" x2="280" y2="1060" stroke="#0f172a" stroke-width="2" marker-end="url(#d-arrow)"/>
+
+  <rect x="150" y="1066" width="260" height="34" rx="17" fill="#0f172a"/>
+  <text x="280" y="1089" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">Vaga de liderança</text>
 </svg>

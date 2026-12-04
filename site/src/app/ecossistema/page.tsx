@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PurchaseFlow } from "@/components/article/PurchaseFlow";
-import { ecosystemPage as copy } from "@/content/registry";
+import { FlowProgress, KnownMark } from "@/components/KnownFlow";
+import { contact, ecosystemPage as copy } from "@/content/registry";
 import { getEcosystem } from "@/lib/ecosystem";
 
 export const metadata: Metadata = {
@@ -24,6 +25,8 @@ export default function Ecossistema() {
     return { name: p.name, article: null, topic: p.topic! };
   });
 
+  const flows = eco.stages.flatMap((s) => s.topics.flatMap((t) => (t.article ? [{ slug: t.article.slug, title: t.article.title }] : [])));
+
   return (
     <main className="wrap section">
       <div className="stack intro" style={{ maxWidth: 760 }}>
@@ -34,6 +37,7 @@ export default function Ecossistema() {
 
       <section className="stack" style={{ marginTop: 48 }} aria-labelledby="ciclo">
         <h2 id="ciclo">{copy.cycleTitle}</h2>
+        <FlowProgress flows={flows} whatsapp={contact.whatsapp} />
         <ol className="eco-map">
           {eco.stages.map((s, i) => (
             <li key={s.id} id={s.id} className={i === eco.stages.length - 1 ? "is-loop" : undefined}>
@@ -42,7 +46,7 @@ export default function Ecossistema() {
               <ul>
                 {s.topics.map((t) =>
                   t.article ? (
-                    <li key={t.title}><Link href={`/artigos/${t.article.slug}/`}>{t.title}</Link></li>
+                    <li key={t.title}><Link href={`/artigos/${t.article.slug}/`}>{t.title}</Link> <KnownMark slug={t.article.slug} /></li>
                   ) : (
                     <li key={t.title} className="is-soon">{t.title} <em>em breve</em></li>
                   ),
