@@ -95,6 +95,10 @@ export function ImpactPanel({ placed, newDevs, promoted, target }: { placed: num
           <T t={homeCopy.refer} />
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
         </a>
+        <a href="/artigos/do-layoff-a-lideranca/" className="group inline-flex min-h-11 w-fit items-center gap-2 font-semibold text-slate-600 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <T t={homeCopy.flowLink} />
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+        </a>
       </div>
       <div className="flex flex-col gap-3">
         <dl className="grid grid-cols-3 gap-2.5">

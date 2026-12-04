@@ -79,6 +79,7 @@ export const homeCopy = {
     en: "Hands-on one-on-one help (résumé review, architecture, portfolio and mock technical interviews) for people who lost their seat in a layoff or want to come in strong.",
   },
   refer: { pt: "Indicar um amigo de layoff ou pedir apoio", en: "Refer a friend hit by a layoff or ask for help" },
+  flowLink: { pt: "Ver o fluxo de reposicionamento", en: "See the repositioning flow" },
   statPlaced: { pt: "recolocados após layoff", en: "back at work after a layoff" },
   statNew: { pt: "devs novos no mercado", en: "new devs in the market" },
   statPromoted: { pt: "promovidos", en: "promoted" },
