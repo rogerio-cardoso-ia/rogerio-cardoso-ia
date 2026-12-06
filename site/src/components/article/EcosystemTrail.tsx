@@ -3,11 +3,12 @@ import { getEcosystemPosition } from "@/lib/ecosystem";
 import { T } from "@/components/T";
 import { KnownFlowButton } from "@/components/KnownFlow";
 import { ecosystemEn, ui } from "@/content/ui-copy";
+import type { Trails } from "@/lib/trail";
 
 // "Onde isso se encaixa": the product cycle with the current stage highlighted,
 // plus cards for the previous and next published stop. Renders nothing for articles outside the ecosystem.
 
-export function EcosystemTrail({ slug }: { slug: string }) {
+export function EcosystemTrail({ slug, trails }: { slug: string; trails?: Trails }) {
   const pos = getEcosystemPosition(slug);
   if (!pos) return null;
   const here = pos.stages[pos.stage];
@@ -36,7 +37,7 @@ export function EcosystemTrail({ slug }: { slug: string }) {
           )}
         </ul>
       </div>
-      <KnownFlowButton slug={slug} />
+      <KnownFlowButton slug={slug} trails={trails} />
       <div className="eco-nav">
         {pos.prev ? (
           <Link className="eco-card" href={`/artigos/${pos.prev.article.slug}/`}>

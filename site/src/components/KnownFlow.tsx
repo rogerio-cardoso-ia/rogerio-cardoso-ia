@@ -7,11 +7,16 @@ import { useLang } from "@/components/useLang";
 import { pick } from "@/lib/i18n";
 import { useKnownFlows } from "@/lib/known-flows";
 import { knownFlowCopy as c } from "@/content/ui-copy";
+import { useTrailLocked } from "@/components/trail/TrailGate";
+import type { Trails } from "@/lib/trail";
 
 /** Thumbs up at the end of an ecosystem article: the reader states they can explain this flow. */
-export function KnownFlowButton({ slug }: { slug: string }) {
+// On a step that is still locked in the reader's trail, the thumbs up is hidden: the trail only moves in order.
+export function KnownFlowButton({ slug, trails }: { slug: string; trails?: Trails }) {
   const { known, toggle } = useKnownFlows();
+  const locked = useTrailLocked(trails, slug);
   const on = known.includes(slug);
+  if (locked) return null;
   return (
     <div className={`known-flow${on ? " is-on" : ""}`}>
       <p className="known-flow-q"><T t={on ? c.done : c.question} /></p>

@@ -42,5 +42,9 @@ export function useKnownFlows() {
     const now = read();
     write(now.includes(slug) ? now.filter((s) => s !== slug) : [...now, slug]);
   };
-  return { known, toggle };
+  const add = (slug: string) => {
+    const now = read();
+    if (!now.includes(slug)) write([...now, slug]);
+  };
+  return { known, toggle, add };
 }

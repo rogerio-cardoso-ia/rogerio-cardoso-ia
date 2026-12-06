@@ -11,6 +11,8 @@ import { OutboxFlow } from "@/components/article/OutboxFlow";
 import { StranglerFlow } from "@/components/article/StranglerFlow";
 import { CodeCopy } from "@/components/article/CodeCopy";
 import { EcosystemTrail } from "@/components/article/EcosystemTrail";
+import { TrailGate } from "@/components/trail/TrailGate";
+import { getTrails } from "@/lib/trail";
 import { formatDate, getArticle, getArticleEn, getDiagram, listArticles, type TocItem } from "@/lib/articles";
 import { formatDateIn, type Lang, pick } from "@/lib/i18n";
 import { ui } from "@/content/ui-copy";
@@ -49,6 +51,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const en: Version | null = meta.en && enBody ? { ...meta.en, readingTime: meta.en.readingTime ?? meta.readingTime, summary: meta.en.summary ?? meta.summary, html: enBody.html, toc: enBody.toc } : null;
   const date = { pt: formatDate(meta.date), en: formatDateIn(meta.date, "en") };
   const series = meta.series ?? meta.category;
+  const trails = getTrails();
 
   // One article version. The diagram (shared by both languages) only renders in the first one shown.
   const body = (v: Version, lang: Lang, withFigure: boolean) => {
@@ -88,6 +91,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <main className={`mx-auto grid max-w-[1180px] grid-cols-[minmax(0,1fr)] gap-10 px-4 pb-24 pt-10 sm:px-6 ${visual ? "" : "lg:grid-cols-[minmax(0,1fr)_240px]"}`}>
         <article className="article w-full min-w-0">
           <BackToContext />
+          <TrailGate trails={trails} slug={slug} place="top" />
           {en ? (
             // Both versions ship in the HTML; CSS shows the one in <html data-lang>. The animated diagram is in Portuguese for now.
             <>
@@ -100,7 +104,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               {body(pt, "pt", true)}
             </>
           )}
-          <EcosystemTrail slug={slug} />
+          <TrailGate trails={trails} slug={slug} place="bottom" />
+          <EcosystemTrail slug={slug} trails={trails} />
           <CodeCopy />
         </article>
         {!visual && (

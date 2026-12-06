@@ -24,6 +24,7 @@ export const ui = {
   lab: { pt: "Laboratório", en: "Lab" },
   contact: { pt: "Contato", en: "Contact" },
   myJourney: { pt: "Minha jornada", en: "My journey" },
+  myTrail: { pt: "Minha trilha", en: "My trail" },
   journey: { pt: "Jornada", en: "Journey" },
   articles: { pt: "Artigos", en: "Articles" },
   articlesOf: { pt: "Artigos de", en: "Articles for" },
@@ -64,6 +65,7 @@ export const homeCopy = {
   },
   leadStrong: { pt: "Engenharia real para quem quer voltar ou subir de nível no mercado.", en: "Real engineering for people who want to come back or level up." },
   ctaChoose: { pt: "Explorar trilhas", en: "Explore the tracks" },
+  ctaTrail: { pt: "Começar minha trilha", en: "Start my trail" },
   ctaLayoff: { pt: "Fui afetado por layoff", en: "I was hit by a layoff" },
   archCaption: { pt: "arquitetura.viva // legado → produção", en: "living.architecture // legacy → production" },
   archAria: {

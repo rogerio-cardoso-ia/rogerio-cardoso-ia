@@ -68,6 +68,7 @@ export function buildLlmsTxt(): string {
     "",
     "## Optional",
     "",
+    `- [Minha trilha](${siteUrl}/trilha/): trilha guiada por persona (dev com estrada, PM ou começando), em ordem fixa: do problema ao produto rodando. Cada passo só abre depois do anterior; progresso salvo só no navegador do leitor`,
     `- [Laboratório](${siteUrl}/laboratorio/): projetos experimentais e o estágio de cada um`,
     "",
   ].join("\n");

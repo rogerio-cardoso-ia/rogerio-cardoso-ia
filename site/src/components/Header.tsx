@@ -29,6 +29,7 @@ function menuLinks(ctx: ReaderContext | null): { main: NavLink[]; more: NavLink[
     return {
       main: [
         { href: "/", label: ui.home },
+        { href: "/trilha/", label: ui.myTrail },
         { href: contextPath("engenharia"), label: ui.iAmEngineering },
         { href: contextPath("negocio"), label: ui.iAmBusiness },
       ],
@@ -43,6 +44,7 @@ function menuLinks(ctx: ReaderContext | null): { main: NavLink[]; more: NavLink[
   const other = otherContext(ctx);
   return {
     main: [
+      { href: "/trilha/", label: ui.myTrail },
       { href: contextPath(ctx), label: ui.myJourney },
       { href: `/artigos/?para=${ctx}`, label: join(ui.articlesOf, contextLabelL[ctx], true) },
       { href: "/ecossistema/", label: ui.ecosystem },

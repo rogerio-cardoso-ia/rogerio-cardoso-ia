@@ -39,8 +39,8 @@ export function HumanHomeView() {
           <T t={homeCopy.lead} /> <strong className="font-semibold text-ink"><T t={homeCopy.leadStrong} /></strong>
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <a href="#trilhas" className="btn btn-primary active:scale-[0.98]">
-            <T t={homeCopy.ctaChoose} />
+          <a href="/trilha/" className="btn btn-primary active:scale-[0.98]">
+            <T t={homeCopy.ctaTrail} />
             <ArrowRight className="size-4" strokeWidth={2} aria-hidden="true" />
           </a>
           <a href="#contato" className="btn btn-outline active:scale-[0.98]">
