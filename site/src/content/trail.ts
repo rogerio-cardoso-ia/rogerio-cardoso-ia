@@ -50,6 +50,8 @@ export const trailCopy = {
   done: { pt: "Concluí: consigo explicar sem olhar", en: "Done: I can explain it without looking" },
   doneHint: { pt: "Explicou para a sua IA ou para alguém? Então pode marcar.", en: "Explained it to your AI or to someone? Then you can mark it." },
   next: { pt: "Próximo passo", en: "Next step" },
+  continueStep: { pt: "Continuar: passo", en: "Continue: step" },
+  myTrailBack: { pt: "Minha trilha", en: "My trail" },
   locked: { pt: "Trancado", en: "Locked" },
   completed: { pt: "Concluído", en: "Done" },
   ahead: { pt: "O que vem depois", en: "What comes next" },

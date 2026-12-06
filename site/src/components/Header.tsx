@@ -15,6 +15,7 @@ import { useLang } from "@/components/useLang";
 import { pick, type L } from "@/lib/i18n";
 import { ui } from "@/content/ui-copy";
 import { primaryContact } from "@/content/registry";
+import { usePersona } from "@/lib/trail-state";
 
 type NavLink = { href: string; label: L };
 
@@ -24,7 +25,22 @@ const join = (a: L, b: L, lower = false): L => {
 };
 
 // No context yet: the menu offers the choice. With a context: only what belongs to it, plus a way to switch.
-function menuLinks(ctx: ReaderContext | null): { main: NavLink[]; more: NavLink[] } {
+// With a trail persona: the trail first and little else, so the reader follows the order.
+function menuLinks(ctx: ReaderContext | null, trail: boolean): { main: NavLink[]; more: NavLink[] } {
+  if (trail) {
+    return {
+      main: [
+        { href: "/trilha/", label: ui.myTrail },
+        { href: "/ecossistema/", label: ui.ecosystem },
+        { href: "/#contato", label: ui.contact },
+      ],
+      more: [
+        { href: "/", label: ui.home },
+        { href: "/artigos/", label: ui.allArticles },
+        { href: "/laboratorio/", label: ui.lab },
+      ],
+    };
+  }
   if (!ctx) {
     return {
       main: [
@@ -63,7 +79,8 @@ export function Header() {
   const pathname = usePathname();
   const ctx = useReaderContext();
   const agent = mode === "agent";
-  const links = menuLinks(ctx);
+  const { persona } = usePersona();
+  const links = menuLinks(ctx, Boolean(persona));
   const lang = useLang();
   const item = (l: NavLink) => {
     const current = l.href === pathname;
@@ -101,7 +118,7 @@ export function Header() {
             Rogério Cardoso
           </span>
         </Link>
-        {ctx && !agent && (
+        {ctx && !agent && !persona && (
           <Link
             href={contextPath(ctx)}
             className="hidden min-h-11 shrink-0 items-center rounded-full border border-white/10 bg-slate-100 px-4 text-sm font-bold text-navy hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-accent md:inline-flex"
@@ -128,7 +145,7 @@ export function Header() {
             <SheetContent aria-describedby="menu-desc" closeLabel={pick(ui.closeMenu, lang)}>
               <SheetTitle className="text-xl font-extrabold text-navy"><T t={ui.nav} /></SheetTitle>
               <SheetDescription id="menu-desc" className="sr-only"><T t={ui.navDesc} /></SheetDescription>
-              {ctx && <p className="px-3 pt-2 text-sm font-semibold text-slate-500"><T t={ui.youAreIn} /> <T t={contextLabelL[ctx]} /></p>}
+              {ctx && !persona && <p className="px-3 pt-2 text-sm font-semibold text-slate-500"><T t={ui.youAreIn} /> <T t={contextLabelL[ctx]} /></p>}
               <nav aria-label="Principal" className="flex flex-col">
                 {links.main.map(item)}
               </nav>

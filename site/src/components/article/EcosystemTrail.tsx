@@ -38,7 +38,7 @@ export function EcosystemTrail({ slug, trails }: { slug: string; trails?: Trails
         </ul>
       </div>
       <KnownFlowButton slug={slug} trails={trails} />
-      <div className="eco-nav">
+      <div className="eco-nav no-trail">
         {pos.prev ? (
           <Link className="eco-card" href={`/artigos/${pos.prev.article.slug}/`}>
             <small><T pt="Antes" en="Before" /> · {pos.prev.stage}</small>
@@ -52,7 +52,7 @@ export function EcosystemTrail({ slug, trails }: { slug: string; trails?: Trails
           </Link>
         )}
       </div>
-      <Link className="eco-all" href="/ecossistema/"><T pt="Ver o ecossistema inteiro, com a simulação de um clique" en="See the whole ecosystem, with the simulation of one click" /></Link>
+      <Link className="eco-all no-trail" href="/ecossistema/"><T pt="Ver o ecossistema inteiro, com a simulação de um clique" en="See the whole ecosystem, with the simulation of one click" /></Link>
     </nav>
   );
 }

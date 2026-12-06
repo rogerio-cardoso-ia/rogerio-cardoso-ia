@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Home, Map, Network, Repeat } from "lucide-react";
+import { BookOpen, Home, Map, Network, Repeat, Route } from "lucide-react";
+import { usePersona } from "@/lib/trail-state";
 import { useDualMode } from "@/components/DualModeProvider";
 import { cn } from "@/lib/utils";
 import { contextLabelL, contextPath, otherContext, useReaderContext } from "@/lib/reader-context";
@@ -18,10 +19,15 @@ export function BottomNav() {
   const ctx = useReaderContext();
   const { mode } = useDualMode();
   const lang = useLang();
-  if (!ctx || pathname === "/" || mode === "agent") return null;
+  const { persona } = usePersona();
+  if ((!ctx && !persona) || pathname === "/" || mode === "agent") return null;
 
-  const other = otherContext(ctx);
-  const items = [
+  const other = ctx ? otherContext(ctx) : "engenharia";
+  const items = persona ? [
+    { href: "/", label: ui.home, Icon: Home, match: (p: string) => p === "/" },
+    { href: "/trilha/", label: ui.myTrail, Icon: Route, match: (p: string) => p.startsWith("/trilha") },
+    { href: "/ecossistema/", label: ui.ecosystem, Icon: Network, match: (p: string) => p.startsWith("/ecossistema") },
+  ] : !ctx ? [] : [
     { href: "/", label: ui.home, Icon: Home, match: (p: string) => p === "/" },
     { href: contextPath(ctx), label: ui.journey, Icon: Map, match: (p: string) => p === contextPath(ctx) },
     { href: `/artigos/?para=${ctx}`, label: ui.articles, Icon: BookOpen, match: (p: string) => p.startsWith("/artigos") },
@@ -33,8 +39,8 @@ export function BottomNav() {
     <>
       <div className="h-[calc(64px+env(safe-area-inset-bottom))] md:hidden" aria-hidden="true" />
       <nav
-        aria-label={`Menu ${pick(contextLabelL[ctx], lang)}`}
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-slate-200 bg-paper/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+        aria-label={persona || !ctx ? pick(ui.myTrail, lang) : `Menu ${pick(contextLabelL[ctx], lang)}`}
+        className={cn("fixed inset-x-0 bottom-0 z-40 grid border-t border-slate-200 bg-paper/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden", persona ? "grid-cols-3" : "grid-cols-5")}
       >
         {items.map(({ href, label, Icon, match }) => {
           const current = match(pathname);

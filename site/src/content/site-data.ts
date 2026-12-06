@@ -43,7 +43,7 @@ export const contexts = {
 };
 
 export const contact = {
-  whatsapp: "https://wa.me/5511000000000", // [SEU NÚMERO] with country and area code, digits only
+  whatsapp: "https://wa.me/5511974836650",
   email: "mailto:[SEU E-MAIL]",
   github: "https://github.com/rogerio-cardoso-ia",
   linkedin: "https://linkedin.com/in/rogerio-cardoso-de-oliveira",

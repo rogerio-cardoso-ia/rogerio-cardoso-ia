@@ -6,6 +6,8 @@ import { ImpactPanel } from "@/components/human/ImpactPanel";
 import { contact, impactGoal, photo, techStats } from "@/content/registry";
 import { T } from "@/components/T";
 import { aiSkills, homeCopy } from "@/content/ui-copy";
+import { ContinueTrail } from "@/components/trail/ContinueTrail";
+import { getTrails } from "@/lib/trail";
 
 // Counts come from techStats (site-data.ts): placements after a layoff, new devs in the market, promotions.
 const placed = Number(techStats[0]?.value ?? 0);
@@ -39,10 +41,11 @@ export function HumanHomeView() {
           <T t={homeCopy.lead} /> <strong className="font-semibold text-ink"><T t={homeCopy.leadStrong} /></strong>
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <a href="/trilha/" className="btn btn-primary active:scale-[0.98]">
+          <a href="/trilha/" className="no-trail btn btn-primary active:scale-[0.98]">
             <T t={homeCopy.ctaTrail} />
             <ArrowRight className="size-4" strokeWidth={2} aria-hidden="true" />
           </a>
+          <span className="only-trail contents"><ContinueTrail trails={getTrails()} /></span>
           <a href="#contato" className="btn btn-outline active:scale-[0.98]">
             <Handshake className="size-5" strokeWidth={1.75} aria-hidden="true" />
             <T t={homeCopy.ctaLayoff} />
@@ -56,12 +59,12 @@ export function HumanHomeView() {
       </section>
 
       {/* Living architecture */}
-      <section className="mx-auto max-w-[1180px] px-4 py-6 sm:px-6">
+      <section className="no-trail mx-auto max-w-[1180px] px-4 py-6 sm:px-6">
         <HeroBeam />
       </section>
 
       {/* Track choice */}
-      <section id="trilhas" className="mx-auto max-w-[1180px] scroll-mt-24 px-4 py-6 sm:px-6">
+      <section id="trilhas" className="no-trail mx-auto max-w-[1180px] scroll-mt-24 px-4 py-6 sm:px-6">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-[clamp(24px,3vw,32px)] font-extrabold tracking-tight text-ink"><T t={homeCopy.tracksTitle} /></h2>
           <p className="font-mono text-sm text-slate-500"><T t={homeCopy.tracksHint} /></p>

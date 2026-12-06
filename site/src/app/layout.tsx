@@ -14,6 +14,8 @@ import { Spotlight } from "@/components/Spotlight";
 import { T } from "@/components/T";
 import { ui } from "@/content/ui-copy";
 import { langBootScript } from "@/lib/i18n";
+import { trailBootScript } from "@/lib/trail-boot";
+import { TrailFlag } from "@/components/trail/TrailFlag";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -37,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-lang="en" data-mode="human" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: langBootScript }} />
+        <script dangerouslySetInnerHTML={{ __html: trailBootScript }} />
       </head>
       <body className="font-sans text-ink antialiased">
         <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2">
@@ -50,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
           </DualModeShell>
           <BottomNav />
+          <TrailFlag />
           <Spotlight />
         </DualModeProvider>
       </body>

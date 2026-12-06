@@ -752,3 +752,7 @@ html[data-lang="pt"] [data-l="en"] {
 .trail-gate p { margin: 0; }
 .trail-gate.is-locked { border-color: var(--orange); background: var(--orange-soft); }
 .trail-end { margin-top: 24px; }
+
+/* With a trail persona the site narrows to the trail: free navigation and journeys step aside. */
+html[data-trail="on"] .no-trail { display: none !important; }
+html:not([data-trail="on"]) .only-trail { display: none !important; }
