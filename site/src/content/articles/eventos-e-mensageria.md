@@ -47,6 +47,8 @@ Use evento quando **quem avisa não precisa da resposta para seguir**: e-mail, n
 
 Continue com chamada direta (API) quando **a resposta muda o que acontece agora**: conferir se o cartão foi aprovado antes de confirmar, consultar o saldo, validar o login. Na maioria dos sistemas, os dois convivem.
 
+E quando uma compra passa por vários serviços e um deles falha no meio, alguém precisa desfazer o que os outros já fizeram. Isso é uma [saga](/artigos/saga-pattern/).
+
 ## Os cuidados
 
 - **Pode chegar duas vezes.** A maioria das filas garante entregar *pelo menos* uma vez, não *exatamente* uma vez. Quem consome precisa ser **idempotente**: guarda o id do evento e ignora se já processou. Sem isso, o estoque separa o mesmo item duas vezes.

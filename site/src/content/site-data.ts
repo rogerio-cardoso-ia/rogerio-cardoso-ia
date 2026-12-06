@@ -135,6 +135,7 @@ export const ecosystem = {
         { title: "O que é uma API, explicado sem código", slug: "o-que-e-uma-api" },
         { title: "BFF: por que o app não chama os microsserviços direto?", slug: "bff-backend-for-frontend" },
         { title: "Eventos e mensageria: avisar sem esperar", slug: "eventos-e-mensageria" },
+        { title: "Saga: como desfazer uma compra que passou por 3 sistemas", slug: "saga-pattern" },
       ],
     },
     {
@@ -235,6 +236,7 @@ export const devTracks = [
           { title: "Como entender um sistema que ninguém documentou" },
           { title: "Do VB6, .NET e Java para arquitetura moderna: o que muda de verdade" },
           { title: "BFF: por que o app não chama os microsserviços direto?", slug: "bff-backend-for-frontend" },
+          { title: "Saga: como desfazer uma compra que passou por 3 sistemas", slug: "saga-pattern" },
         ],
       },
       {
@@ -281,6 +283,7 @@ export const devTracks = [
         topics: [
           { title: "O que é uma API, explicado sem código", slug: "o-que-e-uma-api" },
           { title: "Eventos e mensageria: avisar sem esperar", slug: "eventos-e-mensageria" },
+          { title: "Saga: como desfazer uma compra que passou por 3 sistemas", slug: "saga-pattern" },
           { title: "Legado x modernização: acabou a era do projeto de milhões", slug: "legado-x-modernizacao" },
           { title: "BFF: por que o app não chama os microsserviços direto?", slug: "bff-backend-for-frontend" },
         ],

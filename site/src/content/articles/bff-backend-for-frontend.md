@@ -33,6 +33,8 @@ O **BFF (Backend for Frontend)** resolve isso com uma camada no meio, feita sob 
 2. Os passos vão em ordem: confirma a sessão, reserva os itens e grava o pedido, cobra o cartão.
 3. Só quando tudo confirma, a web recebe o recibo consolidado.
 
+Se a cobrança falhar depois da reserva, a reserva precisa ser desfeita. Esse "desfazer em vários serviços" tem nome: [saga](/artigos/saga-pattern/).
+
 ## Quando algo falha
 
 | Falha | Sem BFF | Com BFF |
