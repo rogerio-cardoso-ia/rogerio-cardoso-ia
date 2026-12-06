@@ -3,15 +3,18 @@
 // Step order comes from the ecosystem (site-data.ts), filtered by the persona's audience, plus the intros below.
 import type { L } from "@/lib/i18n";
 
-export type TrailRole = "dev" | "pm" | "comecando";
+export type TrailRole = "dev" | "coordenador" | "pm" | "qa" | "agil" | "comecando";
 export type TrailGoal = "recolocacao" | "promocao" | "entrevista" | "atualizar";
 
 /** Persona key: "role:goal". */
 export const trailKey = (role: TrailRole, goal: TrailGoal) => `${role}:${goal}`;
 
 export const trailRoles: { id: TrailRole; audience: "engenharia" | "negocio" | "todos"; label: L; hint: L }[] = [
-  { id: "dev", audience: "engenharia", label: { pt: "Dev com estrada", en: "Experienced dev" }, hint: { pt: "Conheço sistema antigo e quero me atualizar", en: "I know legacy systems and want to catch up" } },
-  { id: "pm", audience: "negocio", label: { pt: "PM ou negócio", en: "PM or business" }, hint: { pt: "Decido o produto e quero entender a engenharia", en: "I decide the product and want to understand engineering" } },
+  { id: "dev", audience: "engenharia", label: { pt: "Dev com estrada", en: "Experienced dev" }, hint: { pt: "Back, front ou eng. de software. Conheço sistema antigo e quero me atualizar", en: "Back end, front end or software engineer. I know legacy systems and want to catch up" } },
+  { id: "coordenador", audience: "todos", label: { pt: "Coordenador de TI", en: "IT manager" }, hint: { pt: "Lidero times e preciso me reciclar na engenharia de hoje", en: "I lead teams and need to refresh on today's engineering" } },
+  { id: "pm", audience: "negocio", label: { pt: "PM ou PO", en: "PM or PO" }, hint: { pt: "Decido o produto e quero entender a engenharia", en: "I decide the product and want to understand engineering" } },
+  { id: "qa", audience: "engenharia", label: { pt: "QA", en: "QA" }, hint: { pt: "Meu papel está mudando com a IA e quero chegar na frente", en: "My role is changing with AI and I want to get ahead" } },
+  { id: "agil", audience: "negocio", label: { pt: "Scrum Master ou Agile Master", en: "Scrum Master or Agile Master" }, hint: { pt: "Meu cargo está sumindo e quero migrar para produto ou engenharia", en: "My role is fading and I want to move into product or engineering" } },
   { id: "comecando", audience: "todos", label: { pt: "Começando agora", en: "Just starting" }, hint: { pt: "Estudando ou mudando de área", en: "Studying or changing careers" } },
 ];
 
@@ -25,7 +28,9 @@ export const trailGoals: { id: TrailGoal; label: L; aiHint: L }[] = [
 // Steps before the ecosystem, by role (and by goal when it matters). Slugs must be published articles.
 export const trailIntros: { role: TrailRole; goal?: TrailGoal; slugs: string[] }[] = [
   { role: "dev", goal: "recolocacao", slugs: ["do-layoff-a-lideranca"] },
+  { role: "coordenador", goal: "recolocacao", slugs: ["do-layoff-a-lideranca"] },
   { role: "pm", slugs: ["pm-e-po-qual-a-diferenca", "do-po-ao-product-builder"] },
+  { role: "agil", slugs: ["pm-e-po-qual-a-diferenca", "do-po-ao-product-builder"] },
 ];
 
 export const trailCopy = {

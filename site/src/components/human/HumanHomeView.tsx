@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Briefcase, Sprout, SquareTerminal } from "lucide-react";
+import { ArrowRight, Briefcase, Bug, Repeat, Sprout, SquareTerminal, Users } from "lucide-react";
 import { ImpactPanel } from "@/components/human/ImpactPanel";
 import { SocialLinks } from "@/components/SocialLinks";
 import { impactGoal, primaryContact, techStats } from "@/content/registry";
@@ -18,7 +18,10 @@ const target = impactGoal.placementTarget;
 
 const looks: Record<TrailRole, { Icon: typeof SquareTerminal; glow: string; icon: string; cta: string }> = {
   dev: { Icon: SquareTerminal, glow: "#38BDF8", icon: "bg-engine/15 text-engine ring-engine/30", cta: "text-engine" },
+  coordenador: { Icon: Users, glow: "#F59E0B", icon: "bg-amber-500/15 text-amber-400 ring-amber-500/30", cta: "text-amber-400" },
   pm: { Icon: Briefcase, glow: "#818CF8", icon: "bg-business/15 text-business ring-business/30", cta: "text-business" },
+  qa: { Icon: Bug, glow: "#F43F5E", icon: "bg-rose-500/15 text-rose-400 ring-rose-500/30", cta: "text-rose-400" },
+  agil: { Icon: Repeat, glow: "#A78BFA", icon: "bg-violet-500/15 text-violet-400 ring-violet-500/30", cta: "text-violet-400" },
   comecando: { Icon: Sprout, glow: "#10B981", icon: "bg-emerald-500/15 text-emerald-400 ring-emerald-500/30", cta: "text-emerald-400" },
 };
 
