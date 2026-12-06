@@ -1,8 +1,7 @@
 "use client";
 
 // Flows the reader marked as "I know this flow" (thumbs up at the end of each ecosystem article).
-// Kept only in this browser's localStorage: no backend, no tracking. The reader can send the progress
-// to the author on LinkedIn from /ecossistema/.
+// Kept only in this browser's localStorage. They are also the trail progress (lib/trail-state.ts).
 import { useEffect, useState } from "react";
 
 const KEY = "known-flows";

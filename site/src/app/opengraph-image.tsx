@@ -1,14 +1,15 @@
 import { renderOgImage, ogSize } from "@/lib/og";
+import { brand } from "@/content/brand";
 
 export const dynamic = "force-static";
-export const alt = "Rogério Cardoso: engenharia e negócio para quem tem estrada";
+export const alt = `${brand.name}: ${brand.tagline}`;
 export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
   return renderOgImage({
-    kicker: "Rogério Cardoso",
-    title: "A tecnologia muda toda hora. Quem tem estrada aprende mais rápido.",
-    footer: "Engenharia e negócio: arquitetura moderna e IA sem recomeçar do zero",
+    kicker: brand.name,
+    title: brand.tagline,
+    footer: "Free, anonymous study trail · core first, advanced after · ranking by role",
   });
 }

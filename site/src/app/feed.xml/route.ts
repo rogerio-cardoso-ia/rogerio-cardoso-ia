@@ -1,4 +1,5 @@
-import { author, siteUrl } from "@/content/registry";
+import { siteUrl } from "@/content/registry";
+import { brand } from "@/content/brand";
 import { listArticles } from "@/lib/articles";
 
 // RSS 2.0 feed of every article, generated at build time.
@@ -26,11 +27,11 @@ ${a.tags.map((t) => `      <category>${escape(t)}</category>`).join("\n")}
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escape(author.shortName)}</title>
+    <title>${escape(brand.name)}</title>
     <link>${siteUrl}/</link>
     <atom:link href="${siteUrl}/feed.xml" rel="self" type="application/rss+xml" />
-    <description>${escape(author.summary)}</description>
-    <language>pt-BR</language>
+    <description>${escape(brand.description)}</description>
+    <language>en</language>
 ${articles[0] ? `    <lastBuildDate>${new Date(`${articles[0].date}T12:00:00Z`).toUTCString()}</lastBuildDate>\n` : ""}${items}
   </channel>
 </rss>

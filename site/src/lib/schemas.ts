@@ -119,16 +119,6 @@ export type ArticleTranslation = z.infer<typeof ArticleTranslationSchema>;
 
 export const SiteDataSchema = z.object({
   siteUrl: z.url(),
-  author: AuthorSchema,
-  contact: ContactSchema,
-  photo: z.string(),
-  credentials: z.array(z.string().min(1)).min(1),
-  timeline: z.array(TimelineItemSchema).min(1),
-  tracks: z.array(TrackSchema).min(1),
   ecosystem: EcosystemSchema,
-  contexts: z.object({ engenharia: ContextSchema, negocio: ContextSchema }),
-  projects: z.array(ProjectSchema),
-  techStats: z.array(StatSchema),
-  techResults: z.array(ResultSchema),
 });
 export type SiteData = z.infer<typeof SiteDataSchema>;

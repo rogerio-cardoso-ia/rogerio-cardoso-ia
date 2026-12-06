@@ -2,48 +2,33 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Home, Map, Network, Repeat, Route } from "lucide-react";
+import { MessageSquarePlus, Route, Trophy } from "lucide-react";
 import { usePersona } from "@/lib/trail-state";
-import { useDualMode } from "@/components/DualModeProvider";
 import { cn } from "@/lib/utils";
-import { contextLabelL, contextPath, otherContext, useReaderContext } from "@/lib/reader-context";
 import { T } from "@/components/T";
-import { useLang } from "@/components/useLang";
 import { pick } from "@/lib/i18n";
 import { ui } from "@/content/ui-copy";
 
-// Phone-only bar, like an app tab bar: shows up once the reader has chosen a context.
-// Hidden on the home (the choice is already on screen), on desktop (the header has room) and in the Agent view.
+// Phone-only tab bar, once the reader has a module. Hidden on the home (the chat is the screen) and on desktop.
+const items = [
+  { href: "/trilha/", label: ui.myTrail, Icon: Route },
+  { href: "/ranking/", label: ui.ranking, Icon: Trophy },
+  { href: "/contribute/", label: ui.contribute, Icon: MessageSquarePlus },
+];
+
 export function BottomNav() {
   const pathname = usePathname();
-  const ctx = useReaderContext();
-  const { mode } = useDualMode();
-  const lang = useLang();
   const { persona } = usePersona();
-  if ((!ctx && !persona) || pathname === "/" || mode === "agent") return null;
-
-  const other = ctx ? otherContext(ctx) : "engenharia";
-  const items = persona ? [
-    { href: "/", label: ui.home, Icon: Home, match: (p: string) => p === "/" },
-    { href: "/trilha/", label: ui.myTrail, Icon: Route, match: (p: string) => p.startsWith("/trilha") },
-    { href: "/ecossistema/", label: ui.ecosystem, Icon: Network, match: (p: string) => p.startsWith("/ecossistema") },
-  ] : !ctx ? [] : [
-    { href: "/", label: ui.home, Icon: Home, match: (p: string) => p === "/" },
-    { href: contextPath(ctx), label: ui.journey, Icon: Map, match: (p: string) => p === contextPath(ctx) },
-    { href: `/artigos/?para=${ctx}`, label: ui.articles, Icon: BookOpen, match: (p: string) => p.startsWith("/artigos") },
-    { href: "/ecossistema/", label: ui.ecosystem, Icon: Network, match: (p: string) => p.startsWith("/ecossistema") },
-    { href: contextPath(other), label: contextLabelL[other], Icon: Repeat, match: () => false },
-  ];
-
+  if (!persona || pathname === "/") return null;
   return (
     <>
       <div className="h-[calc(64px+env(safe-area-inset-bottom))] md:hidden" aria-hidden="true" />
       <nav
-        aria-label={persona || !ctx ? pick(ui.myTrail, lang) : `Menu ${pick(contextLabelL[ctx], lang)}`}
-        className={cn("fixed inset-x-0 bottom-0 z-40 grid border-t border-slate-200 bg-paper/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden", persona ? "grid-cols-3" : "grid-cols-5")}
+        aria-label={pick(ui.myTrail)}
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-slate-200 bg-paper/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
       >
-        {items.map(({ href, label, Icon, match }) => {
-          const current = match(pathname);
+        {items.map(({ href, label, Icon }) => {
+          const current = pathname.startsWith(href);
           return (
             <Link
               key={href}

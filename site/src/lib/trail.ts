@@ -1,7 +1,8 @@
 // Builds the ordered steps of every persona at build time (server only).
-// Order: the intros for the role (and goal), then the ecosystem from start to finish, filtered by audience.
+// Order: the intros for the role (and goal), then the ecosystem from start to finish, filtered by audience;
+// then split into core and advanced (content/trail.ts), core first.
 import { siteUrl } from "@/content/registry";
-import { trailIntros, trailKey, trailRoles, trailGoals } from "@/content/trail";
+import { advancedSlugs, trailIntros, trailKey, trailRoles, trailGoals } from "@/content/trail";
 import { getEcosystem } from "@/lib/ecosystem";
 import { type ArticleMeta, listArticles } from "@/lib/articles";
 
@@ -13,6 +14,7 @@ export type TrailStep = {
   readingTime: number;
   summary: { pt: string[]; en?: string[] };
   take: { pt?: string; en?: string };
+  level: "core" | "advanced";
 };
 
 /** Persona key: "role:goal". */
@@ -27,6 +29,7 @@ function toStep(a: ArticleMeta): TrailStep {
     readingTime: a.readingTime,
     summary: { pt: a.summary ?? [a.description], en: a.en?.summary ?? (a.en ? [a.en.description] : undefined) },
     take: { pt: a.take, en: a.en?.take },
+    level: advancedSlugs.includes(a.slug) ? "advanced" : "core",
   };
 }
 
@@ -46,7 +49,9 @@ export function getTrails(): Trails {
         });
       const main = eco.filter((a) => role.audience === "todos" || a.audience.includes(role.audience));
       const seen = new Set<string>();
-      trails[trailKey(role.id, goal.id)] = [...intro, ...main].filter((a) => !seen.has(a.slug) && seen.add(a.slug)).map(toStep);
+      const steps = [...intro, ...main].filter((a) => !seen.has(a.slug) && seen.add(a.slug)).map(toStep);
+      // Core first, advanced after: the strict order then forces the core before any advanced step.
+      trails[trailKey(role.id, goal.id)] = [...steps.filter((s) => s.level === "core"), ...steps.filter((s) => s.level === "advanced")];
     }
   }
   return trails;

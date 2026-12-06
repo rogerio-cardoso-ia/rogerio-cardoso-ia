@@ -6,6 +6,7 @@ import { T } from "@/components/T";
 import { trailCopy as c } from "@/content/trail";
 import { useTrail } from "@/lib/trail-state";
 import type { Trails } from "@/lib/trail";
+import { RankingSync } from "./RankingSync";
 
 // Inside an article, for readers with a persona whose trail includes it.
 // Top: says if this step is locked (and which one to finish first) or current.
@@ -46,6 +47,7 @@ export function TrailGate({ trails, slug, place }: { trails: Trails; slug: strin
   if (i === current) {
     return (
       <div className="trail-card trail-end">
+        <RankingSync trails={trails} />
         <p className="trail-small"><T t={c.readFirst} /></p>
         <button type="button" className="btn btn-primary" onClick={() => add(slug)}>
           <Check className="size-4" strokeWidth={3} aria-hidden="true" />
@@ -57,6 +59,7 @@ export function TrailGate({ trails, slug, place }: { trails: Trails; slug: strin
   if (i < current) {
     return (
       <div className="trail-card trail-end">
+        <RankingSync trails={trails} />
         <p className="trail-now-label"><Check className="size-4" strokeWidth={3} aria-hidden="true" /> <T t={c.completed} /></p>
         {next && i + 1 <= current ? (
           <Link className="btn btn-primary" href={`/artigos/${next.slug}/`}>

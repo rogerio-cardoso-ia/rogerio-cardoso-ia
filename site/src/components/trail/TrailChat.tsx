@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, RotateCcw, Undo2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowRight, RotateCcw, Shuffle, Undo2 } from "lucide-react";
 import { T } from "@/components/T";
 import {
   type ChatNodeId,
@@ -16,11 +17,12 @@ import {
 import { pick } from "@/lib/i18n";
 import { useLang } from "@/components/useLang";
 import { savePersona } from "@/lib/trail-state";
+import { NICKNAME, joinRanking, randomNickname, useMember } from "@/lib/ranking";
 import type { Trails } from "@/lib/trail";
 
-// Entry chat for /trilha/: scripted questions (content/trail.ts) route the reader to one role,
-// then the goal question, then a short result with the module and its step count.
-// No AI and no network: answers stay in memory until the reader starts the trail.
+// Entry chat (home and /trilha/): scripted questions (content/trail.ts) route the reader to one role,
+// then the goal, then a nickname for the anonymous ranking, then the module with its core and advanced steps.
+// No AI behind it. The only network call is joining the ranking, and only if the reader keeps it checked.
 
 type Answer = { node: ChatNodeId; option: number };
 
@@ -29,6 +31,12 @@ export function TrailChat({ trails, preset }: { trails: Trails; preset: TrailRol
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [goal, setGoal] = useState<TrailGoal | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+  const { member } = useMember();
+  const [nick, setNick] = useState("");
+  const [join, setJoin] = useState(true);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => setNick(randomNickname()), []);
 
   // Walk the answers to find the role (if picked) and the next question.
   let node: ChatNodeId | null = "area";
@@ -58,7 +66,20 @@ export function TrailChat({ trails, preset }: { trails: Trails; preset: TrailRol
 
   const roleInfo = role ? trailRoles.find((r) => r.id === role)! : null;
   const goalInfo = goal ? trailGoals.find((g) => g.id === goal)! : null;
-  const steps = role && goal ? trails[trailKey(role, goal)]?.length ?? 0 : 0;
+  const list = role && goal ? trails[trailKey(role, goal)] ?? [] : [];
+  const steps = list.length;
+  const core = list.filter((s) => s.level === "core").length;
+  const nickOk = NICKNAME.test(nick.trim());
+
+  const start = async () => {
+    if (!roleInfo || !goalInfo || busy) return;
+    if (join && !member && !nickOk) return;
+    setBusy(true);
+    // The ranking is best effort: if it fails (offline, limit), the trail still opens.
+    if (join && !member) await joinRanking(nick, roleInfo.id, 0, Math.max(steps, 1));
+    savePersona({ role: roleInfo.id, goal: goalInfo.id });
+    router.push("/trilha/");
+  };
   const canUndo = goal !== null || answers.length > 0;
 
   return (
@@ -109,16 +130,49 @@ export function TrailChat({ trails, preset }: { trails: Trails; preset: TrailRol
               <p><T t={c.result} /></p>
               <p className="chat-module"><T t={roleInfo.label} /> · <T t={goalInfo.label} /></p>
               <p className="trail-small"><T t={roleInfo.hint} /></p>
-              {steps > 0 && <p className="trail-count">{steps} <T t={c.steps} /></p>}
+              {steps > 0 && (
+                <p className="trail-count">
+                  {steps} <T t={c.steps} />: {core} <T t={c.coreCount} /> + {steps - core} <T t={c.advancedCount} />
+                </p>
+              )}
             </div>
+          </li>
+        )}
+
+        {roleInfo && goalInfo && !member && (
+          <li className="chat-pair">
+            <p className="chat-bot"><T t={c.nickAsk} /></p>
+            <div className="chat-nick">
+              <label className="sr-only" htmlFor="nick"><T t={c.nickLabel} /></label>
+              <input
+                id="nick"
+                className="chat-input"
+                value={nick}
+                maxLength={24}
+                autoComplete="off"
+                spellCheck={false}
+                aria-invalid={join && !nickOk}
+                aria-describedby="nick-hint"
+                disabled={!join}
+                onChange={(e) => setNick(e.target.value)}
+              />
+              <button type="button" className="btn btn-outline" onClick={() => setNick(randomNickname())} disabled={!join}>
+                <Shuffle className="size-4" strokeWidth={2} aria-hidden="true" /> <T t={c.nickShuffle} />
+              </button>
+            </div>
+            <p id="nick-hint" className="trail-small"><T t={join && !nickOk ? c.nickBad : c.nickHint} /></p>
+            <label className="chat-check">
+              <input type="checkbox" checked={join} onChange={(e) => setJoin(e.target.checked)} />
+              <T t={c.nickJoin} />
+            </label>
           </li>
         )}
       </ol>
       <div ref={endRef} />
 
       {roleInfo && goalInfo && (
-        <button type="button" className="btn btn-primary w-full sm:w-auto" onClick={() => savePersona({ role: roleInfo.id, goal: goalInfo.id })}>
-          <T t={c.start} />
+        <button type="button" className="btn btn-primary w-full sm:w-auto" onClick={start} disabled={busy || (join && !member && !nickOk)}>
+          <T t={busy ? c.starting : c.start} />
           <ArrowRight className="size-4" strokeWidth={2} aria-hidden="true" />
         </button>
       )}

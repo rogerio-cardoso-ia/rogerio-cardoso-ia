@@ -767,3 +767,44 @@ html[data-lang="pt"] [data-l="en"] {
 /* With a trail persona the site narrows to the trail: free navigation and journeys step aside. */
 html[data-trail="on"] .no-trail { display: none !important; }
 html:not([data-trail="on"]) .only-trail { display: none !important; }
+
+/* Nickname step of the entry chat. */
+.chat-nick { display: flex; flex-wrap: wrap; gap: 10px; }
+.chat-input, .field { flex: 1 1 200px; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 2px solid var(--line-strong); background: var(--surface-2); color: var(--ink); font: inherit; font-size: 16px; }
+.chat-input:focus-visible, .field:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chat-input[aria-invalid="true"], .field[aria-invalid="true"] { border-color: var(--orange); }
+.chat-input:disabled { opacity: .5; }
+.chat-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; color: var(--ink-2); cursor: pointer; }
+.chat-check input { width: 20px; height: 20px; accent-color: var(--accent); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Core and advanced blocks on the trail. */
+.trail-level { display: flex; flex-direction: column; gap: 6px; }
+.trail-level h3 { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; font-weight: 800; color: var(--ink); }
+.trail-level h3 span { font: 600 13px var(--font-mono, monospace); color: var(--ink-3); }
+.trail-level.is-locked h3 { color: var(--ink-3); }
+.trail-milestone { margin: 0; padding: 10px 14px; border-radius: 12px; border: 1px dashed var(--line-strong); font-size: 14px; color: var(--ink-2); }
+.trail-milestone.is-open { border-style: solid; border-color: #10B981; color: #10B981; }
+
+/* Ranking. */
+.rank-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.rank-tab { flex: none; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--line); background: var(--surface-2); color: var(--ink-2); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.rank-tab[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); background: var(--blue-soft); }
+.rank-tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.rank-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.rank-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 52px; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+.rank-row.is-me { background: var(--blue-soft); border-radius: 12px; padding: 8px 10px; }
+.rank-pos { font: 800 16px var(--font-mono, monospace); color: var(--ink-3); text-align: center; }
+.rank-row:nth-child(-n+3) .rank-pos { color: var(--accent); }
+.rank-name { font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank-bar { display: block; height: 4px; margin-top: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.rank-bar span { display: block; height: 100%; background: linear-gradient(90deg, #38BDF8, #10B981); }
+.rank-score { font: 600 13px var(--font-mono, monospace); color: var(--ink-2); text-align: right; }
+
+/* Contribute form. */
+.form { display: flex; flex-direction: column; gap: 14px; }
+.form label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px; color: var(--ink); }
+.form textarea.field { min-height: 140px; padding: 12px 14px; resize: vertical; line-height: 1.5; }
+.form-status { margin: 0; font-size: 15px; }
+.form-status.is-ok { color: #10B981; }
+.form-status.is-err { color: var(--orange); }

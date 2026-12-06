@@ -40,7 +40,7 @@ export function KnownMark({ slug }: { slug: string }) {
   );
 }
 
-/** Progress over every published flow of the ecosystem, plus a copyable message to the author with the result. */
+/** Progress over every published flow of the ecosystem, plus a copyable summary of the result. */
 export function FlowProgress({ flows }: { flows: { slug: string; title: string }[] }) {
   const { known } = useKnownFlows();
   const lang = useLang();

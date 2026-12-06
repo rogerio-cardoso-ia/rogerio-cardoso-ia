@@ -13,22 +13,27 @@ Rules for any AI agent working in this repository.
 2. Never commit secrets. The deny-list lives only in the `PUBLIC_DENYLIST` secret and in `~/.config/public-denylist.txt`.
 3. Site changes go straight to `main` when the owner asks for them in the session. Deploy happens only after the owner reviews.
 4. Commits are authored by the owner only, with no AI co-author lines.
-5. Code, file names and docs in English. User-facing copy on the site in English and Brazilian Portuguese (see Languages below).
+5. Code, file names, docs and all site copy in English.
+6. The site carries no personal identity: no owner name, photo, employer or personal links. It is kept by "volunteer contributors"; contact goes through /contribute/.
 
 ## Site
 
 - Next.js with static export (`output: 'export'`), deployed to Cloudflare Workers static assets from `site/` (see `site/wrangler.jsonc`).
-- Copy lives in `site/src/content/`. Change content there, not inside components.
-- No backend, no tracking, no cookies.
+- Copy lives in `site/src/content/`. Change content there, not inside components. Brand and backend config: `site/src/content/brand.ts`.
+- No tracking, no cookies. The only backend is the Supabase RPC layer for the anonymous ranking and the suggestion box (`site/supabase/`): tables in a private schema with RLS deny-all, rate limit on every function. Schema changes go in `site/supabase/migrations/`.
 - Every page must work at 390px, 768px and 1440px wide, with visible keyboard focus.
 
-## Languages
+## Product shape
 
-- The site shows English or Brazilian Portuguese. It opens in English on the first visit; the PT button in the header switches to Portuguese (and EN back), and the choice is kept in localStorage.
-- Static export, so both languages ship in the HTML: wrap copy in `<T pt="..." en="..." />` (`site/src/components/T.tsx`) and CSS shows the active one. Use `useLang()` + `pick()` only for attributes such as `aria-label`.
-- Interface copy and the English overlay for contexts, tracks and the ecosystem live in `site/src/content/ui-copy.ts`.
-- Every new article ships in both languages: `slug.md` (pt-BR, full frontmatter) and `slug.en.md` (English: title, description, optional cover, summary, take, readingTime). Older articles without `.en.md` stay Portuguese only and show a note in English mode.
-- The agent views (`/llms.txt` and friends) stay in Portuguese for now.
+- Home (`/`) is the entry chat (`TrailChat`): role, goal, nickname, then the reader lands on their own module at `/trilha/`.
+- The module is strict: one step at a time, core steps first, advanced steps (`advancedSlugs` in `site/src/content/trail.ts`) only after the core.
+- `/ranking/` shows the anonymous ranking by role; `/contribute/` is the suggestion box.
+
+## Language
+
+- English only. There is no language switch; readers who want another language use the browser's translate.
+- Copy still uses `{ pt, en }` pairs and `<T />`, which renders `en` (falling back to `pt` for older content).
+- New articles ship with `slug.en.md`. Articles without one still show in Portuguese with a note; translating them is pending.
 
 ## Commands
 
@@ -38,10 +43,3 @@ npm ci
 npm run dev     # local preview
 npm run build   # static export to site/out
 ```
-
-## Dual mode (human and agent)
-
-- One source of truth: `site/src/content/registry.ts` (validated with Zod from `site/src/lib/schemas.ts`) plus `site/src/content/articles/*.md`.
-- Machine views generated at build time: `/llms.txt`, `/llms-full.txt`, `/.well-known/agent.json`, and the Agent view (`?mode=agent`, linked as "Versão para IAs" in the footer).
-- When content changes, follow `.claude/skills/sync-dual-mode/SKILL.md`.
-- MCP servers for UI components: `.mcp.json` (shadcn and Magic UI). Components are owned in `site/src/components/ui` and `site/src/components/magicui`.

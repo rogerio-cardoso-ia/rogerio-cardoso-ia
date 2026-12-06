@@ -1,16 +1,4 @@
-"use client";
+import type { Lang } from "@/lib/i18n";
 
-import { useEffect, useState } from "react";
-import { type Lang, LANG_EVENT, readLang } from "@/lib/i18n";
-
-/** Current language for client components that need a plain string (aria-label, title). Starts as "en" to match the static HTML. */
-export function useLang(): Lang {
-  const [lang, setLangState] = useState<Lang>("en");
-  useEffect(() => {
-    const sync = () => setLangState(readLang());
-    sync();
-    window.addEventListener(LANG_EVENT, sync);
-    return () => window.removeEventListener(LANG_EVENT, sync);
-  }, []);
-  return lang;
-}
+/** The site is English only. Kept so components that build attribute strings stay simple. */
+export const useLang = (): Lang => "en";

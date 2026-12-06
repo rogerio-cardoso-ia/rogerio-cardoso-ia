@@ -29,7 +29,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const { meta } = getArticle(slug);
-  return { title: meta.title, description: meta.description, openGraph: { type: "article", title: meta.title, description: meta.description } };
+  const title = meta.en?.title ?? meta.title;
+  const description = meta.en?.description ?? meta.description;
+  return { title, description, openGraph: { type: "article", title, description } };
 }
 
 type Version = { title: string; description: string; summary?: string[]; take?: string; readingTime: number; html: string; toc: TocItem[] };

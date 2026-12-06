@@ -5,8 +5,8 @@ import { T } from "@/components/T";
 import { ui } from "@/content/ui-copy";
 
 export const metadata: Metadata = {
-  title: "Artigos",
-  description: "Leituras rápidas sobre engenharia e negócio para quem tem estrada: arquitetura, legado, produto e IA.",
+  title: "Articles",
+  description: "Every step of the trail: short reads on architecture, legacy, product and AI.",
 };
 
 export default function Articles() {
