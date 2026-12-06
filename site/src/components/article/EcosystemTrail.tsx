@@ -13,7 +13,7 @@ export function EcosystemTrail({ slug, trails }: { slug: string; trails?: Trails
   if (!pos) return null;
   const here = pos.stages[pos.stage];
   return (
-    <nav className="eco" aria-label={`${pos.title}: parada ${pos.step} de ${pos.total}`}>
+    <nav className="eco" aria-label={`${pos.title}: stop ${pos.step} of ${pos.total}`}>
       <p className="eco-label"><T pt="Onde isso se encaixa" en="Where this fits" /></p>
       <p className="eco-title"><T pt={pos.title} en={ecosystemEn.title} /></p>
       <ol className="eco-steps" aria-label="Etapas do ciclo">
@@ -42,13 +42,13 @@ export function EcosystemTrail({ slug, trails }: { slug: string; trails?: Trails
         {pos.prev ? (
           <Link className="eco-card" href={`/artigos/${pos.prev.article.slug}/`}>
             <small><T pt="Antes" en="Before" /> · {pos.prev.stage}</small>
-            <b>{pos.prev.article.title}</b>
+            <b>{pos.prev.article.en?.title ?? pos.prev.article.title}</b>
           </Link>
         ) : <span />}
         {pos.next && (
           <Link className="eco-card is-next" href={`/artigos/${pos.next.article.slug}/`}>
             <small><T pt="Próxima parada" en="Next stop" /> · {pos.next.stage}</small>
-            <b>{pos.next.article.title}</b>
+            <b>{pos.next.article.en?.title ?? pos.next.article.title}</b>
           </Link>
         )}
       </div>

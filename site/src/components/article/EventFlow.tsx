@@ -20,7 +20,7 @@ const EDGES: Edge[] = [
 function build({ travel, sleep, mark, reducedMotion: rm }: Engine, say: Say): Scenarios {
   const t = copy.tags;
   const m = copy.messages;
-  const deliver = (id: number, c: string, label = "pedido criado", ms = 900) => travel(`queue-${c}`, label, "req", ms, false, id);
+  const deliver = (id: number, c: string, label = "order created", ms = 900) => travel(`queue-${c}`, label, "req", ms, false, id);
   const hideLoyalty = () => mark("loyalty", "off", t.none);
 
   /** App -> Pedidos, the order is saved. */
@@ -38,7 +38,7 @@ function build({ travel, sleep, mark, reducedMotion: rm }: Engine, say: Say): Sc
       let waited = 0;
       const steps = [{ c: "stock", s: 1, msg: m.sync[1] }, { c: "email", s: 2, msg: m.sync[2] }, { c: "invoice", s: 2, msg: m.sync[3] }];
       for (const step of steps) {
-        await travel(`orders-${step.c}`, "chama", "req", 900, false, id);
+        await travel(`orders-${step.c}`, "call", "req", 900, false, id);
         mark(step.c, "slow");
         for (let i = 0; i < step.s; i++) { waited++; say(fill(step.msg, { n: waited })); await sleep(rm ? 300 : 900, id); }
         mark(step.c, "on");
@@ -51,7 +51,7 @@ function build({ travel, sleep, mark, reducedMotion: rm }: Engine, say: Say): Sc
       hideLoyalty();
       say(m.events[0], "POST");
       await placeOrder(id);
-      await travel("orders-queue", "pedido criado", "req", 900, false, id);
+      await travel("orders-queue", "order created", "req", 900, false, id);
       mark("queue", "on");
       await travel("app-orders", "201", "ok", 900, true, id);
       say(m.events[1], "201", "ok");
@@ -69,7 +69,7 @@ function build({ travel, sleep, mark, reducedMotion: rm }: Engine, say: Say): Sc
       mark("email", "err", t.down);
       say(m.down[0], "POST");
       await placeOrder(id);
-      await travel("orders-queue", "pedido criado", "req", 900, false, id);
+      await travel("orders-queue", "order created", "req", 900, false, id);
       mark("queue", "on", fill(t.waiting, { s: 1 }));
       await travel("app-orders", "201", "ok", 900, true, id);
       say(m.down[1], "201", "ok");
@@ -77,23 +77,23 @@ function build({ travel, sleep, mark, reducedMotion: rm }: Engine, say: Say): Sc
       say(m.down[2]);
       await sleep(2200, id);
       mark("email", "on", t.back);
-      await deliver(id, "email", "pedido criado", 1100);
+      await deliver(id, "email", "order created", 1100);
       mark("queue", "on");
-      say(m.down[3], "0 perdidos", "ok");
+      say(m.down[3], "0 lost", "ok");
     },
     async dup(id) {
       hideLoyalty();
       say(m.dup[0], "x2");
       await placeOrder(id);
-      await travel("orders-queue", "pedido criado", "req", 800, false, id);
+      await travel("orders-queue", "order created", "req", 800, false, id);
       mark("queue", "on");
-      await deliver(id, "stock", "evento 42");
+      await deliver(id, "stock", "event 42");
       mark("stock", "on");
       await sleep(600, id);
       say(m.dup[1]);
       await deliver(id, "stock", "evento 42 de novo");
       mark("stock", "on", t.dup);
-      say(m.dup[2], "1 vez", "ok");
+      say(m.dup[2], "1 time", "ok");
     },
     async new(id) {
       hideLoyalty();
@@ -103,12 +103,12 @@ function build({ travel, sleep, mark, reducedMotion: rm }: Engine, say: Say): Sc
       say(m.new[1], "+1");
       await sleep(1400, id);
       await placeOrder(id);
-      await travel("orders-queue", "pedido criado", "req", 800, false, id);
+      await travel("orders-queue", "order created", "req", 800, false, id);
       mark("queue", "on");
       await travel("app-orders", "201", "ok", 800, true, id);
       await Promise.all([...CONSUMERS, "loyalty"].map(async (c, i) => { await sleep(i * 180, id); await deliver(id, c); mark(c, "on"); }));
       mark("loyalty", "on", t.fresh);
-      say(m.new[2], "0 linhas", "ok");
+      say(m.new[2], "0 lines", "ok");
     },
   };
 }

@@ -41,7 +41,7 @@ function build({ travel, sleep, mark, reducedMotion: rm }: Engine, say: Say): Sc
     await travel(`${pod}-${svc}`, back, "ok", ms, true, id);
   }
   async function saveOrder(id: number, pod: string, ms = 700) {
-    await travel(`${pod}-orders`, "cria", "req", ms, false, id);
+    await travel(`${pod}-orders`, "create", "req", ms, false, id);
     mark("orders", "on");
     await travel("orders-pg", "INSERT", "req", ms * 0.8, false, id);
     mark("pg", "on");
@@ -52,7 +52,7 @@ function build({ travel, sleep, mark, reducedMotion: rm }: Engine, say: Say): Sc
   return {
     async ok(id) {
       say(m.ok[0], "POST");
-      await travel("app-cdn", "POST /pedidos", "req", 1000, false, id);
+      await travel("app-cdn", "POST /orders", "req", 1000, false, id);
       mark("app", "on"); mark("cdn", "on");
       say(m.ok[1]);
       await travel("cdn-lb", "POST", "req", 900, false, id);
@@ -65,9 +65,9 @@ function build({ travel, sleep, mark, reducedMotion: rm }: Engine, say: Say): Sc
       say(m.ok[4]);
       await saveOrder(id, "bff1");
       say(m.ok[5]);
-      await call(id, "bff1", "payments", "cobra", "aprovado");
+      await call(id, "bff1", "payments", "charge", "aprovado");
       say(m.ok[6]);
-      await travel("orders-queue", "pedido criado", "req", 900, false, id);
+      await travel("orders-queue", "order created", "req", 900, false, id);
       mark("queue", "on", t.event);
       say(m.ok[7]);
       await sleep(1200, id);
@@ -96,8 +96,8 @@ function build({ travel, sleep, mark, reducedMotion: rm }: Engine, say: Say): Sc
       await inbound(id, "app", "bff2");
       await call(id, "bff2", "auth", "JWT", "ok", 600);
       await saveOrder(id, "bff2", 600);
-      await call(id, "bff2", "payments", "cobra", "aprovado", 600);
-      await travel("orders-queue", "pedido criado", "req", 700, false, id);
+      await call(id, "bff2", "payments", "charge", "aprovado", 600);
+      await travel("orders-queue", "order created", "req", 700, false, id);
       mark("queue", "on", t.event);
       await outbound(id, "app", "bff2", "201");
       say(m.down[3], "201", "ok");
@@ -107,14 +107,14 @@ function build({ travel, sleep, mark, reducedMotion: rm }: Engine, say: Say): Sc
       await inbound(id, "web", "bff1", 700);
       await call(id, "bff1", "auth", "JWT", "ok", 500);
       await saveOrder(id, "bff1", 500);
-      await travel("bff1-payments", "cobra", "req", 700, false, id);
+      await travel("bff1-payments", "charge", "req", 700, false, id);
       mark("payments", "slow", t.slow);
       for (let n = 3; n > 0; n--) { say(fill(m.slow[1], { n })); await sleep(rm ? 400 : 1000, id); }
       mark("payments", "err", t.timeout);
       say(m.slow[2]);
       await sleep(1200, id);
       say(m.slow[3]);
-      await travel("orders-queue", "aguardando pagamento", "err", 900, false, id);
+      await travel("orders-queue", "awaiting payment", "err", 900, false, id);
       mark("queue", "on", t.waiting);
       await outbound(id, "web", "bff1", "202", "ok");
       say(m.slow[4], "202", "warn");
@@ -130,9 +130,9 @@ function build({ travel, sleep, mark, reducedMotion: rm }: Engine, say: Say): Sc
         await inbound(id, user, pod, 600);
         if (pod === "bff1") a++; else b++;
         say(fill(m.peak[1], { a, b, e }));
-        await travel(`${pod}-orders`, "cria", "req", 600, false, id);
+        await travel(`${pod}-orders`, "create", "req", 600, false, id);
         mark("orders", "on");
-        await travel("orders-queue", "evento", "req", 600, false, id);
+        await travel("orders-queue", "event", "req", 600, false, id);
         mark("queue", "on");
         e++;
         say(fill(m.peak[1], { a, b, e }));

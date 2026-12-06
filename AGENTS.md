@@ -33,7 +33,7 @@ Rules for any AI agent working in this repository.
 
 - English only. There is no language switch; readers who want another language use the browser's translate.
 - Copy still uses `{ pt, en }` pairs and `<T />`, which renders `en` (falling back to `pt` for older content).
-- New articles ship with `slug.en.md`. Articles without one still show in Portuguese with a note; translating them is pending.
+- Every article ships with `slug.en.md` (the English version readers see) next to `slug.md` (Portuguese source with the full frontmatter). Diagrams, simulations (`content/interactives/`) and the ecosystem are in English.
 
 ## Commands
 

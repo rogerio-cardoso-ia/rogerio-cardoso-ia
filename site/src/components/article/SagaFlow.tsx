@@ -28,7 +28,7 @@ function build({ travel, sleep, mark }: Engine, say: Say): Scenarios {
   }
 
   async function start(id: number) {
-    await travel("app-orders", "POST /pedidos", "req", ms, false, id);
+    await travel("app-orders", "POST /orders", "req", ms, false, id);
     mark("app", "on"); mark("orders", "on");
   }
 
@@ -42,18 +42,18 @@ function build({ travel, sleep, mark }: Engine, say: Say): Scenarios {
   return {
     async nosaga(id) {
       noQueue();
-      say(m.nosaga[0], "3 bancos");
+      say(m.nosaga[0], "3 databases");
       await sleep(1400, id);
       await start(id);
       await step(id, "stock", "reservar", "ok");
       mark("stock", "on", t.reserved);
       say(m.nosaga[1]);
-      await step(id, "payment", "cobrar", "recusado", false);
+      await step(id, "payment", "cobrar", "declined", false);
       mark("payment", "err", t.refused);
       say(m.nosaga[2], "402", "warn");
-      await travel("app-orders", "erro", "err", ms, true, id);
+      await travel("app-orders", "error", "err", ms, true, id);
       mark("stock", "slow", t.stuck);
-      say(m.nosaga[3], "inconsistente", "warn");
+      say(m.nosaga[3], "inconsistent", "warn");
     },
     async happy(id) {
       noQueue();
@@ -78,13 +78,13 @@ function build({ travel, sleep, mark }: Engine, say: Say): Scenarios {
       await step(id, "stock", "reservar", "ok");
       mark("stock", "on", t.reserved);
       say(m.payfail[1]);
-      await step(id, "payment", "cobrar", "recusado", false);
+      await step(id, "payment", "cobrar", "declined", false);
       mark("payment", "err", t.refused);
-      say(m.payfail[2], "compensar", "warn");
+      say(m.payfail[2], "compensate", "warn");
       await step(id, "stock", "liberar", "ok");
       mark("stock", "on", t.released);
       await finish(id, false);
-      say(m.payfail[3], "0 pela metade", "ok");
+      say(m.payfail[3], "0 half done", "ok");
     },
     async shipfail(id) {
       noQueue();
@@ -96,35 +96,35 @@ function build({ travel, sleep, mark }: Engine, say: Say): Scenarios {
       say(m.shipfail[0]);
       await step(id, "shipping", "agendar", "falhou", false);
       mark("shipping", "err", t.failed);
-      say(m.shipfail[1], "erro", "warn");
+      say(m.shipfail[1], "error", "warn");
       await sleep(600, id);
-      say(m.shipfail[2], "compensar", "warn");
+      say(m.shipfail[2], "compensate", "warn");
       await step(id, "payment", "estornar", "ok");
       mark("payment", "on", t.refunded);
       say(m.shipfail[3]);
       await step(id, "stock", "liberar", "ok");
       mark("stock", "on", t.released);
       await finish(id, false);
-      say(m.shipfail[3], "0 pela metade", "ok");
+      say(m.shipfail[3], "0 half done", "ok");
     },
     async choreo(id) {
       say(m.choreo[0], "POST");
       await start(id);
       mark("orders", "on", t.publishes);
-      await travel("orders-queue", "pedido criado", "req", ms, false, id);
+      await travel("orders-queue", "order created", "req", ms, false, id);
       mark("queue", "on");
       await travel("app-orders", "202", "ok", ms, true, id);
-      await travel("queue-stock", "pedido criado", "req", ms, false, id);
+      await travel("queue-stock", "order created", "req", ms, false, id);
       mark("stock", "on", t.reserved);
       say(m.choreo[1]);
-      await travel("queue-stock", "estoque reservado", "ok", ms, true, id);
-      await travel("queue-payment", "estoque reservado", "req", ms, false, id);
+      await travel("queue-stock", "inventory reserved", "ok", ms, true, id);
+      await travel("queue-payment", "inventory reserved", "req", ms, false, id);
       mark("payment", "err", t.refused);
-      say(m.choreo[2], "recusado", "warn");
-      await travel("queue-payment", "pagamento recusado", "err", ms, true, id);
-      await travel("queue-stock", "pagamento recusado", "err", ms, false, id);
+      say(m.choreo[2], "declined", "warn");
+      await travel("queue-payment", "payment declined", "err", ms, true, id);
+      await travel("queue-stock", "payment declined", "err", ms, false, id);
       mark("stock", "on", t.released);
-      say(m.choreo[3], "sem centro", "warn");
+      say(m.choreo[3], "no center", "warn");
     },
   };
 }

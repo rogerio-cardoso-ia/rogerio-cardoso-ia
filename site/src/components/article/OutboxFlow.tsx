@@ -26,22 +26,22 @@ function build({ travel, sleep, mark }: Engine, say: Say): Scenarios {
   async function saveBoth(id: number) {
     mark("orders", "on", t.tx);
     await Promise.all([
-      travel("orders-table", "INSERT pedido", "req", ms, false, id),
-      travel("orders-outbox", "INSERT evento", "req", ms, false, id),
+      travel("orders-table", "INSERT order", "req", ms, false, id),
+      travel("orders-outbox", "INSERT event", "req", ms, false, id),
     ]);
     mark("table", "on", t.saved);
   }
 
   /** Relay reads one pending row, publishes it and the consumer reacts. */
-  async function relayOnce(id: number, label = "pedido criado") {
-    await travel("outbox-relay", "lê pendente", "req", ms, false, id);
+  async function relayOnce(id: number, label = "order created") {
+    await travel("outbox-relay", "read pending", "req", ms, false, id);
     mark("relay", "on");
     await travel("relay-queue", label, "req", ms, false, id);
     mark("queue", "on");
   }
 
   async function consume(id: number) {
-    await travel("queue-stock", "pedido criado", "req", ms, false, id);
+    await travel("queue-stock", "order created", "req", ms, false, id);
     mark("stock", "on");
   }
 
@@ -50,34 +50,34 @@ function build({ travel, sleep, mark }: Engine, say: Say): Scenarios {
   return {
     async crash(id) {
       noOutbox();
-      say(m.crash[0], "2 passos");
+      say(m.crash[0], "2 steps");
       await sleep(1200, id);
-      await travel("orders-table", "INSERT pedido", "req", ms, false, id);
+      await travel("orders-table", "INSERT order", "req", ms, false, id);
       mark("table", "on", t.saved);
       say(m.crash[1], "COMMIT", "ok");
       await sleep(700, id);
       mark("orders", "err", t.down);
-      say(m.crash[2], "perdido", "warn");
+      say(m.crash[2], "lost", "warn");
       await sleep(1200, id);
       mark("stock", "slow", t.neverknew);
-      say(m.crash[3], "inconsistente", "warn");
+      say(m.crash[3], "inconsistent", "warn");
     },
     async ghost(id) {
       noOutbox();
-      say(m.ghost[0], "2 passos");
+      say(m.ghost[0], "2 steps");
       await sleep(1000, id);
       mark("orders", "on");
-      await travel("orders-queue", "pedido criado", "req", ms, false, id);
+      await travel("orders-queue", "order created", "req", ms, false, id);
       mark("queue", "on");
       await consume(id);
       say(m.ghost[1]);
-      await travel("orders-table", "INSERT pedido", "req", ms, false, id);
-      await travel("orders-table", "erro", "err", ms, true, id);
+      await travel("orders-table", "INSERT order", "req", ms, false, id);
+      await travel("orders-table", "error", "err", ms, true, id);
       mark("table", "err", t.rolledback);
       say(m.ghost[2], "ROLLBACK", "warn");
       await sleep(900, id);
       mark("stock", "slow", t.phantom);
-      say(m.ghost[3], "fantasma", "warn");
+      say(m.ghost[3], "ghost", "warn");
     },
     async outbox(id) {
       say(m.outbox[0], "BEGIN");
@@ -89,7 +89,7 @@ function build({ travel, sleep, mark }: Engine, say: Say): Scenarios {
       await relayOnce(id);
       mark("outbox", "on", t.sent);
       await consume(id);
-      say(m.outbox[3], "0 perdidos", "ok");
+      say(m.outbox[3], "0 lost", "ok");
     },
     async relaydown(id) {
       mark("relay", "err", t.down);
@@ -106,28 +106,28 @@ function build({ travel, sleep, mark }: Engine, say: Say): Scenarios {
       mark("relay", "on", t.back);
       say(m.relaydown[2]);
       for (const left of [2, 1, 0]) {
-        await relayOnce(id, "evento");
+        await relayOnce(id, "event");
         mark("outbox", left ? "slow" : "on", left ? fill(t.pending, { n: left }) : t.sent);
       }
       await consume(id);
-      say(m.relaydown[3], "0 perdidos", "ok");
+      say(m.relaydown[3], "0 lost", "ok");
     },
     async dup(id) {
       await saveBoth(id);
       mark("outbox", "on", fill(t.pending, { n: 1 }));
       say(m.dup[0]);
-      await relayOnce(id, "evento 42");
+      await relayOnce(id, "event 42");
       await consume(id);
       mark("relay", "err", t.down);
-      say(m.dup[1], "sem marcar", "warn");
+      say(m.dup[1], "not marked", "warn");
       await sleep(1400, id);
       mark("relay", "on", t.back);
       say(m.dup[2]);
       await relayOnce(id, "evento 42 de novo");
       mark("outbox", "on", t.sent);
-      await travel("queue-stock", "evento 42", "req", ms, false, id);
+      await travel("queue-stock", "event 42", "req", ms, false, id);
       mark("stock", "on", t.dup);
-      say(m.dup[3], "1 vez", "ok");
+      say(m.dup[3], "1 time", "ok");
     },
   };
 }

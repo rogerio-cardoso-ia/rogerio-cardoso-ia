@@ -6,9 +6,9 @@ import { ecosystemPage as copy } from "@/content/registry";
 import { getEcosystem } from "@/lib/ecosystem";
 
 export const metadata: Metadata = {
-  title: "Ecossistema",
+  title: "Ecosystem",
   description:
-    "O ciclo de quem constrói produto com IA, do problema ao produto rodando, e a simulação de um clique em Finalizar compra atravessando CDN, load balancer, pods, BFF, serviços e fila de eventos.",
+    "The cycle of building products with AI, from the problem to the product running, and a simulation of one Checkout click going through CDN, load balancer, pods, BFF, services and an event queue.",
 };
 
 export default function Ecossistema() {
@@ -25,7 +25,7 @@ export default function Ecossistema() {
     return { name: p.name, article: null, topic: p.topic! };
   });
 
-  const flows = eco.stages.flatMap((s) => s.topics.flatMap((t) => (t.article ? [{ slug: t.article.slug, title: t.article.title }] : [])));
+  const flows = eco.stages.flatMap((s) => s.topics.flatMap((t) => (t.article ? [{ slug: t.article.slug, title: t.title }] : [])));
 
   return (
     <main className="wrap section">
@@ -48,7 +48,7 @@ export default function Ecossistema() {
                   t.article ? (
                     <li key={t.title}><Link href={`/artigos/${t.article.slug}/`}>{t.title}</Link> <KnownMark slug={t.article.slug} /></li>
                   ) : (
-                    <li key={t.title} className="is-soon">{t.title} <em>em breve</em></li>
+                    <li key={t.title} className="is-soon">{t.title} <em>soon</em></li>
                   ),
                 )}
               </ul>
@@ -70,7 +70,7 @@ export default function Ecossistema() {
             {pieces.map((p) => (
               <li key={p.name}>
                 <b>{p.name}</b>
-                {p.article ? <Link href={`/artigos/${p.article.slug}/`}>{p.article.title}</Link> : <span>{p.topic} (em breve)</span>}
+                {p.article ? <Link href={`/artigos/${p.article.slug}/`}>{p.article.en?.title ?? p.article.title}</Link> : <span>{p.topic} (soon)</span>}
               </li>
             ))}
           </ul>

@@ -55,7 +55,7 @@ export function FlowBoard({ copy, edges, build }: Props) {
 
   return (
     <div className={`bff${copy.columns.length > 4 ? " bff-wide" : ""}`}>
-      <div className="bff-tabs" role="group" aria-label="Cenários">
+      <div className="bff-tabs" role="group" aria-label="Scenarios">
         {copy.scenarios.map((s) => (
           <button key={s.id} type="button" aria-pressed={active === s.id} onClick={() => startRef.current(s.id)}>
             {s.label}

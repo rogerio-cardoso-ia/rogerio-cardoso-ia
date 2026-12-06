@@ -34,7 +34,7 @@ function build({ travel, sleep, mark }: Engine, say: Say): Scenarios {
   }
 
   /** The bridge inside the cluster reads the vault and fills the Kubernetes Secret. */
-  async function sync(id: number, ask = "busca") {
+  async function sync(id: number, ask = "fetch") {
     await travel("vault-eso", ask, "req", 900, true, id);
     mark("vault", "on");
     await travel("vault-eso", HIDDEN, "ok", 900, false, id);
@@ -49,7 +49,7 @@ function build({ travel, sleep, mark }: Engine, say: Say): Scenarios {
       await commit(id);
       say(m.right[1], "deploy");
       await travel("pipe-pod", "deploy", "req", 1100, false, id);
-      say(m.right[2], "busca");
+      say(m.right[2], "fetch");
       await sync(id);
       say(m.right[3]);
       await travel("eso-secret", HIDDEN, "ok", 800, false, id);
@@ -63,8 +63,8 @@ function build({ travel, sleep, mark }: Engine, say: Say): Scenarios {
       say(m.pipeline[0], "${...}");
       await commit(id);
       await sleep(400, id);
-      say(m.pipeline[1], "busca");
-      await travel("pipe-vault", "busca", "req", 900, false, id);
+      say(m.pipeline[1], "fetch");
+      await travel("pipe-vault", "fetch", "req", 900, false, id);
       mark("vault", "on");
       await travel("pipe-vault", FAKE, "err", 900, true, id);
       mark("pipe", "slow", t.leakYml);
@@ -92,9 +92,9 @@ function build({ travel, sleep, mark }: Engine, say: Say): Scenarios {
       mark("secret", "on"); mark("pod", "on"); mark("eso", "on");
       await sleep(900, id);
       mark("vault", "on", t.newPass);
-      say(m.rotate[0], "nova");
+      say(m.rotate[0], "new");
       await sleep(1400, id);
-      say(m.rotate[1], "busca");
+      say(m.rotate[1], "fetch");
       await sync(id, "mudou?");
       say(m.rotate[2]);
       await travel("eso-secret", HIDDEN, "ok", 800, false, id);

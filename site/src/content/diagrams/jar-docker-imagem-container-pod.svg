@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 880" role="img" aria-labelledby="d-title d-desc" font-family="Plus Jakarta Sans Variable, system-ui, sans-serif">
-  <title id="d-title">Do jar ao pod</title>
-  <desc id="d-desc">Na sua máquina: o código Java vira um arquivo jar com mvn package; o Dockerfile é a receita que junta o Java 21 e o jar; o docker build gera a imagem, que é tudo congelado e igual em qualquer lugar; o docker push guarda a imagem num registry. No cluster: o container é a imagem rodando, e o pod é a casca do Kubernetes em volta de um ou mais containers. Dois pods são duas cópias rodando da mesma imagem.</desc>
+  <title id="d-title">From jar to pod</title>
+  <desc id="d-desc">On your machine: Java code becomes a jar file with mvn package; the Dockerfile is the recipe that bundles Java 21 and the jar; docker build creates the image, everything frozen and the same anywhere; docker push stores the image in a registry. In the cluster: the container is the image running, and the pod is Kubernetes' shell around one or more containers. Two pods are two running copies of the same image.</desc>
   <defs>
     <marker id="d-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#0f172a"/>
@@ -8,57 +8,57 @@
   </defs>
 
   <!-- Phase 1 -->
-  <text x="20" y="36" font-size="17" font-weight="800" fill="#2563eb">NA SUA MÁQUINA · EMPACOTAR</text>
+  <text x="20" y="36" font-size="17" font-weight="800" fill="#2563eb">ON YOUR MACHINE · PACKAGE</text>
 
   <rect x="20" y="52" width="520" height="92" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
   <circle cx="60" cy="98" r="20" fill="#2563eb"/>
   <text x="60" y="105" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">1</text>
-  <text x="96" y="90" font-size="22" font-weight="800" fill="#0f172a">O código vira um .jar</text>
-  <text x="96" y="120" font-size="18" fill="#334155">mvn package · ainda precisa de Java instalado</text>
+  <text x="96" y="90" font-size="22" font-weight="800" fill="#0f172a">The code becomes a .jar</text>
+  <text x="96" y="120" font-size="18" fill="#334155">mvn package · still needs Java installed</text>
 
   <line x1="280" y1="146" x2="280" y2="168" stroke="#0f172a" stroke-width="2" marker-end="url(#d-arrow)"/>
 
   <rect x="20" y="174" width="520" height="92" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
   <circle cx="60" cy="220" r="20" fill="#2563eb"/>
   <text x="60" y="227" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">2</text>
-  <text x="96" y="212" font-size="22" font-weight="800" fill="#0f172a">Dockerfile: a receita</text>
-  <text x="96" y="242" font-size="18" fill="#334155">Java 21 + o seu .jar + como ligar</text>
+  <text x="96" y="212" font-size="22" font-weight="800" fill="#0f172a">Dockerfile: the recipe</text>
+  <text x="96" y="242" font-size="18" fill="#334155">Java 21 + your .jar + how to start</text>
 
   <line x1="280" y1="268" x2="280" y2="290" stroke="#0f172a" stroke-width="2" marker-end="url(#d-arrow)"/>
 
   <rect x="20" y="296" width="520" height="92" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
   <circle cx="60" cy="342" r="20" fill="#2563eb"/>
   <text x="60" y="349" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">3</text>
-  <text x="96" y="334" font-size="22" font-weight="800" fill="#0f172a">Imagem: tudo congelado</text>
-  <text x="96" y="364" font-size="18" fill="#334155">docker build · roda igual em qualquer lugar</text>
+  <text x="96" y="334" font-size="22" font-weight="800" fill="#0f172a">Image: everything frozen</text>
+  <text x="96" y="364" font-size="18" fill="#334155">docker build · runs the same anywhere</text>
 
   <line x1="280" y1="390" x2="280" y2="412" stroke="#0f172a" stroke-width="2" marker-end="url(#d-arrow)"/>
 
   <rect x="20" y="418" width="520" height="92" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
   <circle cx="60" cy="464" r="20" fill="#2563eb"/>
   <text x="60" y="471" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">4</text>
-  <text x="96" y="456" font-size="22" font-weight="800" fill="#0f172a">Registry: a prateleira</text>
-  <text x="96" y="486" font-size="18" fill="#334155">docker push · de onde o cluster baixa</text>
+  <text x="96" y="456" font-size="22" font-weight="800" fill="#0f172a">Registry: the shelf</text>
+  <text x="96" y="486" font-size="18" fill="#334155">docker push · the cluster pulls from it</text>
 
   <!-- Phase 2 -->
-  <text x="20" y="560" font-size="17" font-weight="800" fill="#fb923c">NO CLUSTER · RODAR</text>
+  <text x="20" y="560" font-size="17" font-weight="800" fill="#fb923c">IN THE CLUSTER · RUN</text>
 
   <rect x="20" y="576" width="520" height="92" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
   <circle cx="60" cy="622" r="20" fill="#fb923c"/>
   <text x="60" y="629" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">5</text>
-  <text x="96" y="614" font-size="22" font-weight="800" fill="#0f172a">Container: a imagem rodando</text>
-  <text x="96" y="644" font-size="18" fill="#334155">Imagem é a classe, container é o objeto</text>
+  <text x="96" y="614" font-size="22" font-weight="800" fill="#0f172a">Container: the image running</text>
+  <text x="96" y="644" font-size="18" fill="#334155">Image is the class, container is the object</text>
 
   <line x1="280" y1="670" x2="280" y2="692" stroke="#0f172a" stroke-width="2" marker-end="url(#d-arrow)"/>
 
   <rect x="20" y="698" width="520" height="92" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
   <circle cx="60" cy="744" r="20" fill="#fb923c"/>
   <text x="60" y="751" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">6</text>
-  <text x="96" y="736" font-size="22" font-weight="800" fill="#0f172a">Pod: a casca do Kubernetes</text>
-  <text x="96" y="766" font-size="18" fill="#334155">Envolve 1 ou mais containers, com IP próprio</text>
+  <text x="96" y="736" font-size="22" font-weight="800" fill="#0f172a">Pod: Kubernetes' shell</text>
+  <text x="96" y="766" font-size="18" fill="#334155">Wraps 1 or more containers, with its own IP</text>
 
   <line x1="280" y1="792" x2="280" y2="814" stroke="#0f172a" stroke-width="2" marker-end="url(#d-arrow)"/>
 
   <rect x="110" y="820" width="340" height="34" rx="17" fill="#0f172a"/>
-  <text x="280" y="843" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">2 pods = 2 cópias da mesma imagem</text>
+  <text x="280" y="843" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">2 pods = 2 copies of the same image</text>
 </svg>

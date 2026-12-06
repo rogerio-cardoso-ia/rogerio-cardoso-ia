@@ -117,14 +117,14 @@ function build({ travel, sleep, mark }: Engine, say: Say): Scenarios {
 
       mark("pod1"); mark("pod2"); mark("web");
       say(m.session[3], "POST");
-      await request(id, "web", "pod1", { label: "login", store: "redis", storeLabel: "salva sessão" });
+      await request(id, "web", "pod1", { label: "login", store: "redis", storeLabel: "save session" });
       mark("redis", "on", t.session);
       await sleep(1000, id);
       mark("pod1", "err", t.down);
       say(m.session[4], "!", "warn");
       await sleep(1400, id);
       mark("pod2", "on");
-      await request(id, "web", "pod2", { store: "redis", storeLabel: "busca sessão", storeBack: "achou" });
+      await request(id, "web", "pod2", { store: "redis", storeLabel: "get session", storeBack: "found" });
       say(m.session[5], "200", "ok");
     },
   };

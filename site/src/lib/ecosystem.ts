@@ -16,7 +16,7 @@ export function getEcosystem(): { title: string; text: string; stages: Ecosystem
       if (!t.slug) return { title: t.title, article: null };
       const a = published.get(t.slug);
       if (!a) throw new Error(`Ecosystem stage "${s.title}" links to a missing article: ${t.slug}`);
-      return { title: a.title, article: a };
+      return { title: a.en?.title ?? a.title, article: a };
     }),
   }));
   return { title: ecosystem.title, text: ecosystem.text, stages };

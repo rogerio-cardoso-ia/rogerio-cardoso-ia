@@ -52,6 +52,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const pt: Version = { ...meta, html, toc };
   const en: Version | null = meta.en && enBody ? { ...meta.en, readingTime: meta.en.readingTime ?? meta.readingTime, summary: meta.en.summary ?? meta.summary, html: enBody.html, toc: enBody.toc } : null;
   const date = { pt: formatDate(meta.date), en: formatDateIn(meta.date, "en") };
+  const seriesEn: Record<string, string> = { Tecnologia: "Technology", Fundamentos: "Fundamentals", Carreira: "Career" };
   const series = meta.series ?? meta.category;
   const trails = getTrails();
 
@@ -60,7 +61,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     const say = (t: { pt: string; en?: string }) => pick(t, lang);
     return (
       <>
-        <p className="article-meta">{series}, {date[lang]}, {v.readingTime} {say(ui.minRead)}</p>
+        <p className="article-meta">{lang === "en" ? seriesEn[series] ?? series : series}, {date[lang]}, {v.readingTime} {say(ui.minRead)}</p>
         <h1>{v.title}</h1>
         {visual ? (
           <>

@@ -53,8 +53,8 @@ function build({ travel, sleep, mark, reducedMotion: rm }: Engine, say: Say): Sc
       say(m.checkout[3]);
       await hop("orders", "reserva", "pg", "INSERT", "201", id);
       say(m.checkout[4]);
-      await hop("payments", "cobra", "pg", "COMMIT", "200", id);
-      await travel("web-bff", "200 recibo", "ok", 1000, true, id);
+      await hop("payments", "charge", "pg", "COMMIT", "200", id);
+      await travel("web-bff", "200 receipt", "ok", 1000, true, id);
       say(m.checkout[5], "200", "ok");
     },
     async down(id) {
@@ -73,7 +73,7 @@ function build({ travel, sleep, mark, reducedMotion: rm }: Engine, say: Say): Sc
       ]);
       say(m.down[2]);
       await sleep(1200, id);
-      await travel("mobile-bff", "206 parcial", "err", 1000, true, id);
+      await travel("mobile-bff", "206 partial", "err", 1000, true, id);
       say(m.down[3], "206", "warn");
     },
     async slow(id) {
@@ -82,14 +82,14 @@ function build({ travel, sleep, mark, reducedMotion: rm }: Engine, say: Say): Sc
       mark("web", "on"); mark("bff", "on");
       await hop("auth", "gRPC", null, "", "200", id, { ms: 600 });
       await hop("orders", "reserva", "pg", "INSERT", "201", id, { ms: 600 });
-      await travel("bff-payments", "cobra", "req", 800, false, id);
+      await travel("bff-payments", "charge", "req", 800, false, id);
       mark("payments", "slow", copy.tags.slow);
       for (let n = 3; n > 0; n--) { say(fill(m.slow[1], { n })); await sleep(rm ? 400 : 1000, id); }
       mark("payments", "err", copy.tags.timeout);
       mark("bff", "err", copy.tags.circuit);
       say(m.slow[2]);
       await sleep(1600, id);
-      await travel("web-bff", "erro padrão", "err", 1000, true, id);
+      await travel("web-bff", "standard error", "err", 1000, true, id);
       say(m.slow[3], "503", "warn");
     },
     async peak(id) {

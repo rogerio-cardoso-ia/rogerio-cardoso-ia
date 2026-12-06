@@ -49,8 +49,8 @@ function build({ travel, sleep, mark }: Engine, say: Say): Scenarios {
       say(m.before[0]);
       await sleep(1200, id);
       say(m.before[1]);
-      for (const r of ["/clientes", "/pedidos", "/relatorios"]) await call(id, r, "legacy");
-      say(m.before[2], "1 porta", "ok");
+      for (const r of ["/customers", "/orders", "/reports"]) await call(id, r, "legacy");
+      say(m.before[2], "1 door", "ok");
     },
     async parallel(id) {
       mark("router", "on", t.facade);
@@ -59,63 +59,63 @@ function build({ travel, sleep, mark }: Engine, say: Say): Scenarios {
       await sleep(1200, id);
       say(m.parallel[1]);
       mark("app", "on");
-      await travel("app-router", "/clientes", "req", ms, false, id);
+      await travel("app-router", "/customers", "req", ms, false, id);
       await Promise.all([
-        travel("router-legacy", "/clientes", "req", ms, false, id),
-        travel("router-new", "cópia", "req", ms, false, id),
+        travel("router-legacy", "/customers", "req", ms, false, id),
+        travel("router-new", "copy", "req", ms, false, id),
       ]);
       mark("legacy", "on");
       await Promise.all([
         travel("router-legacy", "200", "ok", ms, true, id),
         travel("router-new", "200", "ok", ms, true, id),
       ]);
-      await travel("app-router", "200 do legado", "ok", ms, true, id);
-      say(m.parallel[2], "compara");
+      await travel("app-router", "200 from legacy", "ok", ms, true, id);
+      say(m.parallel[2], "compare");
       mark("router", "on", t.same);
       await sleep(1400, id);
       mark("router", "slow", t.diff);
-      say(m.parallel[3], "2 regras", "warn");
+      say(m.parallel[3], "2 rules", "warn");
     },
     async slice(id) {
       mark("router", "on", t.slice);
-      say(m.slice[0], "fatia 1");
+      say(m.slice[0], "slice 1");
       await sleep(1000, id);
       say(m.slice[1]);
-      await call(id, "/clientes", "new");
+      await call(id, "/customers", "new");
       say(m.slice[2]);
-      await call(id, "/pedidos", "legacy");
+      await call(id, "/orders", "legacy");
       mark("legacy", "on");
-      say(m.slice[2], "0 mudanças no app", "ok");
+      say(m.slice[2], "0 changes in the app", "ok");
     },
     async rollback(id) {
       mark("router", "on", t.slice);
       say(m.rollback[0]);
-      await call(id, "/clientes", "new", false);
+      await call(id, "/customers", "new", false);
       say(m.rollback[1], "500", "warn");
       await sleep(900, id);
       mark("router", "slow", t.back);
       say(m.rollback[2]);
-      await call(id, "/clientes", "legacy");
-      say(m.rollback[2], "1 regra", "ok");
+      await call(id, "/customers", "legacy");
+      say(m.rollback[2], "1 rule", "ok");
     },
     async sync(id) {
       mark("router", "on", t.slice);
       say(m.sync[0]);
-      await call(id, "/clientes", "new");
+      await call(id, "/customers", "new");
       say(m.sync[1]);
-      await travel("dbnew-dblegacy", "copia cliente", "req", ms + 300, false, id);
+      await travel("dbnew-dblegacy", "copy customer", "req", ms + 300, false, id);
       mark("dblegacy", "slow", t.sync);
-      say(m.sync[2], "+1 risco", "warn");
+      say(m.sync[2], "+1 risk", "warn");
     },
     async off(id) {
       mark("router", "on", t.all);
       say(m.off[0]);
-      for (const r of ["/clientes", "/pedidos", "/relatorios"]) await call(id, r, "new");
+      for (const r of ["/customers", "/orders", "/reports"]) await call(id, r, "new");
       mark("legacy", "off", t.off);
-      say(m.off[1], "data marcada");
+      say(m.off[1], "set date");
       await sleep(1200, id);
       mark("dblegacy", "off", t.archived);
-      say(m.off[2], "1 sistema", "ok");
+      say(m.off[2], "1 system", "ok");
     },
   };
 }
