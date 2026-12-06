@@ -6,13 +6,14 @@ import { ArrowRight, Bot, Check, Lock, UserRound } from "lucide-react";
 import { primaryContact } from "@/content/registry";
 import { T } from "@/components/T";
 import { useLang } from "@/components/useLang";
-import { trailCopy as c, trailGoals, trailRoles, type TrailGoal, type TrailRole } from "@/content/trail";
+import { trailCopy as c, trailGoals, trailRoles, type TrailRole } from "@/content/trail";
 import { pick } from "@/lib/i18n";
 import { savePersona, useTrail } from "@/lib/trail-state";
 import type { TrailStep, Trails } from "@/lib/trail";
 import { buildAiPrompt } from "./ai-prompt";
+import { TrailChat } from "./TrailChat";
 
-// /trilha/: persona picker first, then a single clean column with the current step, the progress
+// /trilha/: entry chat first (TrailChat), then a single clean column with the current step, the progress
 // and the locked steps ahead. Only the current step can be opened from here.
 
 // The home sends each niche here as /trilha/?perfil=<role>: the role comes preselected,
@@ -32,45 +33,8 @@ export function TrailView({ trails }: { trails: Trails }) {
     if (t.ready && preset && t.persona && t.persona.role !== preset) savePersona(null);
   }, [t.ready, t.persona, preset]);
   if (!t.ready || preset === undefined) return <div className="min-h-[60vh]" aria-hidden="true" />;
-  if (!t.persona || (preset && t.persona.role !== preset)) return <PersonaPicker preset={preset} />;
+  if (!t.persona || (preset && t.persona.role !== preset)) return <TrailChat trails={trails} preset={preset} />;
   return <TrailBoard trails={trails} />;
-}
-
-function PersonaPicker({ preset }: { preset: TrailRole | null }) {
-  const [role, setRole] = useState<TrailRole | null>(preset);
-  const [goal, setGoal] = useState<TrailGoal | null>(null);
-  return (
-    <div className="trail-card">
-      <fieldset className="trail-fieldset">
-        <legend><T t={c.whoAreYou} /></legend>
-        <div className="trail-options">
-          {trailRoles.map((r) => (
-            <button key={r.id} type="button" className="trail-option" aria-pressed={role === r.id} onClick={() => setRole(r.id)}>
-              <b><T t={r.label} /></b>
-              <small><T t={r.hint} /></small>
-            </button>
-          ))}
-        </div>
-      </fieldset>
-      {role && (
-        <fieldset className="trail-fieldset">
-          <legend><T t={c.goal} /></legend>
-          <div className="trail-options trail-options-2">
-            {trailGoals.map((g) => (
-              <button key={g.id} type="button" className="trail-option" aria-pressed={goal === g.id} onClick={() => setGoal(g.id)}>
-                <b><T t={g.label} /></b>
-              </button>
-            ))}
-          </div>
-        </fieldset>
-      )}
-      <button type="button" className="btn btn-primary w-full sm:w-auto" disabled={!role || !goal} onClick={() => role && goal && savePersona({ role, goal })}>
-        <T t={c.start} />
-        <ArrowRight className="size-4" strokeWidth={2} aria-hidden="true" />
-      </button>
-      <p className="trail-small"><T t={c.savedHere} /></p>
-    </div>
-  );
 }
 
 function stepTitle(s: TrailStep) {

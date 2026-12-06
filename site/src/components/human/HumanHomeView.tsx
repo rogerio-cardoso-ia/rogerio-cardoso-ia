@@ -24,7 +24,7 @@ const looks: Record<TrailGroup["id"], { Icon: typeof SquareTerminal; glow: strin
   base: { Icon: Sprout, glow: "#10B981", icon: "bg-emerald-500/15 text-emerald-400 ring-emerald-500/30", cta: "text-emerald-400" },
 };
 
-// Clean home: hero with two clear actions, three track cards (each persona goes straight to /trilha/?perfil=<role>)
+// Clean home: hero with two clear actions (the main one opens the entry chat at /trilha/), three track cards (each persona goes straight to /trilha/?perfil=<role>)
 // and one compact help block (goal, short log, direct links). Footer carries the rest.
 export function HumanHomeView() {
   const trails = getTrails();
@@ -45,10 +45,10 @@ export function HumanHomeView() {
           <span className="only-trail contents">
             <ContinueTrail trails={trails} />
           </span>
-          <a href="#trilhas" className="no-trail btn btn-primary active:scale-[0.98]">
+          <Link href="/trilha/" className="no-trail btn btn-primary active:scale-[0.98]">
             <T t={homeCopy.ctaReview} />
             <ArrowRight className="size-4" strokeWidth={2} aria-hidden="true" />
-          </a>
+          </Link>
           <a href="#ajuda" className="btn btn-outline active:scale-[0.98]">
             <T t={homeCopy.ctaHelp} />
           </a>

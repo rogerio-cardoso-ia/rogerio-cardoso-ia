@@ -63,7 +63,7 @@ export const homeCopy = {
     pt: "Um espaço direto ao ponto para revisar fundamentos, fazer reciclagem técnica e ajudar devs, coordenadores e PMs a falarem a mesma língua na engenharia moderna.",
     en: "A straight-to-the-point space to review fundamentals, refresh your technical skills and help devs, managers and PMs speak the same language in modern engineering.",
   },
-  ctaReview: { pt: "Escolher minha trilha de revisão", en: "Pick my review track" },
+  ctaReview: { pt: "Responder 3 perguntas e começar", en: "Answer 3 questions and start" },
   ctaHelp: { pt: "Pedir ajuda ou indicar alguém", en: "Ask for help or refer someone" },
   noJudgment: {
     pt: "Ninguém aqui precisa fingir que sabe tudo. Sem login, sem cadastro: seu progresso fica salvo só neste navegador.",
@@ -101,7 +101,7 @@ export const homeCopy = {
   logNext: { pt: "Próximo", en: "Next" },
   logNextText: { pt: "sua história pode entrar aqui", en: "your story could be here" },
   nicheTitle: { pt: "Trilhas de revisão e reciclagem", en: "Review and reskilling tracks" },
-  nicheHint: { pt: "Escolha seu papel. Você estuda na ordem, um passo por vez.", en: "Pick your role. You study in order, one step at a time." },
+  nicheHint: { pt: "Já sabe seu papel? Vá direto. Você estuda na ordem, um passo por vez.", en: "Already know your role? Go straight in. You study in order, one step at a time." },
   nicheSteps: { pt: "passos", en: "steps" },
   nicheStartsWith: { pt: "Começa por", en: "Starts with" },
   nicheCta: { pt: "Começar meu estudo", en: "Start my study" },

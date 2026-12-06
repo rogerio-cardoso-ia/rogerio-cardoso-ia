@@ -6,7 +6,7 @@ import { getTrails } from "@/lib/trail";
 
 export const metadata: Metadata = {
   title: "Minha trilha",
-  description: "Monte sua persona em dois toques e estude passo a passo, na ordem: do problema ao produto rodando. O próximo passo só abre quando você consegue explicar o atual.",
+  description: "Responda poucas perguntas, caia no seu módulo e estude passo a passo, na ordem: do problema ao produto rodando. O próximo passo só abre quando você consegue explicar o atual.",
 };
 
 export default function Trilha() {

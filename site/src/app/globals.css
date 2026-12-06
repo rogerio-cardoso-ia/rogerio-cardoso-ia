@@ -752,6 +752,17 @@ html[data-lang="pt"] [data-l="en"] {
 .trail-gate p { margin: 0; }
 .trail-gate.is-locked { border-color: var(--orange); background: var(--orange-soft); }
 .trail-end { margin-top: 24px; }
+.chat-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.chat-pair { display: flex; flex-direction: column; gap: 10px; }
+.chat-bot, .chat-me { margin: 0; max-width: 88%; padding: 10px 14px; border-radius: 16px; line-height: 1.45; font-size: 16px; }
+.chat-bot { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); border-bottom-left-radius: 4px; }
+.chat-me { align-self: flex-end; background: var(--blue-soft); border: 1px solid var(--accent); color: var(--ink); font-weight: 700; border-bottom-right-radius: 4px; }
+.chat-result { display: flex; flex-direction: column; gap: 6px; border-color: var(--accent); }
+.chat-module { font-weight: 800; font-size: 18px; }
+.chat-options { display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .chat-options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.chat-tools { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.chat-tool { margin-left: 0; display: inline-flex; align-items: center; gap: 6px; }
 
 /* With a trail persona the site narrows to the trail: free navigation and journeys step aside. */
 html[data-trail="on"] .no-trail { display: none !important; }
