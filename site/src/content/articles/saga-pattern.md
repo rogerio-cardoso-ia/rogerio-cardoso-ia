@@ -65,7 +65,7 @@ Regra prática: poucos passos e times independentes, coreografia. Fluxo de negó
 - **Compensação também falha.** Ela precisa de retentativa e, no limite, de alguém olhando (fila de erro e alerta). Uma compensação esquecida é o mesmo item preso de antes.
 - **Estados intermediários aparecem.** Durante a saga, o pedido está "em processamento". A tela deve dizer isso, e não "confirmado" antes da hora.
 - **Nem tudo se desfaz.** E-mail enviado não volta. Deixe para o fim os passos sem compensação, depois que o resto já deu certo.
-- **Gravar e publicar juntos.** Se o serviço grava no banco e cai antes de publicar o evento, a saga para no meio. O padrão Outbox resolve: o evento é gravado na mesma transação local e publicado depois.
+- **Gravar e publicar juntos.** Se o serviço grava no banco e cai antes de publicar o evento, a saga para no meio. O padrão [Outbox](/artigos/outbox-pattern/) resolve: o evento é gravado na mesma transação local e publicado depois.
 
 ## Onde aparece
 

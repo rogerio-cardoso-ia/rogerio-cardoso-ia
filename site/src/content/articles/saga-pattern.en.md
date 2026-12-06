@@ -59,7 +59,7 @@ Rule of thumb: few steps and independent teams, choreography. Critical business 
 - **Compensations fail too.** They need retries and, in the end, someone watching (error queue and alert). A forgotten compensation is the same stuck item as before.
 - **Intermediate states show up.** During the saga, the order is "processing". The screen should say so, not "confirmed" too early.
 - **Not everything can be undone.** A sent email does not come back. Leave the steps without a compensation for last, after everything else worked.
-- **Save and publish together.** If the service writes to its database and crashes before publishing the event, the saga stops halfway. The Outbox pattern solves it: the event is saved in the same local transaction and published afterwards.
+- **Save and publish together.** If the service writes to its database and crashes before publishing the event, the saga stops halfway. The [Outbox](/artigos/outbox-pattern/) pattern solves it: the event is saved in the same local transaction and published afterwards.
 
 ## Where it shows up
 

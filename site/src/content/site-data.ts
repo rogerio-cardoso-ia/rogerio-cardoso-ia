@@ -124,6 +124,7 @@ export const ecosystem = {
       topics: [
         { title: "Event Storming explicado para PMs", slug: "event-storming-para-pm-e-po" },
         { title: "Legado x modernização: acabou a era do projeto de milhões", slug: "legado-x-modernizacao" },
+        { title: "Strangler Fig: trocar o legado em fatias, sem virar convivência eterna", slug: "strangler-fig" },
       ],
     },
     {
@@ -136,6 +137,7 @@ export const ecosystem = {
         { title: "BFF: por que o app não chama os microsserviços direto?", slug: "bff-backend-for-frontend" },
         { title: "Eventos e mensageria: avisar sem esperar", slug: "eventos-e-mensageria" },
         { title: "Saga: como desfazer uma compra que passou por 3 sistemas", slug: "saga-pattern" },
+        { title: "Outbox: gravar e avisar sem perder o evento no meio", slug: "outbox-pattern" },
       ],
     },
     {
@@ -233,10 +235,12 @@ export const devTracks = [
         title: "Legado e modernização",
         topics: [
           { title: "Legado x modernização: acabou a era do projeto de milhões", slug: "legado-x-modernizacao" },
+          { title: "Strangler Fig: trocar o legado em fatias, sem virar convivência eterna", slug: "strangler-fig" },
           { title: "Como entender um sistema que ninguém documentou" },
           { title: "Do VB6, .NET e Java para arquitetura moderna: o que muda de verdade" },
           { title: "BFF: por que o app não chama os microsserviços direto?", slug: "bff-backend-for-frontend" },
           { title: "Saga: como desfazer uma compra que passou por 3 sistemas", slug: "saga-pattern" },
+          { title: "Outbox: gravar e avisar sem perder o evento no meio", slug: "outbox-pattern" },
         ],
       },
       {
@@ -285,6 +289,7 @@ export const devTracks = [
           { title: "Eventos e mensageria: avisar sem esperar", slug: "eventos-e-mensageria" },
           { title: "Saga: como desfazer uma compra que passou por 3 sistemas", slug: "saga-pattern" },
           { title: "Legado x modernização: acabou a era do projeto de milhões", slug: "legado-x-modernizacao" },
+          { title: "Strangler Fig: trocar o legado em fatias, sem virar convivência eterna", slug: "strangler-fig" },
           { title: "BFF: por que o app não chama os microsserviços direto?", slug: "bff-backend-for-frontend" },
         ],
       },

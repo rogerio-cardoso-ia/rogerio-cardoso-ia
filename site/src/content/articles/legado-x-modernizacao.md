@@ -25,7 +25,7 @@ A ideia é boa. Na prática, ela tem três armadilhas:
 - **Os dados ficam em dois lugares.** Cada sincronização entre o velho e o novo é um ponto novo de falha.
 - **Você copia o passado.** Estrangular tela por tela costuma reproduzir no sistema novo os mesmos remendos que o antigo acumulou em anos.
 
-Estrangular sem um destino claro é só trocar a roupa do legado.
+Estrangular sem um destino claro é só trocar a roupa do legado. Como fazer do jeito certo, com destino e data, está em [Strangler Fig](/artigos/strangler-fig/).
 
 
 ## Foque na jornada nova
