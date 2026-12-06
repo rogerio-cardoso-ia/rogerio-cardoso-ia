@@ -18,6 +18,44 @@ export const trailRoles: { id: TrailRole; audience: "engenharia" | "negocio" | "
   { id: "comecando", audience: "todos", label: { pt: "Começando agora", en: "Just starting" }, hint: { pt: "Estudando ou mudando de área", en: "Studying or changing careers" } },
 ];
 
+// Home: the six personas grouped into three clean track cards. Each link opens /trilha/?perfil=<role>.
+export const trailGroups: { id: "dev" | "gestao" | "base"; title: L; text: L; roles: { id: TrailRole; label: L }[] }[] = [
+  {
+    id: "dev",
+    title: { pt: "Dev com estrada (Revisão & Reciclagem)", en: "Seasoned dev (Review & Reskilling)" },
+    text: {
+      pt: "Já programa ou atuou em sistemas antigos e quer revisar fundamentos, arquitetura e práticas atuais sem começar do zero.",
+      en: "You already code or worked on older systems and want to review fundamentals, architecture and today's practices without starting over.",
+    },
+    roles: [
+      { id: "dev", label: { pt: "Back, front ou eng. de software", en: "Back end, front end or software eng." } },
+      { id: "qa", label: { pt: "QA", en: "QA" } },
+    ],
+  },
+  {
+    id: "gestao",
+    title: { pt: "Coordenação, Gestão & PMs", en: "Leads, Managers & PMs" },
+    text: {
+      pt: "Para quem lidera ou decide o produto e quer reciclar engenharia, produto e IA para decidir melhor e apoiar o time sem ruído.",
+      en: "For people who lead or own the product and want to refresh engineering, product and AI to decide better and back the team without noise.",
+    },
+    roles: [
+      { id: "coordenador", label: { pt: "Coordenação ou gestão de TI", en: "IT lead or manager" } },
+      { id: "pm", label: { pt: "PM ou PO", en: "PM or PO" } },
+      { id: "agil", label: { pt: "Scrum ou Agile Master", en: "Scrum or Agile Master" } },
+    ],
+  },
+  {
+    id: "base",
+    title: { pt: "Começando agora (Base limpa)", en: "Just starting (Clean slate)" },
+    text: {
+      pt: "Entrando na área ou migrando? Entenda como produto, código e entrega funcionam na vida real.",
+      en: "Getting into tech or switching careers? See how product, code and delivery work in real life.",
+    },
+    roles: [{ id: "comecando", label: { pt: "Começar pela base", en: "Start from the basics" } }],
+  },
+];
+
 export const trailGoals: { id: TrailGoal; label: L; aiHint: L }[] = [
   { id: "recolocacao", label: { pt: "Voltar ao mercado", en: "Get back to the market" }, aiHint: { pt: "Me ajude a contar esse tema como uma história real de experiência para uma entrevista.", en: "Help me tell this topic as a real experience story for an interview." } },
   { id: "promocao", label: { pt: "Ser promovido", en: "Get promoted" }, aiHint: { pt: "Mostre como eu levaria esse tema para uma decisão do meu time.", en: "Show how I would bring this topic into a decision for my team." } },
