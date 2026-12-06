@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PurchaseFlow } from "@/components/article/PurchaseFlow";
 import { FlowProgress, KnownMark } from "@/components/KnownFlow";
-import { contact, ecosystemPage as copy } from "@/content/registry";
+import { ecosystemPage as copy } from "@/content/registry";
 import { getEcosystem } from "@/lib/ecosystem";
 
 export const metadata: Metadata = {
@@ -37,7 +37,7 @@ export default function Ecossistema() {
 
       <section className="stack" style={{ marginTop: 48 }} aria-labelledby="ciclo">
         <h2 id="ciclo">{copy.cycleTitle}</h2>
-        <FlowProgress flows={flows} whatsapp={contact.whatsapp} />
+        <FlowProgress flows={flows} />
         <ol className="eco-map">
           {eco.stages.map((s, i) => (
             <li key={s.id} id={s.id} className={i === eco.stages.length - 1 ? "is-loop" : undefined}>

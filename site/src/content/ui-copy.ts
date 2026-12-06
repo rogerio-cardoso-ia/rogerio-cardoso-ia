@@ -44,7 +44,6 @@ export const ui = {
   agentVersion: { pt: "Versão para IAs", en: "Version for AIs" },
   agentHint: { pt: "o site resumido em texto para assistentes de IA", en: "the site summed up in plain text for AI assistants" },
   sendEmail: { pt: "Enviar e-mail", en: "Send an email" },
-  whatsapp: { pt: "Chamar no WhatsApp", en: "Message me on WhatsApp" },
   linkedin: { pt: "Falar comigo no LinkedIn", en: "Talk to me on LinkedIn" },
   contactTitle: { pt: "Tem uma dúvida de carreira?", en: "Got a career question?" },
   contactText: { pt: "Me manda. As perguntas que mais aparecem viram os próximos artigos.", en: "Send it over. The questions that come up most become the next articles." },
@@ -90,6 +89,13 @@ export const homeCopy = {
   logPlacedMore: { pt: "mais 2 amigos de volta ao mercado após layoff", en: "2 more friends back at work after a layoff" },
   logNext: { pt: "Próximo", en: "Next" },
   logNextText: { pt: "sua história pode entrar aqui", en: "your story could be here" },
+  nicheTitle: { pt: "Qual é o seu caso?", en: "Which one is you?" },
+  nicheHint: { pt: "Um clique e você cai direto no seu estudo", en: "One click and you land on your own study" },
+  nicheSteps: { pt: "passos", en: "steps" },
+  nicheStartsWith: { pt: "Começa por", en: "Starts with" },
+  nicheCta: { pt: "Começar meu estudo", en: "Start my study" },
+  homeContactTitle: { pt: "Dúvida ou indicação?", en: "A question or a referral?" },
+  homeContactText: { pt: "Me chama no LinkedIn. As perguntas que mais aparecem viram os próximos artigos.", en: "Reach me on LinkedIn. The questions that come up most become the next articles." },
   tracksTitle: { pt: "Escolha sua trilha", en: "Pick your track" },
   tracksHint: { pt: "2 jornadas • 1 ecossistema", en: "2 journeys • 1 ecosystem" },
   aboutTitle: { pt: "De VB6 à Inteligência Artificial", en: "From VB6 to Artificial Intelligence" },
@@ -117,7 +123,7 @@ export const modeCopy = {
   agent: { pt: ">_ IA", en: ">_ AI" },
 } satisfies Record<string, L>;
 
-// Contact palette: one tap copies a ready message to paste on LinkedIn (or opens WhatsApp with it).
+// Contact palette: one tap copies a ready message to paste on LinkedIn .
 export const contactTopics: { label: L; hint: L; message: L }[] = [
   {
     label: { pt: "Preciso de ajuda para recolocação", en: "I need help getting back to work" },

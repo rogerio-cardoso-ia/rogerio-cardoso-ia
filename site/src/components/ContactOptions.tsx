@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Brain, Briefcase, Check, ChevronRight, Copy, Handshake, Search } from "lucide-react";
-import { contact } from "@/content/registry";
+import { Brain, Briefcase, Check, Copy, Handshake, Search } from "lucide-react";
 import { contactTopics, ui } from "@/content/ui-copy";
 import { T } from "@/components/T";
 import { useLang } from "@/components/useLang";
@@ -15,8 +14,7 @@ const looks = [
   { Icon: Briefcase, cls: "bg-business/15 text-business" },
 ];
 
-// Command-palette style quick topics. No backend: with WhatsApp the message goes in the link,
-// otherwise a tap copies it so the reader pastes it on LinkedIn.
+// Command-palette style quick topics. No backend: a tap copies the message so the reader pastes it on LinkedIn.
 export function ContactOptions() {
   const lang = useLang();
   const [copied, setCopied] = useState<number | null>(null);
@@ -51,9 +49,7 @@ export function ContactOptions() {
                 <span className="block text-[15px] font-semibold text-ink"><T t={t.label} /></span>
                 <span className="block text-[12.5px] text-slate-500"><T t={t.hint} /></span>
               </span>
-              {contact.whatsapp ? (
-                <ChevronRight className="size-4 text-slate-500" aria-hidden="true" />
-              ) : done ? (
+              {done ? (
                 <Check className="size-4 text-emerald-400" aria-hidden="true" />
               ) : (
                 <Copy className="size-4 text-slate-500" strokeWidth={1.75} aria-hidden="true" />
@@ -62,15 +58,9 @@ export function ContactOptions() {
           );
           return (
             <li key={t.label.pt} className="last:[&>*]:border-b-0">
-              {contact.whatsapp ? (
-                <a className={row} href={`${contact.whatsapp}?text=${encodeURIComponent(pick(t.message, lang))}`} target="_blank" rel="noopener noreferrer">
-                  {inner}
-                </a>
-              ) : (
-                <button type="button" className={row} onClick={() => copy(i)} aria-pressed={done}>
-                  {inner}
-                </button>
-              )}
+              <button type="button" className={row} onClick={() => copy(i)} aria-pressed={done}>
+                {inner}
+              </button>
             </li>
           );
         })}

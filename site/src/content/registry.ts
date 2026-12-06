@@ -11,7 +11,6 @@ export const isDraft = (v: unknown): boolean => PLACEHOLDER.test(JSON.stringify(
 const filled = <T,>(items: readonly T[]): T[] => items.filter((i) => !isDraft(i));
 const rawContact = {
   ...raw.contact,
-  whatsapp: isDraft(raw.contact.whatsapp) || raw.contact.whatsapp.includes("5511000000000") ? "" : raw.contact.whatsapp,
   email: isDraft(raw.contact.email) ? "" : raw.contact.email,
 };
 
@@ -50,8 +49,6 @@ export const devTracks = data.tracks;
 // UI-only content (not part of the agent contract).
 export { stageLabel, steps, homeStats, ecosystemPage, impactGoal } from "./site-data";
 
-// Main call to action: WhatsApp when filled in, LinkedIn otherwise.
-export const primaryContact = data.contact.whatsapp
-  ? { href: data.contact.whatsapp, label: ui.whatsapp }
-  : { href: data.contact.linkedin, label: ui.linkedin };
+// Main call to action: LinkedIn.
+export const primaryContact = { href: data.contact.linkedin, label: ui.linkedin };
 

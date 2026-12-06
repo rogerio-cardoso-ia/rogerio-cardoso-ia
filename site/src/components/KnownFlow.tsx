@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Send, ThumbsUp } from "lucide-react";
+import { Check, Copy, ThumbsUp } from "lucide-react";
 import { T } from "@/components/T";
 import { useLang } from "@/components/useLang";
 import { pick } from "@/lib/i18n";
@@ -40,8 +40,8 @@ export function KnownMark({ slug }: { slug: string }) {
   );
 }
 
-/** Progress over every published flow of the ecosystem, plus a WhatsApp message to the author with the result. */
-export function FlowProgress({ flows, whatsapp }: { flows: { slug: string; title: string }[]; whatsapp: string }) {
+/** Progress over every published flow of the ecosystem, plus a copyable message to the author with the result. */
+export function FlowProgress({ flows }: { flows: { slug: string; title: string }[] }) {
   const { known } = useKnownFlows();
   const lang = useLang();
   const [copied, setCopied] = useState(false);
@@ -64,21 +64,14 @@ export function FlowProgress({ flows, whatsapp }: { flows: { slug: string; title
         <span style={{ width: `${pct}%` }} />
       </div>
       <p className="flow-progress-text"><T t={done.length === flows.length ? c.allDone : c.howTo} /></p>
-      {whatsapp ? (
-        <a className="btn btn-outline flow-progress-send" href={`${whatsapp}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">
-          <Send className="size-4" strokeWidth={2} aria-hidden="true" />
-          <T t={c.send} />
-        </a>
-      ) : (
-        <button
-          type="button"
-          className="btn btn-outline flow-progress-send"
-          onClick={() => navigator.clipboard?.writeText(message).then(() => setCopied(true), () => setCopied(false))}
-        >
-          <Copy className="size-4" strokeWidth={2} aria-hidden="true" />
-          <T t={copied ? c.copied : c.copy} />
-        </button>
-      )}
+      <button
+        type="button"
+        className="btn btn-outline flow-progress-send"
+        onClick={() => navigator.clipboard?.writeText(message).then(() => setCopied(true), () => setCopied(false))}
+      >
+        <Copy className="size-4" strokeWidth={2} aria-hidden="true" />
+        <T t={copied ? c.copied : c.copy} />
+      </button>
     </div>
   );
 }

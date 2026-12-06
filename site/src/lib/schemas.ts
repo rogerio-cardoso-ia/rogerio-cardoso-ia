@@ -21,7 +21,6 @@ export const AuthorSchema = z.object({
 });
 
 export const ContactSchema = z.object({
-  whatsapp: z.union([z.url(), z.literal("")]),
   email: z.union([z.string().startsWith("mailto:"), z.literal("")]),
   github: z.url(),
   linkedin: z.url(),

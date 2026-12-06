@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { ArrowRight, Bot, Check, Lock, Send, UserRound } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowRight, Bot, Check, Lock, UserRound } from "lucide-react";
+import { primaryContact } from "@/content/registry";
 import { T } from "@/components/T";
 import { useLang } from "@/components/useLang";
 import { trailCopy as c, trailGoals, trailRoles, type TrailGoal, type TrailRole } from "@/content/trail";
@@ -14,15 +15,29 @@ import { buildAiPrompt } from "./ai-prompt";
 // /trilha/: persona picker first, then a single clean column with the current step, the progress
 // and the locked steps ahead. Only the current step can be opened from here.
 
-export function TrailView({ trails, whatsapp }: { trails: Trails; whatsapp: string }) {
-  const t = useTrail(trails);
-  if (!t.ready) return <div className="min-h-[60vh]" aria-hidden="true" />;
-  if (!t.persona) return <PersonaPicker />;
-  return <TrailBoard trails={trails} whatsapp={whatsapp} />;
+// The home sends each niche here as /trilha/?perfil=<role>: the role comes preselected,
+// and a saved persona of another role is reset so the reader starts their own study.
+function roleFromUrl(): TrailRole | null {
+  const v = new URLSearchParams(window.location.search).get("perfil");
+  return trailRoles.find((r) => r.id === v)?.id ?? null;
 }
 
-function PersonaPicker() {
-  const [role, setRole] = useState<TrailRole | null>(null);
+export function TrailView({ trails }: { trails: Trails }) {
+  const t = useTrail(trails);
+  const [preset, setPreset] = useState<TrailRole | null | undefined>(undefined);
+  useEffect(() => {
+    setPreset(roleFromUrl());
+  }, []);
+  useEffect(() => {
+    if (t.ready && preset && t.persona && t.persona.role !== preset) savePersona(null);
+  }, [t.ready, t.persona, preset]);
+  if (!t.ready || preset === undefined) return <div className="min-h-[60vh]" aria-hidden="true" />;
+  if (!t.persona || (preset && t.persona.role !== preset)) return <PersonaPicker preset={preset} />;
+  return <TrailBoard trails={trails} />;
+}
+
+function PersonaPicker({ preset }: { preset: TrailRole | null }) {
+  const [role, setRole] = useState<TrailRole | null>(preset);
   const [goal, setGoal] = useState<TrailGoal | null>(null);
   return (
     <div className="trail-card">
@@ -62,7 +77,7 @@ function stepTitle(s: TrailStep) {
   return <T pt={s.title.pt} en={s.title.en} />;
 }
 
-function TrailBoard({ trails, whatsapp }: { trails: Trails; whatsapp: string }) {
+function TrailBoard({ trails }: { trails: Trails }) {
   const { persona, steps, current, finished, add } = useTrail(trails);
   const lang = useLang();
   const [copied, setCopied] = useState(false);
@@ -79,8 +94,6 @@ function TrailBoard({ trails, whatsapp }: { trails: Trails; whatsapp: string }) 
       () => setCopied(false),
     );
   };
-
-  const progressMsg = `${lang === "en" ? "My trail on your site" : "Minha trilha no seu site"} (${pick(role.label, lang)}, ${pick(goal.label, lang).toLowerCase()}): ${current}/${steps.length}.`;
 
   return (
     <div className="trail">
@@ -100,11 +113,9 @@ function TrailBoard({ trails, whatsapp }: { trails: Trails; whatsapp: string }) 
           <p className="trail-now-label"><Check className="size-4" strokeWidth={3} aria-hidden="true" /> <T t={c.completed} /></p>
           <h2><T t={c.finishedTitle} /></h2>
           <p><T t={c.finishedText} /></p>
-          {whatsapp && (
-            <a className="btn btn-primary" href={`${whatsapp}?text=${encodeURIComponent(progressMsg)}`} target="_blank" rel="noopener noreferrer">
-              <Send className="size-4" strokeWidth={2} aria-hidden="true" /> WhatsApp
-            </a>
-          )}
+          <a className="btn btn-primary" href={primaryContact.href} target="_blank" rel="noopener noreferrer">
+            <T t={primaryContact.label} />
+          </a>
         </div>
       ) : step ? (
         <div className="trail-card trail-now">

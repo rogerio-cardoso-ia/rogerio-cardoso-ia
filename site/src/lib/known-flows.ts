@@ -2,7 +2,7 @@
 
 // Flows the reader marked as "I know this flow" (thumbs up at the end of each ecosystem article).
 // Kept only in this browser's localStorage: no backend, no tracking. The reader can send the progress
-// to the author by WhatsApp from /ecossistema/.
+// to the author on LinkedIn from /ecossistema/.
 import { useEffect, useState } from "react";
 
 const KEY = "known-flows";

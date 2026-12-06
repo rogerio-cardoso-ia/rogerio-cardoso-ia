@@ -56,7 +56,7 @@ export const trailCopy = {
   completed: { pt: "Concluído", en: "Done" },
   ahead: { pt: "O que vem depois", en: "What comes next" },
   finishedTitle: { pt: "Trilha completa.", en: "Trail complete." },
-  finishedText: { pt: "Você passou por todo o caminho. Me mande seu progresso: eu respondo pessoalmente.", en: "You went through the whole path. Send me your progress: I answer personally." },
+  finishedText: { pt: "Você passou por todo o caminho. Me conta no LinkedIn: eu respondo pessoalmente.", en: "You went through the whole path. Tell me on LinkedIn: I answer personally." },
   change: { pt: "Trocar persona", en: "Change persona" },
   gateLocked: { pt: "Na sua trilha, este passo ainda está trancado. Termine antes:", en: "On your trail, this step is still locked. Finish first:" },
   gateCurrent: { pt: "Este é o seu passo atual na trilha.", en: "This is your current step on the trail." },

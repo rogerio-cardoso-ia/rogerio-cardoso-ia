@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { T } from "@/components/T";
 import { TrailView } from "@/components/trail/TrailView";
-import { contact } from "@/content/registry";
 import { trailCopy as c } from "@/content/trail";
 import { getTrails } from "@/lib/trail";
 
@@ -18,7 +17,7 @@ export default function Trilha() {
       <h1 className="mt-2 text-[clamp(30px,5vw,44px)] font-extrabold leading-[1.08] tracking-tight text-ink"><T t={c.title} /></h1>
       <p className="mt-4 text-[17px] leading-relaxed text-slate-600"><T t={c.lead} /></p>
       <div className="mt-8">
-        <TrailView trails={trails} whatsapp={contact.whatsapp ?? ""} />
+        <TrailView trails={trails} />
       </div>
     </main>
   );
