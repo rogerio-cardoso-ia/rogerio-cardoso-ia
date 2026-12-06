@@ -16,7 +16,7 @@ export const stranglerFlow = {
       label: "Sistemas",
       nodes: [
         { id: "legacy", name: "Legado", detail: "faz tudo hoje" },
-        { id: "new", name: "Sistema novo", detail: "cresce uma fatia por vez" },
+        { id: "new", name: "Sistema novo", detail: "construído pela jornada nova" },
       ],
     },
     {
@@ -29,13 +29,17 @@ export const stranglerFlow = {
   ],
   scenarios: [
     { id: "before", label: "Antes: tudo no legado" },
-    { id: "slice", label: "Primeira fatia" },
+    { id: "parallel", label: "Em paralelo: comparar" },
+    { id: "slice", label: "Primeira virada" },
     { id: "rollback", label: "O novo falhou" },
     { id: "sync", label: "Dado em dois lugares" },
     { id: "off", label: "Desligar o legado" },
   ],
   tags: {
     notyet: "ainda não existe",
+    same: "998 de 1000 iguais",
+    diff: "2 diferenças",
+    shadow: "só compara",
     facade: "só repassa",
     slice: "clientes → novo",
     back: "clientes → legado",
@@ -51,8 +55,14 @@ export const stranglerFlow = {
       "Clientes, pedidos e relatórios continuam indo para o legado. Ninguém percebe a troca.",
       "Agora existe um ponto único onde dá para mudar o caminho de cada rota.",
     ],
+    parallel: [
+      "O sistema novo foi construído a partir da jornada inteira. Antes de virar, ele roda em paralelo.",
+      "A fachada manda a mesma chamada para os dois. O cliente recebe a resposta do legado.",
+      "As respostas são comparadas. 998 de 1000 batem.",
+      "As 2 diferenças são regras que ninguém tinha documentado. Corrija no novo, e só então vire.",
+    ],
     slice: [
-      "A primeira fatia está pronta no sistema novo: cadastro de clientes.",
+      "Comparação limpa: a jornada de clientes vira para o sistema novo.",
       "O roteador manda /clientes para o novo, com banco próprio.",
       "/pedidos continua no legado. O app chama o mesmo endereço e não percebe nada.",
     ],

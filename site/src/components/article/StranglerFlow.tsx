@@ -52,6 +52,30 @@ function build({ travel, sleep, mark }: Engine, say: Say): Scenarios {
       for (const r of ["/clientes", "/pedidos", "/relatorios"]) await call(id, r, "legacy");
       say(m.before[2], "1 porta", "ok");
     },
+    async parallel(id) {
+      mark("router", "on", t.facade);
+      mark("new", "on", t.shadow);
+      say(m.parallel[0]);
+      await sleep(1200, id);
+      say(m.parallel[1]);
+      mark("app", "on");
+      await travel("app-router", "/clientes", "req", ms, false, id);
+      await Promise.all([
+        travel("router-legacy", "/clientes", "req", ms, false, id),
+        travel("router-new", "cópia", "req", ms, false, id),
+      ]);
+      mark("legacy", "on");
+      await Promise.all([
+        travel("router-legacy", "200", "ok", ms, true, id),
+        travel("router-new", "200", "ok", ms, true, id),
+      ]);
+      await travel("app-router", "200 do legado", "ok", ms, true, id);
+      say(m.parallel[2], "compara");
+      mark("router", "on", t.same);
+      await sleep(1400, id);
+      mark("router", "slow", t.diff);
+      say(m.parallel[3], "2 regras", "warn");
+    },
     async slice(id) {
       mark("router", "on", t.slice);
       say(m.slice[0], "fatia 1");

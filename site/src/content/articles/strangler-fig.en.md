@@ -1,13 +1,16 @@
 ---
 title: "Strangler Fig: replace the legacy in slices, without living with it forever"
-description: "A facade in front of the legacy system starts sending one feature at a time to the new system. It works when each slice has a destination and a date, and the legacy has a day set to be switched off."
+description: "A facade in front of the legacy system lets you switch gradually and go back if something breaks. With AI, it stopped being a way to build in slices for years and became a way to switch safely, after designing the whole journey."
 cover: "slice by slice"
-summary: ["Instead of rewriting everything at once, put a facade in front of the legacy system and send one feature at a time to the new system. Callers keep using the same address.", "If the new slice fails, going back means changing one rule in the router. The risk of each switch stays small.", "The trap is living with both forever: data in two places and two systems to maintain. Each slice needs a destination and a date, and the legacy needs a day to be switched off."]
+summary: ["The facade in front of the legacy decides who serves each route. Callers keep using the same address, and going back means changing one rule.", "The classic way was building slice by slice, for years. With AI, understanding the legacy and building the new system got fast: design the whole journey before switching anything.", "Use the facade to switch safely: run both in parallel comparing results and switch by journey or customer group, never by screen, in months rather than years."]
+take: "With AI, strangling stopped being a way to build and became a way to switch."
 ---
 
 Rewriting a whole legacy system, to swap everything on one big cutover day, is the project that most often runs late and over budget. The Strangler Fig proposes the opposite: **replace it in slices, with the system running**.
 
 The name comes from a fig tree that sprouts on top of another tree, grows around it and, years later, stands on its own. Martin Fowler used the image in 2004.
+
+That is the classic way. With AI, the pattern is still useful, but its role changed. That is what this article argues.
 
 ## The facade in front
 
@@ -15,7 +18,7 @@ The first step has nothing to do with the new system. You put a **facade** in fr
 
 It looks like little, but it changes the game: now there is **a single point** where you can decide who serves each route. The app, partners and integrations keep calling the same address.
 
-## One slice at a time
+## The classic way: one slice at a time
 
 Pick a feature with clear boundaries, for example customer registration. Build it in the new system, with its own database, and change the router rule: `/customers` goes to the new one, everything else stays on the legacy.
 
@@ -26,6 +29,21 @@ Good first slices:
 - **Can be measured:** you can compare errors and response time before and after.
 
 If the new slice fails, going back means changing the rule back. No emergency deploy, no late night.
+
+## With AI, the slice is about switching
+
+Classic strangling existed because rewriting was expensive and slow: building everything at once took years. AI changed that math. Reading the old code, mapping integrations, designing the new journey and building the new system got much faster.
+
+So strangling screen by screen, without knowing the whole journey, no longer makes sense. You pay the price of running two systems to save a cost that has almost disappeared.
+
+What AI does not solve is **the risk of the switch**: migrating data, telling partners, keeping a system that cannot stop on its feet and finding the hidden rule that only shows up in production. That is where the facade still pays off:
+
+1. **Design the whole journey** and build the new system, without copying the legacy.
+2. **Run in parallel.** The facade sends the same call to both, the customer gets the legacy answer, and you compare. Each difference is a rule nobody had documented.
+3. **Switch by journey or by customer group**, starting with the lowest risk, with instant rollback if anything diverges.
+4. **Switch the legacy off** in months, not years.
+
+The slice is no longer about building. It is about switching.
 
 ## Data in two places
 
@@ -51,7 +69,9 @@ To avoid that:
 
 Use it when the system is large, critical and cannot stop, and when you can intercept the calls in front of it.
 
-It is not worth it when the system is small enough to replace at once safely, or when nobody can put anything in front of it, like a closed batch process that only reads and writes files. Then the path is different: understand the integrations and offer a new contract.
+For a small system, the facade is overkill: run both in parallel for a while and switch at once.
+
+It is also not worth it or when nobody can put anything in front of it, like a closed batch process that only reads and writes files. Then the path is different: understand the integrations and offer a new contract.
 
 ---
 
