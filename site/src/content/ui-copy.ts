@@ -33,7 +33,7 @@ export const ui = {
   wantDetail: { pt: "Quero o detalhe", en: "Show me the details" },
   inThisArticle: { pt: "Neste artigo", en: "In this article" },
   soon: { pt: "em breve", en: "soon" },
-  footerLicense: { pt: "Textos sob CC BY-NC 4.0.", en: "Texts under CC BY-NC 4.0." },
+  footerLicense: { pt: "Pode compartilhar os textos citando a fonte, sem uso comercial.", en: "You may share the texts with credit, for non-commercial use." },
   filterAll: { pt: "Todos", en: "All" },
   filterAria: { pt: "Filtrar artigos por público", en: "Filter articles by audience" },
   articlesLead: { pt: "Leituras curtas, com a visão prática e as referências no fim.", en: "Short reads, with a practical take and the references at the end." },
