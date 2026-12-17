@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* Technical dark theme. Tokens become Tailwind utilities (bg-bg, bg-card, border-line, text-accent, text-live...). */
+@theme {
+  --color-bg: #0b0f14;
+  --color-card: #11161d;
+  --color-line: #1e293b;
+  --color-ink: #e2e8f0;
+  --color-muted: #94a3b8;
+  --color-accent: #38bdf8;
+  --color-live: #22c55e;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    @apply min-h-dvh bg-bg font-sans text-ink antialiased;
+    /* Subtle dot grid */
+    background-image: radial-gradient(rgb(148 163 184 / 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-accent; }
+  ::selection { @apply bg-accent/30; }
+}
+
+/* Article body rendered from Markdown */
+.prose-rt { @apply text-[17px] leading-relaxed text-ink; }
+.prose-rt > * + * { @apply mt-5; }
+.prose-rt h2 { @apply mt-10 text-2xl font-bold tracking-tight; }
+.prose-rt h3 { @apply mt-8 text-xl font-semibold; }
+.prose-rt a { @apply text-accent underline underline-offset-4 hover:text-sky-300; }
+.prose-rt strong { @apply font-semibold text-white; }
+.prose-rt ul { @apply list-disc space-y-2 pl-6; }
+.prose-rt ol { @apply list-decimal space-y-2 pl-6; }
+.prose-rt code { @apply rounded bg-line/60 px-1.5 py-0.5 font-mono text-[0.9em]; }
+.prose-rt pre { @apply overflow-x-auto rounded-xl border border-line bg-card p-4 text-sm; }
+.prose-rt pre code { @apply bg-transparent p-0; }
+.prose-rt blockquote { @apply border-l-2 border-accent pl-4 text-muted; }
+.prose-rt table { @apply block w-full overflow-x-auto text-left text-sm; }
+.prose-rt th, .prose-rt td { @apply border-b border-line px-3 py-2; }

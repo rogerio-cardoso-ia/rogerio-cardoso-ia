@@ -1,0 +1,45 @@
+---
+// Copies the article's raw Markdown (the same text served at /artigos/<slug>.md).
+// The text ships inside the page as JSON, so copying works offline and needs no fetch.
+type Props = { markdown: string; label?: string };
+const { markdown, label = "Copiar contexto" } = Astro.props;
+const id = `ctx-${crypto.randomUUID().slice(0, 8)}`;
+---
+<copy-context class="inline-flex" data-source={id}>
+  <script type="application/json" id={id} set:html={JSON.stringify(markdown).replace(/</g, "\\u003c")} />
+  <button
+    type="button"
+    class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-card px-4 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent data-[state=copied]:border-live data-[state=copied]:text-live"
+  >
+    <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+    <span data-label aria-live="polite">{label}</span>
+  </button>
+</copy-context>
+
+<script>
+  class CopyContext extends HTMLElement {
+    connectedCallback(): void {
+      const button = this.querySelector("button");
+      const text = this.querySelector<HTMLElement>("[data-label]");
+      const source = document.getElementById(this.dataset["source"] ?? "");
+      if (!button || !text || !source) return;
+      const idle = text.textContent ?? "";
+      button.addEventListener("click", async () => {
+        const markdown = JSON.parse(source.textContent ?? '""') as string;
+        let ok = true;
+        try {
+          await navigator.clipboard.writeText(markdown);
+        } catch {
+          ok = false;
+        }
+        button.dataset["state"] = ok ? "copied" : "failed";
+        text.textContent = ok ? "Copiado" : "Não deu para copiar";
+        window.setTimeout(() => {
+          delete button.dataset["state"];
+          text.textContent = idle;
+        }, 2000);
+      });
+    }
+  }
+  if (!customElements.get("copy-context")) customElements.define("copy-context", CopyContext);
+</script>

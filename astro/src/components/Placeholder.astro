@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Badge from "./Badge.astro";
+
+type Props = { title: string; text: string };
+const { title, text } = Astro.props;
+---
+<BaseLayout title={title} description={text}>
+  <div class="max-w-2xl">
+    <Badge tone="soon">Em construção</Badge>
+    <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
+    <p class="mt-3 text-lg text-muted">{text}</p>
+    <a href="/artigos" class="mt-8 inline-flex min-h-11 items-center rounded-lg bg-accent px-5 font-semibold text-bg hover:bg-sky-300">Ver os artigos</a>
+  </div>
+</BaseLayout>
