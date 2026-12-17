@@ -25,7 +25,7 @@ Rules for any AI agent working in this repository.
 
 ## Product shape
 
-- Home (`/`) is the entry chat (`TrailChat`): role, goal, nickname, then the reader lands on their own module at `/trilha/`.
+- Home (`/`) opens with the entry chat (`TrailChat`): role, goal, nickname, then the reader lands on their own module at `/trilha/`. Below the chat: newsletter signup, agent skills (`site/src/content/skills/`, served raw at `/skills/<name>.md`), the latest articles with a "copy context" button (plain Markdown at `/context/<slug>.md`), the Lab and the roadmap. Home copy lives in `site/src/content/home.ts`.
 - The module is strict: one step at a time, core steps first, advanced steps (`advancedSlugs` in `site/src/content/trail.ts`) only after the core.
 - `/ranking/` shows the anonymous ranking by role; `/contribute/` is the suggestion box.
 

@@ -18,6 +18,9 @@ const main: { href: string; label: L }[] = [
   { href: "/contribute/", label: ui.contribute },
 ];
 const more: { href: string; label: L }[] = [
+  { href: "/#skills", label: { pt: "Skills", en: "Skills" } },
+  { href: "/#lab", label: { pt: "Laboratório", en: "Lab" } },
+  { href: "/#roadmap", label: { pt: "Roadmap", en: "Roadmap" } },
   { href: "/ecossistema/", label: ui.ecosystem },
   { href: "/artigos/", label: ui.allArticles },
 ];

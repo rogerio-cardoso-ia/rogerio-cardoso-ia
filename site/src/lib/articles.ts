@@ -83,6 +83,11 @@ export function getArticleMarkdown(slug: string): string {
   return parse(`${slug}.md`).body;
 }
 
+/** English Markdown body when there is one, otherwise the Portuguese source. */
+export function getArticleEnMarkdown(slug: string): string {
+  return parseEn(slug)?.body ?? parse(`${slug}.md`).body;
+}
+
 export function slugify(text: string): string {
   return text
     .toLowerCase()
