@@ -31,7 +31,7 @@ ${a.tags.map((t) => `      <category>${escape(t)}</category>`).join("\n")}
     <link>${siteUrl}/</link>
     <atom:link href="${siteUrl}/feed.xml" rel="self" type="application/rss+xml" />
     <description>${escape(brand.description)}</description>
-    <language>en</language>
+    <language>pt-BR</language>
 ${articles[0] ? `    <lastBuildDate>${new Date(`${articles[0].date}T12:00:00Z`).toUTCString()}</lastBuildDate>\n` : ""}${items}
   </channel>
 </rss>

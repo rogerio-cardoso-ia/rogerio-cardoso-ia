@@ -13,7 +13,7 @@ Rules for any AI agent working in this repository.
 2. Never commit secrets. The deny-list lives only in the `PUBLIC_DENYLIST` secret and in `~/.config/public-denylist.txt`.
 3. Site changes go straight to `main` when the owner asks for them in the session. Deploy happens only after the owner reviews.
 4. Commits are authored by the owner only, with no AI co-author lines.
-5. Code, file names, docs and all site copy in English.
+5. Code, file names, docs, commits and skill names in English. Everything the reader sees on the site (copy, articles, diagrams, simulations, skill content) is in Brazilian Portuguese: the audience reads Portuguese.
 6. The site carries no personal identity: no owner name, photo, employer or personal links. It is kept by "volunteer contributors"; contact goes through /contribute/.
 
 ## Site
@@ -31,9 +31,9 @@ Rules for any AI agent working in this repository.
 
 ## Language
 
-- English only. There is no language switch; readers who want another language use the browser's translate.
-- Copy still uses `{ pt, en }` pairs and `<T />`, which renders `en` (falling back to `pt` for older content).
-- Every article ships with `slug.en.md` (the English version readers see) next to `slug.md` (Portuguese source with the full frontmatter). Diagrams, simulations (`content/interactives/`) and the ecosystem are in English.
+- Site copy is Brazilian Portuguese (`<html lang="pt-BR">`). Code, identifiers, comments and docs stay in English.
+- Copy uses `{ pt, en }` pairs and `<T />`, which renders `pt`. The `en` side and the `slug.en.md` files are kept only as reference and are not shown.
+- Articles are `slug.md` (Portuguese, full frontmatter). Diagrams, simulations (`content/interactives/`), the ecosystem and the skills in `content/skills/` are in Portuguese.
 
 ## Commands
 

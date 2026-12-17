@@ -16,8 +16,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { slug } = await params;
   const { meta } = getArticle(slug);
   return renderOgImage({
-    kicker: brand.name,
-    title: meta.en?.title ?? meta.title,
-    footer: `${brand.name} · ${meta.en?.readingTime ?? meta.readingTime} min read`,
+    kicker: meta.series ?? meta.tags.join(" · "),
+    title: meta.title,
+    footer: `${brand.name} · ${meta.readingTime} min de leitura`,
   });
 }

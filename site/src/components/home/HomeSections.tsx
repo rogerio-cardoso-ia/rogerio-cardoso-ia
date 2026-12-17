@@ -19,11 +19,7 @@ function Heading({ id, eyebrow, title, text }: { id: string; eyebrow: string; ti
 
 export function SkillsSection() {
   const skills = listSkills();
-  const install = [
-    "Install these agent skills. For each URL, download the file and save it as <your skills folder>/<name>/SKILL.md, keeping the content exactly as it is:",
-    ...skills.map((s) => `- ${siteUrl}/skills/${s.name}.md`),
-    "Then tell me which slash commands are available.",
-  ].join("\n");
+  const install = skillsCopy.install.replace("{list}", skills.map((s) => `- ${siteUrl}/skills/${s.name}.md`).join("\n"));
   return (
     <section id="skills" className="wrap home-section" aria-labelledby="skills-title">
       <Heading id="skills-title" eyebrow={skillsCopy.eyebrow} title={skillsCopy.title} text={skillsCopy.text} />
@@ -49,11 +45,11 @@ export function ContextSection() {
       <ul className="ctx-grid">
         {articles.map((a) => (
           <li key={a.slug} className="ctx-card">
-            <span className="card-series">{a.series ?? (a.category === "Tecnologia" ? "Tech" : a.category)}</span>
-            <h3><Link href={`/artigos/${a.slug}/`}>{a.en?.title ?? a.title}</Link></h3>
-            <p>{a.en?.description ?? a.description}</p>
+            <span className="card-series">{a.series ?? a.category}</span>
+            <h3><Link href={`/artigos/${a.slug}/`}>{a.title}</Link></h3>
+            <p>{a.description}</p>
             <div className="ctx-actions">
-              <span className="caption">{a.en?.readingTime ?? a.readingTime} min read</span>
+              <span className="caption">{a.readingTime} {contextCopy.minRead}</span>
               <CopyButton text={contextCopy.prompt.replace("{url}", `${siteUrl}/context/${a.slug}.md`)} label={contextCopy.copy} copiedLabel={contextCopy.copied} />
             </div>
           </li>

@@ -1,25 +1,25 @@
 ---
 name: flow-quiz
-description: Use when the reader wants to check whether they really understand a system flow (API call, event queue, saga, deploy pipeline). Runs a Socratic quiz, one question at a time, and ends with a short gap report.
+description: Use quando a pessoa quiser checar se entende de verdade um fluxo de sistema (chamada de API, fila de eventos, saga, pipeline de deploy). Faz um quiz socrático, uma pergunta por vez, e fecha com um relatório curto do que falta.
 ---
 
 # /flow-quiz
 
-Check understanding of a flow by making the reader explain it.
+Cheque o entendimento de um fluxo fazendo a pessoa explicar. Responda sempre em português do Brasil.
 
-## Steps
+## Passos
 
-1. Ask which flow to quiz. If a Reskill Trail context file exists (`/context/<slug>.md`), read it and quiz on that content only.
-2. Ask one question at a time, starting easy and getting harder:
-   - what happens first, and what triggers it;
-   - what each piece is responsible for;
-   - what breaks when one piece is slow, down or duplicated;
-   - how the team would notice in production.
-3. After each answer, do not lecture. Ask a follow-up that makes the reader find the gap ("and if the message arrives twice?").
-4. After 5 to 8 questions, stop and write a gap report: what they explained well, what is shaky, and the one thing to review next.
+1. Pergunte qual fluxo testar. Se existir um arquivo de contexto do Reskill Trail (`/context/<slug>.md`), leia e pergunte só sobre esse conteúdo.
+2. Faça uma pergunta por vez, da mais fácil para a mais difícil:
+   - o que acontece primeiro, e o que dispara;
+   - pelo que cada peça é responsável;
+   - o que quebra quando uma peça fica lenta, cai ou recebe em dobro;
+   - como o time perceberia isso em produção.
+3. Depois de cada resposta, não dê aula. Faça uma pergunta de seguimento que leve a pessoa a achar o buraco ("e se a mensagem chegar duas vezes?").
+4. Depois de 5 a 8 perguntas, pare e escreva um relatório: o que ela explicou bem, o que está frágil e a única coisa para revisar em seguida.
 
-## Rules
+## Regras
 
-- Never ask two questions in the same message.
-- Never reveal the expected answer before the reader tries.
-- Each new run uses new questions: vary the failure scenario and the angle.
+- Nunca faça duas perguntas na mesma mensagem.
+- Nunca revele a resposta esperada antes de a pessoa tentar.
+- Cada rodada usa perguntas novas: varie o cenário de falha e o ângulo.

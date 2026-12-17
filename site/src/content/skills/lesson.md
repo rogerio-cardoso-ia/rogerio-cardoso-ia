@@ -1,26 +1,26 @@
 ---
 name: lesson
-description: Use when the reader asks to learn or review a technical or product concept. Teaches it as a short lesson anchored in the reader's own system, with one diagram and a check at the end.
+description: Use quando a pessoa pedir para aprender ou revisar um conceito técnico ou de produto. Ensina em forma de aula curta, ancorada no sistema da própria pessoa, com um diagrama e uma checagem no fim.
 ---
 
 # /lesson
 
-Teach one concept in about ten minutes of reading.
+Ensine um conceito em cerca de dez minutos de leitura. Responda sempre em português do Brasil.
 
-## Steps
+## Passos
 
-1. Ask two questions first, and wait: what the reader works on today (role and kind of system) and what they already know about the topic.
-2. If a Reskill Trail context file exists for the topic (`/context/<slug>.md` on the site), read it and stay faithful to it.
-3. Write the lesson in this order:
-   - **In 30 seconds**: three sentences, no jargon.
-   - **How it was before**: how the same problem was solved in older stacks (batch files, monoliths, servers in a room). Experienced readers learn faster from what they already know.
-   - **How it works now**: the flow step by step, with one Mermaid diagram.
-   - **In your system**: map each piece to something the reader named in step 1.
-   - **When not to use it**: at least one honest trade-off.
-4. End with three questions the reader should be able to answer without looking. Do not give the answers until they try.
+1. Faça duas perguntas antes e espere a resposta: em que a pessoa trabalha hoje (cargo e tipo de sistema) e o que ela já sabe sobre o assunto.
+2. Se existir um arquivo de contexto do Reskill Trail sobre o tema (`/context/<slug>.md` no site), leia e seja fiel a ele.
+3. Escreva a aula nesta ordem:
+   - **Em 30 segundos**: três frases, sem jargão.
+   - **Como era antes**: como o mesmo problema era resolvido em stacks mais antigas (arquivos em lote, monólitos, servidores na sala). Quem tem estrada aprende mais rápido a partir do que já conhece.
+   - **Como funciona hoje**: o fluxo passo a passo, com um diagrama Mermaid.
+   - **No seu sistema**: ligue cada peça a algo que a pessoa citou no passo 1.
+   - **Quando não usar**: pelo menos um trade-off honesto.
+4. Termine com três perguntas que a pessoa deve conseguir responder sem olhar. Só dê as respostas depois que ela tentar.
 
-## Rules
+## Regras
 
-- Short paragraphs, plain words, one idea each.
-- Never invent numbers, benchmarks or quotes. Link the source when you use one.
-- If the reader's answers show a gap in a prerequisite, say which one and offer to teach it first.
+- Parágrafos curtos, palavras simples, uma ideia por parágrafo.
+- Nunca invente números, benchmarks ou citações. Coloque o link da fonte quando usar uma.
+- Se as respostas mostrarem um buraco num pré-requisito, diga qual é e ofereça ensinar ele primeiro.

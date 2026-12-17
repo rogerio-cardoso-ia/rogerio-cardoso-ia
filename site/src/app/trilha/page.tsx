@@ -5,8 +5,8 @@ import { trailCopy as c } from "@/content/trail";
 import { getTrails } from "@/lib/trail";
 
 export const metadata: Metadata = {
-  title: "My trail",
-  description: "Your own module, one step at a time and in order: the core first, the advanced only after it.",
+  title: "Minha trilha",
+  description: "Seu módulo, um passo de cada vez e em ordem: o essencial primeiro, o avançado só depois.",
 };
 
 export default function Trilha() {

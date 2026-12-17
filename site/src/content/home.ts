@@ -1,96 +1,100 @@
 // Copy for the home sections below the entry chat: newsletter, skills, articles, lab and roadmap.
-// English only. No personal identity: the site is kept by volunteer contributors.
+// Site copy is Brazilian Portuguese. No personal identity: the site is kept by volunteer contributors.
 
 export const newsletterCopy = {
-  title: "One short email when something new is out.",
-  text: "New articles, skills and simulations. No spam, no tracking.",
-  label: "Your email",
-  placeholder: "you@example.com",
-  send: "Subscribe",
-  sending: "Sending...",
-  done: "You're in. See you in the next one.",
-  invalid: "That email doesn't look right. Check it and try again.",
-  tooMany: "Too many tries in a row. Try again in an hour.",
-  failed: "Couldn't subscribe right now. Try again in a moment.",
-  privacy: "We keep only your email, use it only for this list and delete it when you ask through Contribute.",
+  title: "Um e-mail curto quando sair coisa nova.",
+  text: "Artigos, skills e simulações novas. Sem spam, sem rastreamento.",
+  label: "Seu e-mail",
+  placeholder: "voce@exemplo.com",
+  send: "Quero receber",
+  sending: "Enviando...",
+  done: "Pronto, você está na lista. Até o próximo.",
+  invalid: "Esse e-mail parece errado. Confira e tente de novo.",
+  tooMany: "Muitas tentativas seguidas. Tente de novo daqui a uma hora.",
+  failed: "Não deu para inscrever agora. Tente de novo em instantes.",
+  privacy: "Guardamos só o seu e-mail, usamos só para esta lista e apagamos quando você pedir pela página Contribuir.",
 };
 
 export const skillsCopy = {
   eyebrow: "Skills",
-  title: "Skills for your AI agent",
-  text: "Plain SKILL.md files that work in Claude, Cursor and any agent that reads skills. Copy the install request, paste it into your agent and it does the rest.",
-  copyInstall: "Copy install request",
-  copied: "Copied. Paste it into your agent.",
-  open: "Read the SKILL.md",
+  title: "Skills para o seu agente de IA",
+  text: "Arquivos SKILL.md simples, que funcionam no Claude, no Cursor e em qualquer agente que leia skills. Copie o pedido de instalação, cole no seu agente e ele faz o resto.",
+  copyInstall: "Copiar pedido de instalação",
+  copied: "Copiado. Cole no seu agente.",
+  open: "Ver o SKILL.md",
+  // {list} is replaced by one skill URL per line.
+  install:
+    "Instale estas skills de agente. Para cada URL, baixe o arquivo e salve como <sua pasta de skills>/<nome>/SKILL.md, sem mudar o conteúdo:\n{list}\nDepois me diga quais comandos ficaram disponíveis.",
 };
 
 export const contextCopy = {
-  eyebrow: "Articles",
-  title: "Read it, or hand it to your agent",
-  text: "Each article has a plain Markdown version. Copy the context, paste it into your agent and ask it to explain the idea with your own system, or to quiz you.",
-  copy: "Copy context",
-  copied: "Copied",
-  all: "See all articles →",
+  eyebrow: "Artigos",
+  title: "Leia, ou entregue para o seu agente",
+  text: "Cada artigo tem uma versão em Markdown puro. Copie o contexto, cole no seu agente e peça para ele explicar a ideia com o seu próprio sistema, ou para te testar.",
+  copy: "Copiar contexto",
+  copied: "Copiado",
+  minRead: "min de leitura",
+  all: "Ver todos os artigos →",
   // {url} is replaced by the article's /context/<slug>.md address.
   prompt:
-    "Read {url} and use it as context. Then explain the idea with an example from the system I work on (ask me about it first), and finish with 3 questions to check that I understood. Don't give the answers until I try.",
+    "Leia {url} e use como contexto. Depois explique a ideia com um exemplo do sistema em que eu trabalho (me pergunte sobre ele antes) e termine com 3 perguntas para ver se eu entendi. Não dê as respostas antes de eu tentar.",
 };
 
 export const labCopy = {
-  eyebrow: "Lab",
-  title: "Hands-on simulations and experiments",
-  text: "Click through how real systems behave, break them on purpose and see what holds. Experiments still in progress are marked.",
-  live: "Live",
-  soon: "In progress",
+  eyebrow: "Laboratório",
+  title: "Simulações e experimentos na prática",
+  text: "Clique e veja como sistemas de verdade se comportam, quebre de propósito e veja o que aguenta. Experimentos ainda em andamento estão marcados.",
+  live: "No ar",
+  soon: "Em andamento",
 };
 
 // href points to a page on this site; items without href are experiments still in progress.
 export const labItems: { title: string; text: string; tags: string[]; href?: string; cta?: string }[] = [
   {
-    title: "One click, start to finish",
-    text: "Follow a Checkout click through DNS, CDN, load balancer, pods, BFF, services and an event queue. Switch scenarios to see what fails and how each piece holds up.",
-    tags: ["Simulation", "Architecture"],
+    title: "Um clique, do começo ao fim",
+    text: "Acompanhe um clique em Finalizar compra passando por DNS, CDN, load balancer, pods, BFF, serviços e fila de eventos. Troque o cenário para ver o que falha e como cada peça segura.",
+    tags: ["Simulação", "Arquitetura"],
     href: "/ecossistema/",
-    cta: "Open the simulation",
+    cta: "Abrir a simulação",
   },
   {
-    title: "Strangler Fig switch",
-    text: "Put a facade in front of a legacy system and move routes to the new one, with a way back at every step.",
-    tags: ["Simulation", "Legacy"],
+    title: "Virada com Strangler Fig",
+    text: "Coloque uma fachada na frente do legado e passe rotas para o sistema novo, com caminho de volta em cada passo.",
+    tags: ["Simulação", "Legado"],
     href: "/artigos/strangler-fig/",
-    cta: "Try it",
+    cta: "Testar",
   },
   {
-    title: "Saga under failure",
-    text: "A distributed purchase where one step fails halfway, and the compensations that undo the rest.",
-    tags: ["Simulation", "Events"],
+    title: "Saga sob falha",
+    text: "Uma compra distribuída em que um passo falha no meio, e as compensações que desfazem o resto.",
+    tags: ["Simulação", "Eventos"],
     href: "/artigos/saga-pattern/",
-    cta: "Try it",
+    cta: "Testar",
   },
   {
-    title: "Outbox, never lose an event",
-    text: "Save the data and the event in the same transaction, then watch the relay publish it even after a crash.",
-    tags: ["Simulation", "Events"],
+    title: "Outbox, sem perder evento",
+    text: "Grave o dado e o evento na mesma transação e veja o publicador entregar mesmo depois de uma queda.",
+    tags: ["Simulação", "Eventos"],
     href: "/artigos/outbox-pattern/",
-    cta: "Try it",
+    cta: "Testar",
   },
   {
-    title: "Golden sample migration",
-    text: "Migrate a legacy codebase by hand-building one complete reference slice with tests first, then letting AI replicate the pattern slice by slice.",
-    tags: ["Method", "Legacy", "AI"],
+    title: "Migração com golden sample",
+    text: "Migrar um legado construindo à mão uma fatia de referência completa, com testes, e só depois deixar a IA replicar o padrão fatia por fatia.",
+    tags: ["Método", "Legado", "IA"],
   },
   {
-    title: "From messages to orders",
-    text: "A chat assistant that turns customer messages into structured orders for small local shops, using order history to resolve vague requests.",
-    tags: ["AI", "Chatbot"],
+    title: "De mensagens a pedidos",
+    text: "Um assistente de chat que transforma mensagens de clientes em pedidos organizados para o comércio local, usando o histórico para entender pedidos vagos.",
+    tags: ["IA", "Chatbot"],
   },
 ];
 
 export const roadmapCopy = {
   eyebrow: "Roadmap",
-  title: "From legacy to AI, in seven questions",
-  text: "For people who know how systems used to work and want to catch up without starting over. Each stage answers one question; each topic is one short read.",
-  soon: "soon",
-  cta: "Get my own module",
-  full: "See the full cycle →",
+  title: "Do legado à IA, em sete perguntas",
+  text: "Para quem sabe como os sistemas funcionavam e quer se atualizar sem começar do zero. Cada etapa responde uma pergunta; cada tópico é uma leitura curta.",
+  soon: "em breve",
+  cta: "Montar meu módulo",
+  full: "Ver o ciclo completo →",
 };

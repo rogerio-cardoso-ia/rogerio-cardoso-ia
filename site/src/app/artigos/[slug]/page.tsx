@@ -13,7 +13,7 @@ import { CodeCopy } from "@/components/article/CodeCopy";
 import { EcosystemTrail } from "@/components/article/EcosystemTrail";
 import { TrailGate } from "@/components/trail/TrailGate";
 import { getTrails } from "@/lib/trail";
-import { formatDate, getArticle, getArticleEn, getDiagram, listArticles, type TocItem } from "@/lib/articles";
+import { formatDate, getArticle, getDiagram, listArticles, type TocItem } from "@/lib/articles";
 import { formatDateIn, type Lang, pick } from "@/lib/i18n";
 import { ui } from "@/content/ui-copy";
 
@@ -29,8 +29,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const { meta } = getArticle(slug);
-  const title = meta.en?.title ?? meta.title;
-  const description = meta.en?.description ?? meta.description;
+  const title = meta.title;
+  const description = meta.description;
   return { title, description, openGraph: { type: "article", title, description } };
 }
 
@@ -39,7 +39,6 @@ type Version = { title: string; description: string; summary?: string[]; take?: 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const { meta, html, toc } = getArticle(slug);
-  const enBody = getArticleEn(slug);
   // Visual-first articles: diagram, three takeaways, full text collapsed. Single centered column, no side index.
   const visual = Boolean((meta.diagram || meta.interactive) && meta.summary);
   const Interactive = meta.interactive ? INTERACTIVES[meta.interactive] : null;
@@ -50,9 +49,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   );
 
   const pt: Version = { ...meta, html, toc };
-  const en: Version | null = meta.en && enBody ? { ...meta.en, readingTime: meta.en.readingTime ?? meta.readingTime, summary: meta.en.summary ?? meta.summary, html: enBody.html, toc: enBody.toc } : null;
   const date = { pt: formatDate(meta.date), en: formatDateIn(meta.date, "en") };
-  const seriesEn: Record<string, string> = { Tecnologia: "Technology", Fundamentos: "Fundamentals", Carreira: "Career" };
   const series = meta.series ?? meta.category;
   const trails = getTrails();
 
@@ -61,7 +58,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     const say = (t: { pt: string; en?: string }) => pick(t, lang);
     return (
       <>
-        <p className="article-meta">{lang === "en" ? seriesEn[series] ?? series : series}, {date[lang]}, {v.readingTime} {say(ui.minRead)}</p>
+        <p className="article-meta">{series}, {date[lang]}, {v.readingTime} {say(ui.minRead)}</p>
         <h1>{v.title}</h1>
         {visual ? (
           <>
@@ -95,32 +92,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <article className="article w-full min-w-0">
           <BackToContext />
           <TrailGate trails={trails} slug={slug} place="top" />
-          {en ? (
-            // Both versions ship in the HTML; CSS shows the one in <html data-lang>. The animated diagram is in Portuguese for now.
-            <>
-              <div data-l="pt" lang="pt-BR">{body(pt, "pt", true)}</div>
-              <div data-l="en" lang="en">{body(en, "en", true)}</div>
-            </>
-          ) : (
-            <>
-              <p className="lang-note" data-l="en" lang="en">{ui.ptOnlyNote.en}</p>
-              {body(pt, "pt", true)}
-            </>
-          )}
+          {body(pt, "pt", true)}
           <TrailGate trails={trails} slug={slug} place="bottom" />
           <EcosystemTrail slug={slug} trails={trails} />
           <CodeCopy />
         </article>
         {!visual && (
           <aside className="hidden lg:block">
-            {en ? (
-              <>
-                <div data-l="pt"><ArticleToc items={pt.toc} label={ui.inThisArticle.pt} /></div>
-                <div data-l="en"><ArticleToc items={en.toc} label={ui.inThisArticle.en} /></div>
-              </>
-            ) : (
-              <ArticleToc items={pt.toc} label={ui.inThisArticle.pt} />
-            )}
+            <ArticleToc items={pt.toc} label={ui.inThisArticle.pt} />
           </aside>
         )}
       </main>

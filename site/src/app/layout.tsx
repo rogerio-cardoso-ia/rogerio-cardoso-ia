@@ -18,19 +18,19 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: `${brand.name} | ${brand.tagline}`, template: `%s | ${brand.name}` },
   description: brand.description,
-  openGraph: { type: "website", locale: "en_US", siteName: brand.name },
+  openGraph: { type: "website", locale: "pt_BR", siteName: brand.name },
   twitter: { card: "summary_large_image" },
   alternates: { types: { "application/rss+xml": "/feed.xml" } },
 };
 
 export const viewport: Viewport = { themeColor: "#09090B" };
 
-const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: brand.name, url: siteUrl, description: brand.description, inLanguage: "en" });
+const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: brand.name, url: siteUrl, description: brand.description, inLanguage: "pt-BR" });
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // English only (lib/i18n.ts). data-lang stays for the CSS that hides Portuguese copies of bilingual articles.
-    <html lang="en" data-lang="en" suppressHydrationWarning>
+    // Site copy in Portuguese (lib/i18n.ts). data-lang stays for the CSS that hides language-tagged copies.
+    <html lang="pt-BR" data-lang="pt" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: trailBootScript }} />
       </head>

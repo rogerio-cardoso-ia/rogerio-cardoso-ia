@@ -45,7 +45,7 @@ export function RankingBoard() {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="rank-tabs" role="group" aria-label={c.pickRole.en}>
+      <div className="rank-tabs" role="group" aria-label={c.pickRole.pt}>
         {trailRoles.map((r) => (
           <button key={r.id} type="button" className="rank-tab" aria-pressed={role === r.id} onClick={() => setRole(r.id)}>
             <T t={r.label} />

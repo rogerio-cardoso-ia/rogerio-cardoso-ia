@@ -4,7 +4,7 @@ import { ContributeForm } from "@/components/ranking/ContributeForm";
 import { contributeCopy as c } from "@/content/ui-copy";
 
 export const metadata: Metadata = {
-  title: "Contribute",
+  title: "Contribuir",
   description: "Ideas, suggestions, volunteering or a message to the people who keep this site.",
 };
 

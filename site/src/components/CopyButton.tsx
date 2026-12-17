@@ -19,7 +19,7 @@ export function CopyButton({ text, label, copiedLabel, className }: { text: stri
   return (
     <button type="button" onClick={onClick} className={cn("copy-btn", className)} data-state={state}>
       {state === "copied" ? <Check className="size-4" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
-      <span aria-live="polite">{state === "copied" ? copiedLabel : state === "failed" ? "Copy failed" : label}</span>
+      <span aria-live="polite">{state === "copied" ? copiedLabel : state === "failed" ? "Não deu para copiar" : label}</span>
     </button>
   );
 }

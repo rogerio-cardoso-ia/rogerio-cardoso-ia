@@ -1,17 +1,16 @@
-// The site is English only: readers who want another language use the browser's translate.
-// Copy still lives as { pt, en } pairs (older content has only `pt`), and every helper here
-// picks the English side, falling back to Portuguese when there is no English yet.
+// Site copy is Brazilian Portuguese: the audience reads Portuguese. Code, names and docs stay in English.
+// Copy lives as { pt, en } pairs; `pt` is what shows. `en` is kept only as a reference for older content.
 
 export type Lang = "pt" | "en";
 
-/** A piece of copy. `en` is what shows; `pt` is the fallback for older content without English. */
+/** A piece of copy. `pt` is what shows. */
 export type L = { pt: string; en?: string };
 
-export const readLang = (): Lang => "en";
+export const readLang = (): Lang => "pt";
 
 /** Plain string for attributes (aria-label, title). */
-export const pick = (t: L, _lang: Lang = "en"): string => t.en ?? t.pt;
+export const pick = (t: L, _lang: Lang = "pt"): string => t.pt;
 
-export function formatDateIn(iso: string, _lang: Lang = "en"): string {
-  return new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" });
+export function formatDateIn(iso: string, _lang: Lang = "pt"): string {
+  return new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
 }

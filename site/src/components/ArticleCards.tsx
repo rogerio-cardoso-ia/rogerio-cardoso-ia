@@ -26,9 +26,9 @@ export function ArticleCards({ articles }: { articles: ArticleMeta[] }) {
             </div>
             <div className="card-body">
               <span className="card-series">{a.series ?? a.category}</span>
-              <span className="card-title"><T pt={a.title} en={a.en?.title} />{!a.en && <span className="lang-tag" data-l="en">{ui.ptOnly.en}</span>}</span>
+              <span className="card-title"><T pt={a.title} en={a.en?.title} /></span>
               <span className="card-desc"><T pt={a.description} en={a.en?.description} /></span>
-              <span className="card-meta"><T pt={formatDate(a.date)} en={formatDateIn(a.date, "en")} />, {a.en?.readingTime ?? a.readingTime} <T t={ui.minRead} /></span>
+              <span className="card-meta"><T pt={formatDate(a.date)} en={formatDateIn(a.date, "en")} />, {a.readingTime} <T t={ui.minRead} /></span>
             </div>
           </Link>
         );

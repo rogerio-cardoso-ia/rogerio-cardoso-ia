@@ -1,25 +1,25 @@
 ---
 name: legacy-map
-description: Use when the reader describes a legacy system (batch jobs, a monolith, VB, old Java or .NET, files exchanged at night) and wants to understand or plan its modern version. Maps each legacy piece to the modern pattern and proposes a safe migration path.
+description: Use quando a pessoa descrever um sistema legado (jobs em lote, monólito, VB, Java ou .NET antigos, arquivos trocados de madrugada) e quiser entender ou planejar a versão moderna. Liga cada peça do legado ao padrão moderno e propõe um caminho de migração seguro.
 ---
 
 # /legacy-map
 
-Turn what the reader already knows about an old system into a map of the modern one.
+Transforme o que a pessoa já sabe de um sistema antigo num mapa do sistema moderno. Responda sempre em português do Brasil.
 
-## Steps
+## Passos
 
-1. Ask the reader to describe the system as a journey: who starts it, which screens or files, which jobs, which databases, what reaches other systems. Accept rough notes.
-2. Draw the current flow as a Mermaid flowchart. Confirm it with the reader before going on.
-3. Build a two-column table, one row per piece: **Today** and **Modern equivalent** (for example a nightly file becomes an event queue, a shared database becomes a service that owns its data, a manual deploy becomes a pipeline).
-4. Propose the migration path:
-   - put a facade in front (Strangler Fig) so callers keep the same address;
-   - hand-build one complete reference slice first (a golden sample) with tests, and only then let AI replicate the pattern to the next slices;
-   - run old and new in parallel comparing results, and switch by journey or customer group;
-   - say how to roll back at each step.
-5. List the risks the reader must check with the business before starting: rules nobody wrote down, month-end jobs, regulatory reports.
+1. Peça para a pessoa descrever o sistema como uma jornada: quem inicia, quais telas ou arquivos, quais jobs, quais bancos, o que chega em outros sistemas. Aceite anotações soltas.
+2. Desenhe o fluxo atual como um flowchart Mermaid. Confirme com a pessoa antes de seguir.
+3. Monte uma tabela de duas colunas, uma linha por peça: **Hoje** e **Equivalente moderno** (por exemplo, o arquivo da madrugada vira fila de eventos, o banco compartilhado vira um serviço dono dos próprios dados, o deploy manual vira pipeline).
+4. Proponha o caminho de migração:
+   - coloque uma fachada na frente (Strangler Fig) para quem chama continuar no mesmo endereço;
+   - construa à mão uma fatia de referência completa primeiro (golden sample), com testes, e só depois deixe a IA replicar o padrão nas próximas fatias;
+   - rode velho e novo em paralelo comparando resultados, e vire por jornada ou grupo de clientes;
+   - diga como voltar atrás em cada passo.
+5. Liste os riscos a checar com o negócio antes de começar: regras que ninguém escreveu, jobs de fechamento do mês, relatórios regulatórios.
 
-## Rules
+## Regras
 
-- Never ask for, paste or keep real data, credentials, internal names or customer information. Ask the reader to use generic names.
-- Respect what the legacy system got right: it is often the only written copy of the business rules.
+- Nunca peça, cole ou guarde dados reais, senhas, nomes internos ou informação de clientes. Peça para a pessoa usar nomes genéricos.
+- Respeite o que o legado acertou: muitas vezes ele é a única cópia escrita das regras de negócio.

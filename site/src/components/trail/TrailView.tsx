@@ -102,7 +102,7 @@ function TrailBoard({ trails }: { trails: Trails }) {
           <p className="trail-now-label"><T t={c.now} /> · {step.readingTime} <T t={c.minutes} /></p>
           <h2>{stepTitle(step)}</h2>
           <ol className="trail-summary">
-            {(step.summary.en ?? step.summary.pt).map((s) => <li key={s}>{s}</li>)}
+            {step.summary.pt.map((s) => <li key={s}>{s}</li>)}
           </ol>
           <div className="trail-actions">
             <Link className="btn btn-primary" href={`/artigos/${step.slug}/`}>

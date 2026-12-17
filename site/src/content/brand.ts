@@ -2,9 +2,9 @@
 export const brand = {
   name: "Reskill Trail",
   mark: "RT",
-  tagline: "Tech changes all the time. Get back on track, one step at a time.",
+  tagline: "A tecnologia muda o tempo todo. Volte para o jogo, um passo de cada vez.",
   description:
-    "A free, anonymous study trail for devs, QAs, tech leads, managers, PMs and agile folks: answer a short chat, get your own module, finish the core before the advanced, and climb the anonymous ranking of your role.",
+    "Uma trilha de estudo gratuita e anônima para devs, QAs, tech leads, gestores, PMs e agilistas: responda um chat curto, receba seu módulo, faça o essencial antes do avançado e suba no ranking anônimo do seu cargo.",
 };
 
 // Public by design: the publishable key only reaches the RPCs in supabase/migrations

@@ -5,7 +5,7 @@ import { rankingCopy as c } from "@/content/ui-copy";
 
 export const metadata: Metadata = {
   title: "Ranking",
-  description: "Anonymous ranking by role: nicknames only, scored by how much of the role's trail each one finished.",
+  description: "Ranking anônimo por cargo: só apelidos, pontuado por quanto da trilha do cargo cada um já fez.",
 };
 
 export default function Ranking() {
