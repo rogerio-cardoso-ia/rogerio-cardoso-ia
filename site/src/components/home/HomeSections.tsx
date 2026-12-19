@@ -28,7 +28,7 @@ export function SkillsSection() {
         {skills.map((s) => (
           <li key={s.name}>
             <code className="skill-cmd">/{s.name}</code>
-            <p>{s.description}</p>
+            <p>{skillsCopy.summaries[s.name] ?? s.description}</p>
             <a href={`/skills/${s.name}.md`} className="skill-link">{skillsCopy.open} <ArrowUpRight className="size-4" aria-hidden="true" /></a>
           </li>
         ))}

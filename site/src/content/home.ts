@@ -18,10 +18,21 @@ export const newsletterCopy = {
 export const skillsCopy = {
   eyebrow: "Skills",
   title: "Skills para o seu agente de IA",
-  text: "Arquivos SKILL.md simples, que funcionam no Claude, no Cursor e em qualquer agente que leia skills. Copie o pedido de instalação, cole no seu agente e ele faz o resto.",
+  text: "Arquivos SKILL.md simples, em inglês, que funcionam no Claude, no Cursor e em qualquer agente que leia skills. O agente responde no idioma em que você escrever. Copie o pedido de instalação, cole no seu agente e ele faz o resto.",
   copyInstall: "Copiar pedido de instalação",
   copied: "Copiado. Cole no seu agente.",
   open: "Ver o SKILL.md",
+  // Portuguese card text. The SKILL.md files themselves are in English.
+  summaries: {
+    "discovery-grill":
+      "Use antes de construir uma funcionalidade, produto ou ferramenta interna nova. Questiona a ideia com perguntas anti-viés sobre o problema, os dados, o custo, a segurança e como medir, e escreve um resumo de decisão de uma página.",
+    "flow-quiz":
+      "Use quando quiser checar se entende de verdade um fluxo de sistema (chamada de API, fila de eventos, saga, pipeline de deploy). Faz um quiz socrático, uma pergunta por vez, e fecha com um relatório curto do que falta.",
+    "legacy-map":
+      "Use quando descrever um sistema legado (jobs em lote, monólito, VB, Java ou .NET antigos, arquivos trocados de madrugada) e quiser planejar a versão moderna. Liga cada peça ao padrão moderno e propõe um caminho de migração seguro.",
+    lesson:
+      "Use quando quiser aprender ou revisar um conceito técnico ou de produto. Ensina em forma de aula curta, ancorada no seu próprio sistema, com um diagrama e uma checagem no fim.",
+  } as Record<string, string>,
   // {list} is replaced by one skill URL per line.
   install:
     "Instale estas skills de agente. Para cada URL, baixe o arquivo e salve como <sua pasta de skills>/<nome>/SKILL.md, sem mudar o conteúdo:\n{list}\nDepois me diga quais comandos ficaram disponíveis.",
