@@ -37,8 +37,8 @@
   --color-slate-900: var(--slate-900);
   --color-slate-950: var(--slate-950);
 
-  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
-  --font-hand: "IBM Plex Sans", system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-hand: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
@@ -79,9 +79,9 @@ TYPE: IBM Plex Sans for text, IBM Plex Mono for data, tags and status.
   --green: #10B981;
   --ok: #34D399;
   --warn: #FBBF24;
-  --font-display: "IBM Plex Sans", system-ui, sans-serif;
-  --font-body: "IBM Plex Sans", system-ui, sans-serif;
-  --font-hand: "IBM Plex Sans", system-ui, sans-serif;
+  --font-display: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-hand: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   --wrap: 1180px;
   --radius: 20px;
@@ -159,7 +159,7 @@ button.btn { font: inherit; font-weight: 700; cursor: pointer; }
   font-family: var(--font-hand); font-weight: 700; font-size: 22px; color: var(--ink);
   transform: rotate(-4deg); box-shadow: var(--shadow-note); border-radius: 3px;
 }
-.brand-name { font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: -0.01em; }
+.brand-name { font-family: var(--font-display); font-weight: 650; font-size: 20px; letter-spacing: -0.01em; }
 .nav { display: flex; align-items: center; gap: 28px; font-size: 16px; font-weight: 500; }
 .nav a { color: var(--ink-2); text-decoration: none; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 8px; }
@@ -814,7 +814,7 @@ html:not([data-trail="on"]) .only-trail { display: none !important; }
 
 /* Home sections below the chat: newsletter, skills, articles with context, lab, roadmap */
 .home-section { padding-block: clamp(48px, 7vw, 88px); border-top: 1px solid var(--line); scroll-margin-top: 80px; }
-.home-h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; letter-spacing: -0.02em; }
+.home-h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 650; letter-spacing: -0.02em; }
 .home-section .intro { margin-bottom: 28px; }
 .home-more { margin-top: 24px; font-weight: 700; }
 
@@ -993,3 +993,7 @@ html.light .eco-steps .is-here a > span:first-child { color: #FFFFFF; }
 html.light .spot::after { background: radial-gradient(420px circle at var(--x, -999px) var(--y, -999px), rgba(2, 132, 199, 0.06), transparent 45%); }
 html.light .metal { background: linear-gradient(180deg, #0F172A 30%, #475569); -webkit-background-clip: text; background-clip: text; }
 html.light .prose .code-block pre { color: #E2E8F0; }
+
+/* Shared visual standard with the Product Engineer study site: Inter with the same
+   font features and smoothing. */
+body { font-feature-settings: "cv11", "ss01", "calt"; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }

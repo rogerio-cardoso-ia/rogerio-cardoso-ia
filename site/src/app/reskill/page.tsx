@@ -23,7 +23,7 @@ export default function Reskill() {
         <HeroBackground />
         <main id="top" className="relative mx-auto max-w-[720px] px-4 pb-12 pt-10 sm:px-6 md:pt-16">
           <p className="eyebrow">{product.name}</p>
-          <h1 className="metal mt-2 text-[clamp(30px,5.4vw,48px)] font-extrabold leading-[1.08] tracking-[-0.03em] text-balance">
+          <h1 className="metal mt-2 text-[clamp(30px,5.4vw,48px)] font-semibold leading-[1.05] tracking-[-0.03em] text-balance">
             <T t={c.title} />
           </h1>
           <p className="mt-3 text-[17px] leading-relaxed text-slate-600 text-pretty"><T t={c.lead} /></p>

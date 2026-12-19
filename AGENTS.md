@@ -46,3 +46,12 @@ npm ci
 npm run dev     # local preview
 npm run build   # static export to site/out
 ```
+
+## Shared visual standard
+
+This site and the other personal site (rogerio-cardoso-ia and productengineer) follow one standard. Change both together.
+
+- Fonts: Inter Variable for text and headings, IBM Plex Mono for code and small labels. Headings semibold (600 to 650), never extrabold.
+- Dark theme by default, light theme as an option.
+- Footer: owner name, one-line bio ("Engenheiro de software há mais de uma década. Sempre estudando IA, e agora Product Engineering e Forward Deployed Engineering."), credentials with a graduation cap icon (Engenheiro de Computação; MBA em Engenharia de Software, USP/ESALQ; Curso avançado de IA, FIAP), then link tiles with the brand color icon. On phones LinkedIn and GitHub side by side and the third link full width; wider screens one row.
+- Each site links to the other in the footer.

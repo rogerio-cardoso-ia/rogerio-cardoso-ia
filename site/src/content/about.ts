@@ -7,7 +7,7 @@ export const aboutHero = {
   eyebrow: "Rogério Cardoso de Oliveira",
   title: "Engenheiro de software, estudando IA e produto em público.",
   lead:
-    "Mais de 10 anos construindo e mantendo sistemas, do VBA e .NET ao Java, Python e IA. Hoje estudo Product Engineering e Forward Deployed Engineering e construo ferramentas de IA para o meu próprio trabalho. Aqui ficam os projetos, as ferramentas e o que escrevo.",
+    "Mais de uma década construindo e mantendo sistemas, do VBA e .NET ao Java, Python e IA. Hoje estudo Product Engineering e Forward Deployed Engineering e construo ferramentas de IA para o meu próprio trabalho. Aqui ficam os projetos, as ferramentas e o que escrevo.",
   ctaProjects: "Ver projetos",
   ctaTools: "Ferramentas de IA",
 };
@@ -41,7 +41,7 @@ export const projects: Card[] = [
   },
   {
     title: "De mensagens a pedidos",
-    text: "TCC do MBA em Engenharia de Software (USP/Esalq): um assistente de chat que transforma mensagens de clientes em pedidos organizados para o comércio local, usando o histórico para entender pedidos vagos.",
+    text: "TCC do MBA em Engenharia de Software (USP/ESALQ): um assistente de chat que transforma mensagens de clientes em pedidos organizados para o comércio local, usando o histórico para entender pedidos vagos.",
     tags: ["Python", "LLM", "Arquitetura hexagonal"],
     status: "Em andamento",
     live: false,

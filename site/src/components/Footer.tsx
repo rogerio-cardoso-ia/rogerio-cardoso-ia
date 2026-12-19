@@ -39,7 +39,7 @@ export function Footer() {
     <footer className="border-t border-slate-200">
       <div className="mx-auto flex max-w-[1180px] flex-col gap-8 px-4 py-12 sm:px-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-xl font-bold tracking-tight text-navy">{owner.name}</p>
+          <p className="text-xl font-semibold tracking-tight text-navy">{owner.name}</p>
           <p className="mt-1 max-w-md text-sm leading-relaxed text-slate-600">{owner.bio}</p>
           <ul className="mt-4 space-y-1.5 text-sm text-navy">
             {owner.credentials.map((c) => (
@@ -52,14 +52,16 @@ export function Footer() {
               </li>
             ))}
           </ul>
-          <ul className="mt-6 flex flex-wrap gap-3">
-            {LINKS.map((l) => (
-              <li key={l.label}>
+          {/* Same pattern as the Product Engineer study site: on phones LinkedIn and GitHub side by side,
+              the last link full width below; wider screens: one row. */}
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+            {LINKS.map((l, i) => (
+              <li key={l.label} className={i === LINKS.length - 1 ? "col-span-2" : undefined}>
                 <a
                   href={l.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 rounded-xl border border-slate-200 py-2 pl-2 pr-4 text-sm font-semibold text-navy no-underline transition-colors hover:border-engine hover:text-navy"
+                  className="flex w-full items-center gap-2.5 rounded-xl border border-slate-200 py-2 pl-2 pr-4 text-sm font-medium text-navy no-underline transition-colors hover:border-engine hover:text-navy"
                 >
                   <span className={`grid size-8 place-items-center rounded-lg ${l.tile}`}>{l.icon}</span>
                   {l.label}

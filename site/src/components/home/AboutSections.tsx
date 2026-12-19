@@ -46,7 +46,7 @@ export function AboutHero() {
   return (
     <main id="top" className="relative mx-auto max-w-[760px] px-4 pb-14 pt-10 sm:px-6 md:pt-16">
       <p className="eyebrow">{aboutHero.eyebrow}</p>
-      <h1 className="metal mt-2 text-[clamp(30px,5.4vw,48px)] font-extrabold leading-[1.08] tracking-[-0.03em] text-balance">
+      <h1 className="metal mt-2 text-[clamp(30px,5.4vw,48px)] font-semibold leading-[1.05] tracking-[-0.03em] text-balance">
         {aboutHero.title}
       </h1>
       <p className="mt-4 text-[17px] leading-relaxed text-slate-600 text-pretty">{aboutHero.lead}</p>

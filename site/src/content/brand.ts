@@ -5,7 +5,7 @@ export const brand = {
   mark: "RC",
   tagline: "Engenharia de software, produto e IA, estudados em público.",
   description:
-    "Site pessoal de Rogério Cardoso de Oliveira: engenheiro de software há mais de 10 anos, estudando IA, Product Engineering e Forward Deployed Engineering. Projetos, ferramentas de IA que criei e artigos.",
+    "Site pessoal de Rogério Cardoso de Oliveira: engenheiro de software há mais de uma década, estudando IA, Product Engineering e Forward Deployed Engineering. Projetos, ferramentas de IA que criei e artigos.",
 };
 
 export const product = {
