@@ -1,0 +1,7 @@
+# Gitleaks config for public-guard. Extends the default rules.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Supabase publishable key: public by design, it only reaches the RPCs in site/supabase/migrations (private schema, RLS deny-all)."
+regexes = ['''sb_publishable_[A-Za-z0-9_-]+''']

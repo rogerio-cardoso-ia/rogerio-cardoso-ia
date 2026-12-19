@@ -11,7 +11,7 @@ Rules for any AI agent working in this repository.
 
 1. Never add employer names, internal system names, client names, internal domains, screenshots, logs or real data.
 2. Never commit secrets. The deny-list lives only in the `PUBLIC_DENYLIST` secret and in `~/.config/public-denylist.txt`.
-3. Site changes go straight to `main` when the owner asks for them in the session. Deploy happens only after the owner reviews.
+3. Site changes go straight to `main` when the owner asks for them in the session. Every push to `main` builds and deploys to production through Cloudflare Workers Builds (`npx wrangler deploy`).
 4. Commits are authored by the owner only, with no AI co-author lines.
 5. Code, file names, docs, commits and skill names in English. Everything the reader sees on the site (copy, articles, diagrams, simulations, skill cards) is in Brazilian Portuguese: the audience reads Portuguese. The agent skills themselves (`site/src/content/skills/*.md`) are in English and tell the agent to reply in the user's language; their Portuguese card text lives in `skillsCopy.summaries` in `home.ts`.
 6. The site is the owner's personal site. The home presents the owner, projects and personal AI tools (`site/src/content/about.ts`); the footer keeps name, education and public links (`site/src/content/owner.ts`). Never an employer, photo or contact data; contact goes through /contribute/. Private repos are listed as "Privado" with no link.
