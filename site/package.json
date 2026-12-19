@@ -24,7 +24,7 @@
     "cmdk": "^1.1.1",
     "framer-motion": "^14.14.0",
     "lucide-react": "^1.85.0",
-    "marked": "^15.0.12",
+    "marked": "^18.4.2",
     "next": "^16.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
