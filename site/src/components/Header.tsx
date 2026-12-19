@@ -12,22 +12,25 @@ import { brand } from "@/content/brand";
 import { CommandMenu, type SearchItem } from "@/components/CommandMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
-// Lean header: the owner's name and one menu. Home is the personal site; Reskill Trail is a project inside it.
-const main: { href: string; label: L }[] = [
+// Lean header with two groups: the owner's personal site, then the Reskill Trail product.
+const personal: { href: string; label: L }[] = [
   { href: "/", label: ui.home },
-  { href: "/reskill/", label: { pt: "Reskill Trail", en: "Reskill Trail" } },
-  { href: "/trilha/", label: ui.myTrail },
-  { href: "/ranking/", label: ui.ranking },
-  { href: "/contribute/", label: ui.contribute },
-];
-const more: { href: string; label: L }[] = [
   { href: "/#projetos", label: { pt: "Projetos", en: "Projects" } },
   { href: "/#ferramentas", label: { pt: "Ferramentas de IA", en: "AI tools" } },
+  { href: "/artigos/", label: { pt: "Artigos", en: "Articles" } },
+  { href: "/contribute/", label: { pt: "Contato", en: "Contact" } },
+];
+const reskill: { href: string; label: L }[] = [
+  { href: "/reskill/", label: { pt: "Começar a trilha", en: "Start the trail" } },
+  { href: "/trilha/", label: ui.myTrail },
+  { href: "/ranking/", label: ui.ranking },
   { href: "/reskill/#skills", label: { pt: "Skills", en: "Skills" } },
   { href: "/reskill/#lab", label: { pt: "Laboratório", en: "Lab" } },
-  { href: "/reskill/#roadmap", label: { pt: "Roadmap", en: "Roadmap" } },
-  { href: "/ecossistema/", label: ui.ecosystem },
-  { href: "/artigos/", label: ui.allArticles },
+];
+// Desktop bar: the personal sections plus one entry point to the product.
+const desktop: { href: string; label: L }[] = [
+  ...personal.slice(1, 4),
+  { href: "/reskill/", label: { pt: "Reskill Trail", en: "Reskill Trail" } },
 ];
 
 export function Header({ articles }: { articles: SearchItem[] }) {
@@ -40,7 +43,7 @@ export function Header({ articles }: { articles: SearchItem[] }) {
           href={l.href}
           aria-current={current ? "page" : undefined}
           className={cn(
-            "rounded-xl px-3 py-3 text-lg font-semibold text-navy hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-accent",
+            "rounded-xl px-3 py-2.5 text-base font-medium text-navy hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-accent",
             current && "bg-slate-100",
           )}
         >
@@ -59,10 +62,10 @@ export function Header({ articles }: { articles: SearchItem[] }) {
           >
             {brand.mark}
           </span>
-          <span className="truncate text-lg font-extrabold tracking-tight text-navy">{brand.name}</span>
+          <span className="truncate text-lg font-semibold tracking-tight text-navy">{brand.name}</span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-          {main.slice(1).map((l) => (
+          {desktop.map((l) => (
             <Link
               key={l.href}
               href={l.href}
@@ -87,11 +90,17 @@ export function Header({ articles }: { articles: SearchItem[] }) {
             <Menu className="size-6" strokeWidth={1.75} aria-hidden="true" />
           </SheetTrigger>
           <SheetContent aria-describedby="menu-desc" closeLabel={pick(ui.closeMenu)}>
-            <SheetTitle className="text-xl font-extrabold text-navy"><T t={ui.nav} /></SheetTitle>
+            <SheetTitle className="text-xl font-semibold text-navy"><T t={ui.nav} /></SheetTitle>
             <SheetDescription id="menu-desc" className="sr-only"><T t={ui.navDesc} /></SheetDescription>
-            <nav aria-label="Main" className="flex flex-col">{main.map(item)}</nav>
-            <hr className="my-2 border-slate-200" />
-            <nav aria-label="More" className="flex flex-col">{more.map(item)}</nav>
+            <nav aria-label={brand.name} className="flex flex-col">
+              <p className="px-3 pb-1 font-mono text-xs uppercase tracking-wider text-slate-500">{brand.name}</p>
+              {personal.map(item)}
+            </nav>
+            <hr className="my-3 border-slate-200" />
+            <nav aria-label="Reskill Trail" className="flex flex-col">
+              <p className="px-3 pb-1 font-mono text-xs uppercase tracking-wider text-slate-500">Reskill Trail</p>
+              {reskill.map(item)}
+            </nav>
           </SheetContent>
         </Sheet>
         </div>
