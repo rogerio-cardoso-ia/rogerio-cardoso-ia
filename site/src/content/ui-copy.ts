@@ -5,11 +5,11 @@ import type { L } from "@/lib/i18n";
 
 export const ui = {
   skip: { pt: "Pular para o conteúdo", en: "Skip to content" },
-  homeAria: { pt: "Reskill Trail, início", en: "Reskill Trail, home" },
+  homeAria: { pt: "Rogério Cardoso, início", en: "Rogério Cardoso, home" },
   ranking: { pt: "Ranking", en: "Ranking" },
   contribute: { pt: "Contribuir", en: "Contribute" },
   footerLine: {
-    pt: "Gratuito, sem login e com ranking anônimo.",
+    pt: "Conteúdo gratuito, sem login e sem rastreamento.",
     en: "Free and anonymous. Kept by volunteer contributors.",
   },
   footerIdeas: { pt: "Ideias, sugestões ou contato", en: "Ideas, suggestions or contact" },
@@ -142,7 +142,7 @@ export const rankingCopy = {
   offline: { pt: "Não deu para carregar o ranking agora. Tente de novo em instantes.", en: "Couldn't load the ranking right now. Try again in a moment." },
   you: { pt: "você", en: "you" },
   yourSpot: { pt: "Sua posição", en: "Your spot" },
-  notIn: { pt: "Você ainda não está no ranking. Entre pelo chat da página inicial.", en: "You're not on the ranking yet. Join it from the chat on the home page." },
+  notIn: { pt: "Você ainda não está no ranking. Entre pelo chat do Reskill Trail.", en: "You're not on the ranking yet. Join it from the chat on the home page." },
   start: { pt: "Começar pelo chat", en: "Start with the chat" },
   leave: { pt: "Sair do ranking e apagar meu apelido", en: "Leave the ranking and delete my nickname" },
   left: { pt: "Pronto: seu apelido foi apagado do ranking.", en: "Done: your nickname was deleted from the ranking." },

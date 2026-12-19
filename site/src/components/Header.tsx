@@ -12,17 +12,20 @@ import { brand } from "@/content/brand";
 import { CommandMenu, type SearchItem } from "@/components/CommandMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
-// Lean header: the brand and one menu with four places. The trail is the product; everything else is secondary.
+// Lean header: the owner's name and one menu. Home is the personal site; Reskill Trail is a project inside it.
 const main: { href: string; label: L }[] = [
   { href: "/", label: ui.home },
+  { href: "/reskill/", label: { pt: "Reskill Trail", en: "Reskill Trail" } },
   { href: "/trilha/", label: ui.myTrail },
   { href: "/ranking/", label: ui.ranking },
   { href: "/contribute/", label: ui.contribute },
 ];
 const more: { href: string; label: L }[] = [
-  { href: "/#skills", label: { pt: "Skills", en: "Skills" } },
-  { href: "/#lab", label: { pt: "Laboratório", en: "Lab" } },
-  { href: "/#roadmap", label: { pt: "Roadmap", en: "Roadmap" } },
+  { href: "/#projetos", label: { pt: "Projetos", en: "Projects" } },
+  { href: "/#ferramentas", label: { pt: "Ferramentas de IA", en: "AI tools" } },
+  { href: "/reskill/#skills", label: { pt: "Skills", en: "Skills" } },
+  { href: "/reskill/#lab", label: { pt: "Laboratório", en: "Lab" } },
+  { href: "/reskill/#roadmap", label: { pt: "Roadmap", en: "Roadmap" } },
   { href: "/ecossistema/", label: ui.ecosystem },
   { href: "/artigos/", label: ui.allArticles },
 ];

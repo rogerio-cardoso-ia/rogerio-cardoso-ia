@@ -14,7 +14,7 @@ Rules for any AI agent working in this repository.
 3. Site changes go straight to `main` when the owner asks for them in the session. Deploy happens only after the owner reviews.
 4. Commits are authored by the owner only, with no AI co-author lines.
 5. Code, file names, docs, commits and skill names in English. Everything the reader sees on the site (copy, articles, diagrams, simulations, skill cards) is in Brazilian Portuguese: the audience reads Portuguese. The agent skills themselves (`site/src/content/skills/*.md`) are in English and tell the agent to reply in the user's language; their Portuguese card text lives in `skillsCopy.summaries` in `home.ts`.
-6. The owner appears only in the footer (`site/src/content/owner.ts`): name, education and public links (LinkedIn, GitHub, product notebook). Never an employer, photo or contact data; contact goes through /contribute/.
+6. The site is the owner's personal site. The home presents the owner, projects and personal AI tools (`site/src/content/about.ts`); the footer keeps name, education and public links (`site/src/content/owner.ts`). Never an employer, photo or contact data; contact goes through /contribute/. Private repos are listed as "Privado" with no link.
 
 ## Site
 
@@ -25,7 +25,8 @@ Rules for any AI agent working in this repository.
 
 ## Product shape
 
-- Home (`/`) opens with the entry chat (`TrailChat`): role, goal, nickname, then the reader lands on their own module at `/trilha/`. Below the chat: newsletter signup, agent skills (`site/src/content/skills/`, served raw at `/skills/<name>.md`), the latest articles with a "copy context" button (plain Markdown at `/context/<slug>.md`), the Lab and the roadmap. Home copy lives in `site/src/content/home.ts`.
+- Home (`/`) is the personal page: who the owner is, projects, AI tools the owner built, and the latest articles. Copy lives in `site/src/content/about.ts`.
+- Reskill Trail (`/reskill/`) is one of the owner's projects. It opens with the entry chat (`TrailChat`): role, goal, nickname, then the reader lands on their own module at `/trilha/`. Below the chat: newsletter signup, agent skills (`site/src/content/skills/`, served raw at `/skills/<name>.md`), the latest articles with a "copy context" button (plain Markdown at `/context/<slug>.md`), the Lab and the roadmap. Its copy lives in `site/src/content/home.ts`.
 - The module is strict: one step at a time, core steps first, advanced steps (`advancedSlugs` in `site/src/content/trail.ts`) only after the core.
 - `/ranking/` shows the anonymous ranking by role; `/contribute/` is the suggestion box.
 

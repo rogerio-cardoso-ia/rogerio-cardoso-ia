@@ -87,7 +87,7 @@ export function RankingBoard() {
       {!member && !left && (
         <div className="trail-card">
           <p><T t={c.notIn} /></p>
-          <Link className="btn btn-primary self-start" href="/"><T t={c.start} /> <ArrowRight className="size-4" strokeWidth={2} aria-hidden="true" /></Link>
+          <Link className="btn btn-primary self-start" href="/reskill/"><T t={c.start} /> <ArrowRight className="size-4" strokeWidth={2} aria-hidden="true" /></Link>
         </div>
       )}
       {member && (

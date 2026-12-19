@@ -9,7 +9,7 @@ import { T } from "@/components/T";
 import { pick } from "@/lib/i18n";
 import { ui } from "@/content/ui-copy";
 
-// Phone-only tab bar, once the reader has a module. Hidden on the home (the chat is the screen) and on desktop.
+// Phone-only tab bar, once the reader has a module. Hidden on the personal home, on /reskill/ (the chat is the screen) and on desktop.
 const items = [
   { href: "/trilha/", label: ui.myTrail, Icon: Route },
   { href: "/ranking/", label: ui.ranking, Icon: Trophy },
@@ -19,7 +19,7 @@ const items = [
 export function BottomNav() {
   const pathname = usePathname();
   const { persona } = usePersona();
-  if (!persona || pathname === "/") return null;
+  if (!persona || pathname === "/" || pathname === "/reskill/") return null;
   return (
     <>
       <div className="h-[calc(64px+env(safe-area-inset-bottom))] md:hidden" aria-hidden="true" />

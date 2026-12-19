@@ -5,7 +5,7 @@ import { listArticles } from "@/lib/articles";
 // Generated at build time. Lists every public human page and every article.
 export const dynamic = "force-static";
 
-const staticPages = ["/", "/trilha/", "/ranking/", "/contribute/", "/artigos/", "/ecossistema/"];
+const staticPages = ["/", "/reskill/", "/trilha/", "/ranking/", "/contribute/", "/artigos/", "/ecossistema/"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const articles = listArticles();
