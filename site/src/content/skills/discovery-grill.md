@@ -7,6 +7,8 @@ description: Use before building a new feature, product or internal tool. Challe
 
 Make sure the problem is worth solving before anyone writes code. Reply in the language the person writes in.
 
+Inspired by grill-me by Matt Pocock (https://github.com/mattpocock/skills). This version is focused on product decisions and ends with a one-page decision summary.
+
 ## Steps
 
 1. Ask the person to state the idea in one sentence.

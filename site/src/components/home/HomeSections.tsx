@@ -29,10 +29,35 @@ export function SkillsSection() {
           <li key={s.name}>
             <code className="skill-cmd">/{s.name}</code>
             <p>{skillsCopy.summaries[s.name] ?? s.description}</p>
+            {skillsCopy.credits[s.name] && (
+              <p className="skill-credit">
+                {skillsCopy.credits[s.name].before}
+                <a href={skillsCopy.credits[s.name].href} target="_blank" rel="noopener noreferrer">{skillsCopy.credits[s.name].name}</a>
+                {skillsCopy.credits[s.name].after}
+              </p>
+            )}
             <a href={`/skills/${s.name}.md`} className="skill-link">{skillsCopy.open} <ArrowUpRight className="size-4" aria-hidden="true" /></a>
           </li>
         ))}
       </ul>
+      <div className="market-skills">
+        <h3>{skillsCopy.market.title}</h3>
+        <p className="caption">{skillsCopy.market.text}</p>
+        <ul className="skill-list">
+          {skillsCopy.market.items.map((m) => (
+            <li key={m.name}>
+              <code className="skill-cmd">/{m.name}</code>
+              <p className="caption">
+                por <a href={m.href} target="_blank" rel="noopener noreferrer">{m.author}</a>
+              </p>
+              <p>{m.text}</p>
+              <code className="skill-install">{m.install}</code>
+              <p className="caption">{m.note}</p>
+              <CopyButton text={m.install} label={skillsCopy.market.copy} copiedLabel={skillsCopy.market.copied} />
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

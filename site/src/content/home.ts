@@ -33,6 +33,32 @@ export const skillsCopy = {
     lesson:
       "Use quando quiser aprender ou revisar um conceito técnico ou de produto. Ensina em forma de aula curta, ancorada no seu próprio sistema, com um diagrama e uma checagem no fim.",
   } as Record<string, string>,
+  // Credit for skills inspired by open source skills from other authors.
+  credits: {
+    "discovery-grill": {
+      before: "Inspirada no ",
+      name: "grill-me, de Matt Pocock",
+      href: "https://github.com/mattpocock/skills",
+      after: ". Esta versão é focada em produto e termina num resumo de decisão.",
+    },
+  } as Record<string, { before: string; name: string; href: string; after: string }>,
+  // Open source skills from other authors that the owner uses and recommends.
+  market: {
+    title: "Skills de mercado que eu uso",
+    text: "Skills abertas de outros autores que fazem parte do meu dia a dia.",
+    copy: "Copiar comando",
+    copied: "Copiado",
+    items: [
+      {
+        name: "grill-me",
+        author: "Matt Pocock",
+        href: "https://github.com/mattpocock/skills",
+        text: "O agente te entrevista sem parar sobre um plano ou ideia, um ramo de decisão por vez, até vocês dois entenderem a mesma coisa. Serve para qualquer assunto, não só código.",
+        install: "npx skills@latest add mattpocock/skills --skill=grill-me --skill=grilling",
+        note: "Instala também a /grilling, que a grill-me usa por baixo.",
+      },
+    ],
+  },
   // {list} is replaced by one skill URL per line.
   install:
     "Instale estas skills de agente. Para cada URL, baixe o arquivo e salve como <sua pasta de skills>/<nome>/SKILL.md, sem mudar o conteúdo:\n{list}\nDepois me diga quais comandos ficaram disponíveis.",

@@ -848,6 +848,11 @@ html:not([data-trail="on"]) .only-trail { display: none !important; }
 .skill-list > li { border: 1px solid var(--line); background: var(--paper); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
 .skill-cmd { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--terminal-accent, #34D399); }
 .skill-list p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.skill-credit { font-size: 14px !important; color: var(--ink-3) !important; }
+.market-skills { margin-top: 40px; }
+.market-skills h3 { font-size: 22px; }
+.market-skills .skill-list { margin-top: 16px; }
+.skill-install { display: block; font-family: var(--font-mono); font-size: 13px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); color: var(--ink); overflow-x: auto; white-space: nowrap; }
 .skill-link { margin-top: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; }
 
 .ctx-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
