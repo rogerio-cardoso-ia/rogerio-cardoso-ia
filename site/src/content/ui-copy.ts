@@ -9,7 +9,7 @@ export const ui = {
   ranking: { pt: "Ranking", en: "Ranking" },
   contribute: { pt: "Contribuir", en: "Contribute" },
   footerLine: {
-    pt: "Gratuito e anônimo. Mantido por contribuidores voluntários.",
+    pt: "Gratuito, sem login e com ranking anônimo.",
     en: "Free and anonymous. Kept by volunteer contributors.",
   },
   footerIdeas: { pt: "Ideias, sugestões ou contato", en: "Ideas, suggestions or contact" },

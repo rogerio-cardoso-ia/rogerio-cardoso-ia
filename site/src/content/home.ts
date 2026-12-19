@@ -79,11 +79,6 @@ export const labItems: { title: string; text: string; tags: string[]; href?: str
     cta: "Testar",
   },
   {
-    title: "Migração com golden sample",
-    text: "Migrar um legado construindo à mão uma fatia de referência completa, com testes, e só depois deixar a IA replicar o padrão fatia por fatia.",
-    tags: ["Método", "Legado", "IA"],
-  },
-  {
     title: "De mensagens a pedidos",
     text: "Um assistente de chat que transforma mensagens de clientes em pedidos organizados para o comércio local, usando o histórico para entender pedidos vagos.",
     tags: ["IA", "Chatbot"],

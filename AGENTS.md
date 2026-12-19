@@ -14,7 +14,7 @@ Rules for any AI agent working in this repository.
 3. Site changes go straight to `main` when the owner asks for them in the session. Deploy happens only after the owner reviews.
 4. Commits are authored by the owner only, with no AI co-author lines.
 5. Code, file names, docs, commits and skill names in English. Everything the reader sees on the site (copy, articles, diagrams, simulations, skill content) is in Brazilian Portuguese: the audience reads Portuguese.
-6. The site carries no personal identity: no owner name, photo, employer or personal links. It is kept by "volunteer contributors"; contact goes through /contribute/.
+6. The owner appears only in the footer (`site/src/content/owner.ts`): name, education and public links (LinkedIn, GitHub, product notebook). Never an employer, photo or contact data; contact goes through /contribute/.
 
 ## Site
 
@@ -31,6 +31,7 @@ Rules for any AI agent working in this repository.
 
 ## Language
 
+- The site has a dark theme (default) and a light theme (`html.light`, toggled in the header, saved in localStorage). Colors come from the theme variables at the end of `globals.css`; never hardcode a dark-only color in a component.
 - Site copy is Brazilian Portuguese (`<html lang="pt-BR">`). Code, identifiers, comments and docs stay in English.
 - Copy uses `{ pt, en }` pairs and `<T />`, which renders `pt`. The `en` side and the `slug.en.md` files are kept only as reference and are not shown.
 - Articles are `slug.md` (Portuguese, full frontmatter). Diagrams, simulations (`content/interactives/`), the ecosystem and the skills in `content/skills/` are in Portuguese.

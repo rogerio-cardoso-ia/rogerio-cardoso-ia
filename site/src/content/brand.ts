@@ -1,4 +1,4 @@
-// Site identity. The site is not about any one person: it is kept by volunteer contributors.
+// Site identity. The product is Reskill Trail; the owner appears only in the footer (content/owner.ts).
 export const brand = {
   name: "Reskill Trail",
   mark: "RT",

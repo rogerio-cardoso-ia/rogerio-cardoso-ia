@@ -14,7 +14,7 @@ Transforme o que a pessoa já sabe de um sistema antigo num mapa do sistema mode
 3. Monte uma tabela de duas colunas, uma linha por peça: **Hoje** e **Equivalente moderno** (por exemplo, o arquivo da madrugada vira fila de eventos, o banco compartilhado vira um serviço dono dos próprios dados, o deploy manual vira pipeline).
 4. Proponha o caminho de migração:
    - coloque uma fachada na frente (Strangler Fig) para quem chama continuar no mesmo endereço;
-   - construa à mão uma fatia de referência completa primeiro (golden sample), com testes, e só depois deixe a IA replicar o padrão nas próximas fatias;
+   - construa à mão uma fatia de referência completa primeiro, com testes, e só depois deixe a IA replicar o padrão nas próximas fatias;
    - rode velho e novo em paralelo comparando resultados, e vire por jornada ou grupo de clientes;
    - diga como voltar atrás em cada passo.
 5. Liste os riscos a checar com o negócio antes de começar: regras que ninguém escreveu, jobs de fechamento do mês, relatórios regulatórios.

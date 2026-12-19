@@ -1,42 +1,45 @@
 @import "tailwindcss";
 
-@theme {
-  /* Semantic design tokens. Dark "Mission Control" theme: one palette for the whole site. */
-  --color-paper: #09090B;          /* obsidian page background */
-  --color-surface: #121215;        /* bento cards */
-  --color-surface-2: #18181C;      /* raised chips and inputs */
-  --color-ink: #FAFAFA;            /* main text */
-  --color-accent: #38BDF8;         /* links, focus (sky) */
-  --color-engine: #38BDF8;         /* engineering track, primary actions (sky) */
-  --color-business: #818CF8;       /* business track (indigo) */
-  --color-mission: #10B981;        /* live status, mission goal (emerald) */
-  --color-postit-orange: #FF6B00;
-  --color-postit-blue: #38BDF8;
-  --color-terminal: #09090B;       /* Agent mode */
-  --color-terminal-accent: #34D399;
+@custom-variant dark (&:where(html:not(.light), html:not(.light) *));
+
+@theme inline {
+  /* Semantic design tokens. Values come from the theme variables at the end of this file,
+     so html.light swaps the whole palette. Dark stays the default. */
+  --color-paper: var(--bg);          /* page background */
+  --color-surface: var(--paper);     /* bento cards */
+  --color-surface-2: var(--surface-2); /* raised chips and inputs */
+  --color-ink: var(--ink);           /* main text */
+  --color-accent: var(--accent);     /* links, focus */
+  --color-engine: var(--engine);     /* engineering track, primary actions */
+  --color-business: var(--business); /* business track */
+  --color-mission: var(--mission);   /* live status, mission goal */
+  --color-postit-orange: var(--orange);
+  --color-postit-blue: var(--blue);
+  --color-terminal: var(--terminal); /* Agent mode */
+  --color-terminal-accent: var(--terminal-accent);
 
   /* Aliases kept for existing components */
-  --color-navy: var(--color-ink);
-  --color-royal: var(--color-accent);
-  --color-terracotta: var(--color-postit-orange);
-  --color-periwinkle: var(--color-postit-blue);
+  --color-navy: var(--ink);
+  --color-royal: var(--accent);
+  --color-terracotta: var(--orange);
+  --color-periwinkle: var(--blue);
 
-  /* Slate remapped to the dark scale, so existing utility classes follow the theme */
-  --color-slate-50: #0E0E11;
-  --color-slate-100: #18181C;
-  --color-slate-200: #26262C;
-  --color-slate-300: #3F3F46;
-  --color-slate-400: #52525B;
-  --color-slate-500: #8B8B94;
-  --color-slate-600: #A1A1AA;
-  --color-slate-700: #D4D4D8;
-  --color-slate-800: #E4E4E7;
-  --color-slate-900: #F4F4F5;
-  --color-slate-950: #FAFAFA;
+  /* Slate follows the theme, so existing utility classes switch with it */
+  --color-slate-50: var(--slate-50);
+  --color-slate-100: var(--slate-100);
+  --color-slate-200: var(--slate-200);
+  --color-slate-300: var(--slate-300);
+  --color-slate-400: var(--slate-400);
+  --color-slate-500: var(--slate-500);
+  --color-slate-600: var(--slate-600);
+  --color-slate-700: var(--slate-700);
+  --color-slate-800: var(--slate-800);
+  --color-slate-900: var(--slate-900);
+  --color-slate-950: var(--slate-950);
 
-  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
-  --font-hand: "Caveat", "Comic Sans MS", cursive;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, Menlo, Consolas, monospace;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-hand: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
 /* Legacy component styles used by inner pages. Kept in a layer so Tailwind utilities always win. */
@@ -47,7 +50,7 @@ VOICE: modern engineering mission control. Direct, confident, no fluff.
 IDEA: a production console (Linear, Vercel, Raycast) tracking a real career mission.
 PICTURE: a living architecture, light pulses travelling from legacy to cloud and AI.
 COLOUR: obsidian #09090B, sky for engineering and primary actions, indigo for business, emerald for live status, amber for legacy.
-TYPE: Plus Jakarta Sans for text, JetBrains Mono for data, tags and status.
+TYPE: IBM Plex Sans for text, IBM Plex Mono for data, tags and status.
 */
 :root {
   color-scheme: dark;
@@ -76,10 +79,10 @@ TYPE: Plus Jakarta Sans for text, JetBrains Mono for data, tags and status.
   --green: #10B981;
   --ok: #34D399;
   --warn: #FBBF24;
-  --font-display: "Plus Jakarta Sans Variable", system-ui, sans-serif;
-  --font-body: "Plus Jakarta Sans Variable", system-ui, sans-serif;
-  --font-hand: "Caveat", "Comic Sans MS", cursive;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, Menlo, Consolas, monospace;
+  --font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-hand: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   --wrap: 1180px;
   --radius: 20px;
   --shadow-note: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 28px -16px rgba(0, 0, 0, 0.8);
@@ -102,8 +105,8 @@ body {
 }
 
 h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.08; color: var(--ink); text-wrap: balance; }
-h1 { font-size: clamp(40px, 5.4vw, 66px); font-weight: 800; letter-spacing: -0.025em; }
-h2 { font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; letter-spacing: -0.02em; }
+h1 { font-size: clamp(40px, 5.4vw, 66px); font-weight: 700; letter-spacing: -0.025em; }
+h2 { font-size: clamp(30px, 3.4vw, 44px); font-weight: 700; letter-spacing: -0.02em; }
 h3 { font-size: clamp(20px, 1.8vw, 23px); font-weight: 700; line-height: 1.2; }
 p { margin: 0; }
 
@@ -127,7 +130,7 @@ a:hover { color: var(--accent-hover); }
 .intro { max-width: 720px; margin-bottom: 44px; }
 .eyebrow { font-size: 16px; font-weight: 700; color: var(--accent); }
 .caption { font-size: 13px; color: var(--ink-3); }
-.hand { font-family: var(--font-hand); font-weight: 700; }
+.hand { font-family: var(--font-hand); font-weight: 600; font-style: italic; }
 
 /* Buttons */
 .btn {
@@ -880,3 +883,113 @@ html:not([data-trail="on"]) .only-trail { display: none !important; }
 .roadmap ul { margin: 4px 0 0; padding-left: 18px; font-size: 15px; display: flex; flex-direction: column; gap: 4px; }
 .roadmap .is-soon { color: var(--ink-3); }
 .roadmap .is-soon em { font-style: normal; font-size: 12px; border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 6px; margin-left: 4px; }
+
+
+/* ---------------------------------------------------------------------------
+   Theme variables. Dark is the default; html.light (set by ThemeToggle and the
+   boot script) swaps the palette. Unlayered on purpose, so they win over the
+   :root block inside the components layer.
+   --------------------------------------------------------------------------- */
+:root {
+  --engine: #38BDF8;
+  --business: #818CF8;
+  --mission: #10B981;
+  --terminal: #09090B;
+  --terminal-accent: #34D399;
+  --slate-50: #0E0E11;
+  --slate-100: #18181C;
+  --slate-200: #26262C;
+  --slate-300: #3F3F46;
+  --slate-400: #52525B;
+  --slate-500: #8B8B94;
+  --slate-600: #A1A1AA;
+  --slate-700: #D4D4D8;
+  --slate-800: #E4E4E7;
+  --slate-900: #F4F4F5;
+  --slate-950: #FAFAFA;
+}
+
+html.light {
+  color-scheme: light;
+  --bg: #F8F9FA;
+  --paper: #FFFFFF;
+  --surface-2: #F1F3F5;
+  --grid: rgba(15, 23, 42, 0.06);
+  --ink: #0F172A;
+  --ink-2: #475569;
+  --ink-3: #64748B;
+  --line: #E2E8F0;
+  --line-strong: #CBD5E1;
+  --solid: #0F172A;
+  --on-solid: #FFFFFF;
+  --accent: #0284C7;
+  --accent-hover: #0369A1;
+  --blue: #0284C7;
+  --blue-soft: rgba(2, 132, 199, 0.1);
+  --blue-note: #E6F4FB;
+  --orange: #EA580C;
+  --orange-soft: rgba(234, 88, 12, 0.1);
+  --orange-note: #FFF1E6;
+  --yellow: #CA8A04;
+  --yellow-soft: rgba(202, 138, 4, 0.1);
+  --yellow-note: #FEF9C3;
+  --green: #059669;
+  --ok: #059669;
+  --warn: #D97706;
+  --engine: #0284C7;
+  --business: #6366F1;
+  --mission: #059669;
+  --terminal: #0F172A;
+  --terminal-accent: #059669;
+  --shadow-note: 0 1px 2px rgba(15, 23, 42, 0.06), 0 12px 28px -18px rgba(15, 23, 42, 0.25);
+  --slate-50: #F8FAFC;
+  --slate-100: #F1F5F9;
+  --slate-200: #E2E8F0;
+  --slate-300: #CBD5E1;
+  --slate-400: #94A3B8;
+  --slate-500: #64748B;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1E293B;
+  --slate-900: #0F172A;
+  --slate-950: #020617;
+}
+
+/* Light theme: spots that were drawn with white alphas or fixed dark colors. */
+html.light body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 520px at 12% -10%, rgba(2, 132, 199, 0.06), transparent 60%),
+    radial-gradient(800px 500px at 100% 8%, rgba(99, 102, 241, 0.05), transparent 60%),
+    radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1.2px);
+}
+html.light .btn-primary,
+html.light .btn-light,
+html.light .copy-btn-lg { color: #FFFFFF; box-shadow: 0 8px 24px -10px rgba(2, 132, 199, 0.5); }
+html.light .btn-primary:hover,
+html.light .btn-light:hover { color: #FFFFFF; }
+html.light .btn-outline,
+html.light .btn-ghost-light,
+html.light .copy-btn { border-color: var(--line-strong); background: var(--paper); }
+html.light .btn-outline:hover,
+html.light .btn-ghost-light:hover,
+html.light .copy-btn:hover { background: var(--surface-2); }
+html.light .card,
+html.light .result,
+html.light .bff-board,
+html.light .eco,
+html.light .writing-note,
+html.light .bento { border-color: var(--line); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); }
+html.light .card:hover { box-shadow: 0 18px 40px -22px rgba(15, 23, 42, 0.3); }
+html.light .band { background: linear-gradient(180deg, #FFFFFF, #F1F5F9); }
+html.light .code-card,
+html.light .study-card { background: #0F172A; color: #E2E8F0; }
+html.light .note,
+html.light .track-note,
+html.light .stats div,
+html.light .step-n { border-color: var(--line); }
+html.light .mm-step,
+html.light .eco-steps .is-here a > span:first-child { color: #FFFFFF; }
+html.light .spot::after { background: radial-gradient(420px circle at var(--x, -999px) var(--y, -999px), rgba(2, 132, 199, 0.06), transparent 45%); }
+html.light .metal { background: linear-gradient(180deg, #0F172A 30%, #475569); -webkit-background-clip: text; background-clip: text; }
+html.light .prose .code-block pre { color: #E2E8F0; }

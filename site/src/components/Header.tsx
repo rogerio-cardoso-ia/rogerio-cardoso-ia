@@ -9,6 +9,8 @@ import { T } from "@/components/T";
 import { pick, type L } from "@/lib/i18n";
 import { ui } from "@/content/ui-copy";
 import { brand } from "@/content/brand";
+import { CommandMenu, type SearchItem } from "@/components/CommandMenu";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 // Lean header: the brand and one menu with four places. The trail is the product; everything else is secondary.
 const main: { href: string; label: L }[] = [
@@ -25,7 +27,7 @@ const more: { href: string; label: L }[] = [
   { href: "/artigos/", label: ui.allArticles },
 ];
 
-export function Header() {
+export function Header({ articles }: { articles: SearchItem[] }) {
   const pathname = usePathname();
   const item = (l: { href: string; label: L }) => {
     const current = l.href === pathname;
@@ -45,7 +47,7 @@ export function Header() {
     );
   };
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/[0.08] bg-paper/70 backdrop-blur-md backdrop-saturate-150">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-slate-200 bg-paper/70 backdrop-blur-md backdrop-saturate-150">
       <div className="mx-auto flex h-[72px] max-w-[1180px] items-center justify-between gap-3 px-4 sm:px-6">
         <Link href="/" className="group flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-accent" aria-label={pick(ui.homeAria)}>
           <span
@@ -71,10 +73,13 @@ export function Header() {
             </Link>
           ))}
         </nav>
+        <div className="flex items-center gap-2">
+        <CommandMenu articles={articles} />
+        <ThemeToggle />
         <Sheet>
           <SheetTrigger
             aria-label={pick(ui.openMenu)}
-            className="grid size-11 place-items-center rounded-xl border border-white/10 bg-[#0E0E11] text-navy transition-transform hover:bg-slate-100 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
+            className="grid size-11 place-items-center rounded-xl border border-slate-200 bg-slate-50 text-navy transition-transform hover:bg-slate-100 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
           >
             <Menu className="size-6" strokeWidth={1.75} aria-hidden="true" />
           </SheetTrigger>
@@ -86,6 +91,7 @@ export function Header() {
             <nav aria-label="More" className="flex flex-col">{more.map(item)}</nav>
           </SheetContent>
         </Sheet>
+        </div>
       </div>
     </header>
   );
