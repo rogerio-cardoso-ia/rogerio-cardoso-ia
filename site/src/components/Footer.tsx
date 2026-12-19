@@ -27,8 +27,8 @@ const LINKS: { href: string; label: string; icon: ReactNode; tile: string }[] = 
   { href: owner.linkedin, label: "LinkedIn", icon: <LinkedInIcon />, tile: "bg-[#0A66C2] text-white" },
   { href: owner.github, label: "GitHub", icon: <GitHubIcon />, tile: "bg-[#181717] text-white ring-1 ring-white/15" },
   {
-    href: owner.notebook,
-    label: "Caderno de produto",
+    href: owner.productStudies,
+    label: "Estudos de Product Engineer",
     icon: <NotebookPen className="size-4" aria-hidden />,
     tile: "bg-gradient-to-br from-engine to-business text-white",
   },

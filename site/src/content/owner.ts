@@ -9,5 +9,5 @@ export const owner = {
   ] as { title: string; school?: string }[],
   linkedin: "https://www.linkedin.com/in/rogerio-cardoso-de-oliveira",
   github: "https://github.com/rogerio-cardoso-ia",
-  notebook: "https://productengineer.vercel.app",
+  productStudies: "https://productengineer.vercel.app",
 };
