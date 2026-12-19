@@ -5,7 +5,14 @@ import { owner } from "@/content/owner";
 
 export const aboutHero = {
   eyebrow: "Rogério Cardoso de Oliveira",
-  title: "Engenheiro de software, estudando IA e produto em público.",
+  // Rendered as plain text with the emphasis parts in italics.
+  title: [
+    { text: "Ajudo quem conhece os " },
+    { text: "sistemas antigos", em: true },
+    { text: " a chegar na " },
+    { text: "era da IA", em: true },
+    { text: "." },
+  ] as { text: string; em?: boolean }[],
   lead:
     "Mais de uma década construindo e mantendo sistemas, do VBA e .NET ao Java, Python e IA. Hoje estudo Product Engineering e Forward Deployed Engineering e construo ferramentas de IA para o meu próprio trabalho. Aqui ficam os projetos, as ferramentas e o que escrevo.",
   ctaProjects: "Ver projetos",
@@ -102,3 +109,23 @@ export const tools: Card[] = [
     live: false,
   },
 ];
+
+// Stats strip below the hero. Counts marked "auto" are filled at build time.
+export const statsCopy = {
+  years: { value: "10+", label: "anos construindo e mantendo sistemas" },
+  articles: { label: "artigos curtos de engenharia e produto" },
+  simulations: { label: "simulações de arquitetura para clicar" },
+  skills: { label: "skills de IA abertas para usar" },
+  results: { value: "2", label: "devs que estudaram comigo: 1 realocado, 1 promovido" },
+};
+
+// Articles split by audience, like a shelf per reader.
+export const audienceCopy = {
+  eyebrow: "Artigos",
+  title: "Leia pelo seu lado da mesa",
+  text: "Os mesmos sistemas, vistos por quem constrói e por quem decide. Cada artigo é curto e pode ser entregue ao seu agente de IA.",
+  groups: [
+    { id: "engenharia", title: "Para quem constrói", text: "Devs, QAs e tech leads.", all: "Ver todos para quem constrói" },
+    { id: "negocio", title: "Para quem decide", text: "PMs, gestores e agilistas.", all: "Ver todos para quem decide" },
+  ] as { id: "engenharia" | "negocio"; title: string; text: string; all: string }[],
+};

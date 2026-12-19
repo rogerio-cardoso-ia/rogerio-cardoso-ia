@@ -1002,3 +1002,22 @@ html.light .prose .code-block pre { color: #E2E8F0; }
 /* Shared visual standard with the Product Engineer study site: Inter with the same
    font features and smoothing. */
 body { font-feature-settings: "cv11", "ss01", "calt"; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* Personal home: italic emphasis in the hero, stats strip and articles by audience. */
+.hero-em { font-style: italic; color: var(--engine); }
+.stats-strip { padding-block: 8px 40px; }
+.stats-strip ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.stats-strip li:last-child { grid-column: 1 / -1; }
+@media (min-width: 900px) { .stats-strip ul { grid-template-columns: repeat(5, minmax(0, 1fr)); } .stats-strip li:last-child { grid-column: auto; } }
+.stats-strip li { border: 1px solid var(--line); background: var(--paper); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.stats-strip strong { font-family: var(--font-display); font-size: 40px; font-weight: 650; line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+.stats-strip span { font-size: 14px; color: var(--ink-3); line-height: 1.35; }
+.audience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.audience-col { border: 1px solid var(--line); background: var(--paper); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 6px; }
+.audience-col h3 { font-size: 22px; }
+.audience-col ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; }
+.audience-col li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); }
+.audience-col li a { color: var(--ink); text-decoration: none; font-weight: 500; }
+.audience-col li a:hover { color: var(--accent); }
+.audience-col li .caption { white-space: nowrap; }
+.audience-all { margin-top: 10px; font-size: 14px; font-weight: 700; }
