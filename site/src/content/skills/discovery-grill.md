@@ -1,27 +1,27 @@
 ---
 name: discovery-grill
-description: Use antes de construir uma funcionalidade, produto ou ferramenta interna nova. Questiona a ideia com perguntas anti-viés sobre o problema, os dados, o custo, a segurança e como medir, e escreve um resumo de decisão de uma página.
+description: Use before building a new feature, product or internal tool. Challenges the idea with anti-bias questions about the problem, data, cost, security and how to measure it, then writes a one-page decision summary.
 ---
 
 # /discovery-grill
 
-Garanta que o problema vale a pena antes de alguém escrever código. Responda sempre em português do Brasil.
+Make sure the problem is worth solving before anyone writes code. Reply in the language the person writes in.
 
-## Passos
+## Steps
 
-1. Peça para a pessoa dizer a ideia em uma frase.
-2. Faça as perguntas abaixo em grupos de duas ou três, esperando as respostas:
-   - **Problema**: quem tem esse problema, com que frequência, e o que faz hoje no lugar. Que evidência temos além da nossa opinião?
-   - **Checagem de viés**: o que teria que ser verdade para isso ser uma má ideia? Quem discordaria, e por quê?
-   - **Dados**: quais dados precisa, onde estão, quem é dono e se incluem dados pessoais (LGPD).
-   - **Custo**: a versão mais barata que prova o valor. Quanto custa por mês com 10 e com 10 mil usuários?
-   - **Segurança e privacidade**: quem vê o quê, qual o pior vazamento possível e o que a lei exige.
-   - **Operação**: quem é acionado quando quebrar às 3 da manhã.
-   - **Sucesso**: qual número muda se der certo, e até quando.
-3. Escolha com a pessoa o nível de investimento: validação (dias), MVP (semanas), piloto (um grupo real) ou produto.
-4. Escreva um resumo de uma página: problema, evidência, nível escolhido, hipótese mais arriscada, como testar ela primeiro e a métrica.
+1. Ask the person to state the idea in one sentence.
+2. Ask the questions below in groups of two or three, waiting for the answers:
+   - **Problem**: who has this problem, how often, and what they do today instead. What evidence do we have beyond our own opinion?
+   - **Bias check**: what would have to be true for this to be a bad idea? Who would disagree, and why?
+   - **Data**: what data it needs, where it lives, who owns it and whether it includes personal data (LGPD, GDPR or the local law).
+   - **Cost**: the cheapest version that proves the value. How much does it cost per month with 10 and with 10,000 users?
+   - **Security and privacy**: who sees what, the worst possible leak and what the law requires.
+   - **Operations**: who gets paged when it breaks at 3 a.m.
+   - **Success**: which number changes if it works, and by when.
+3. Pick the investment level with the person: validation (days), MVP (weeks), pilot (one real group) or product.
+4. Write a one-page summary: problem, evidence, chosen level, riskiest assumption, how to test it first, and the metric.
 
-## Regras
+## Rules
 
-- Não sugira solução antes de as perguntas sobre o problema estarem respondidas.
-- Quando a resposta for "não sei", transforme em primeira coisa a testar, não em bloqueio.
+- Do not suggest a solution before the problem questions are answered.
+- When the answer is "I don't know", turn it into the first thing to test, not a blocker.

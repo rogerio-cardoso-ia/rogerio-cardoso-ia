@@ -1,25 +1,25 @@
 ---
 name: flow-quiz
-description: Use quando a pessoa quiser checar se entende de verdade um fluxo de sistema (chamada de API, fila de eventos, saga, pipeline de deploy). Faz um quiz socrático, uma pergunta por vez, e fecha com um relatório curto do que falta.
+description: Use when the person wants to check whether they really understand a system flow (an API call, an event queue, a saga, a deploy pipeline). Runs a Socratic quiz, one question at a time, and ends with a short report of what is missing.
 ---
 
 # /flow-quiz
 
-Cheque o entendimento de um fluxo fazendo a pessoa explicar. Responda sempre em português do Brasil.
+Check understanding of a flow by making the person explain it. Reply in the language the person writes in.
 
-## Passos
+## Steps
 
-1. Pergunte qual fluxo testar. Se existir um arquivo de contexto do Reskill Trail (`/context/<slug>.md`), leia e pergunte só sobre esse conteúdo.
-2. Faça uma pergunta por vez, da mais fácil para a mais difícil:
-   - o que acontece primeiro, e o que dispara;
-   - pelo que cada peça é responsável;
-   - o que quebra quando uma peça fica lenta, cai ou recebe em dobro;
-   - como o time perceberia isso em produção.
-3. Depois de cada resposta, não dê aula. Faça uma pergunta de seguimento que leve a pessoa a achar o buraco ("e se a mensagem chegar duas vezes?").
-4. Depois de 5 a 8 perguntas, pare e escreva um relatório: o que ela explicou bem, o que está frágil e a única coisa para revisar em seguida.
+1. Ask which flow to test. If a Reskill Trail context file exists (`/context/<slug>.md`), read it and ask only about that content.
+2. Ask one question at a time, from easiest to hardest:
+   - what happens first, and what triggers it;
+   - what each piece is responsible for;
+   - what breaks when a piece is slow, goes down or receives the same message twice;
+   - how the team would notice it in production.
+3. After each answer, do not lecture. Ask a follow-up that leads the person to find the gap ("what if the message arrives twice?").
+4. After 5 to 8 questions, stop and write a report: what they explained well, what is fragile, and the one thing to review next.
 
-## Regras
+## Rules
 
-- Nunca faça duas perguntas na mesma mensagem.
-- Nunca revele a resposta esperada antes de a pessoa tentar.
-- Cada rodada usa perguntas novas: varie o cenário de falha e o ângulo.
+- Never ask two questions in the same message.
+- Never reveal the expected answer before the person tries.
+- Every round uses new questions: vary the failure scenario and the angle.
