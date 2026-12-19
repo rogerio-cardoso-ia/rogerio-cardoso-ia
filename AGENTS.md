@@ -17,6 +17,10 @@ Rules for any AI agent working in this repository.
 6. Never call the owner's study sites or projects a "caderno" (notebook) in any copy, label or title. Use "Estudos de ..." or "notas de estudo" instead.
 7. The site is the owner's personal site. The home presents the owner, projects and personal AI tools (`site/src/content/about.ts`); the footer keeps name, education and public links (`site/src/content/owner.ts`). Never an employer, photo or contact data; contact goes through /contribute/. Private repos are listed as "Privado" with no link.
 
+## Security
+
+- Read `SECURITY.md` before changing headers, the backend or adding any third party host. Follow its checklist on every change.
+
 ## Site
 
 - Next.js with static export (`output: 'export'`), deployed to Cloudflare Workers static assets from `site/` (see `site/wrangler.jsonc`).
