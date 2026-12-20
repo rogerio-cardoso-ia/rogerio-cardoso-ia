@@ -16,7 +16,6 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 const personal: { href: string; label: L }[] = [
   { href: "/", label: ui.home },
   { href: "/#projetos", label: { pt: "Projetos", en: "Projects" } },
-  { href: "/#ferramentas", label: { pt: "Ferramentas de IA", en: "AI tools" } },
   { href: "/artigos/", label: { pt: "Artigos", en: "Articles" } },
   { href: "/contribute/", label: { pt: "Contato", en: "Contact" } },
 ];

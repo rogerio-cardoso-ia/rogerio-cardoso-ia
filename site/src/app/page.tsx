@@ -1,7 +1,7 @@
-import { AboutHero, AudienceSection, JourneySection, ProjectsSection, StatsStrip, ToolsSection } from "@/components/home/AboutSections";
+import { AboutHero, AudienceSection, ProjectsSection, StatsStrip } from "@/components/home/AboutSections";
 import { HeroBackground } from "@/components/canvas/HeroBackground";
 
-// Personal home: who the owner serves, numbers, career journey, projects, AI tools and articles split by audience.
+// Personal home: who the owner is, a few numbers, projects (AI tools included) and articles split by audience.
 // Reskill Trail, the study trail product, lives at /reskill/.
 export default function Home() {
   return (
@@ -11,9 +11,7 @@ export default function Home() {
         <AboutHero />
       </div>
       <StatsStrip />
-      <JourneySection />
       <ProjectsSection />
-      <ToolsSection />
       <AudienceSection />
     </>
   );

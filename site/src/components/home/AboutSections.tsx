@@ -1,10 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, Bot, FolderGit2 } from "lucide-react";
+import { ArrowRight, FolderGit2 } from "lucide-react";
 import type { ReactNode } from "react";
-import { aboutHero, audienceCopy, journeyCopy, projects, projectsCopy, statsCopy, tools, toolsCopy } from "@/content/about";
-import { labItems } from "@/content/home";
+import { aboutHero, audienceCopy, projects, projectsCopy, statsCopy } from "@/content/about";
 import { listArticles } from "@/lib/articles";
-import { listSkills } from "@/lib/skills";
 
 type Card = (typeof projects)[number];
 
@@ -55,7 +53,7 @@ export function AboutHero() {
       <p className="mt-4 text-[17px] leading-relaxed text-slate-600 text-pretty">{aboutHero.lead}</p>
       <div className="actions mt-8">
         <a href="#projetos" className="btn btn-primary">{aboutHero.ctaProjects} <ArrowRight className="size-4" aria-hidden="true" /></a>
-        <a href="#ferramentas" className="btn btn-outline">{aboutHero.ctaTools}</a>
+        <a href="#artigos" className="btn btn-outline">{aboutHero.ctaArticles}</a>
       </div>
     </main>
   );
@@ -66,28 +64,16 @@ export function ProjectsSection() {
     <section id="projetos" className="wrap home-section" aria-labelledby="projetos-title">
       <Heading id="projetos-title" eyebrow={projectsCopy.eyebrow} title={projectsCopy.title} text={projectsCopy.text} />
       <CardGrid items={projects} icon={<FolderGit2 className="size-5" aria-hidden="true" />} />
-    </section>
-  );
-}
-
-export function ToolsSection() {
-  return (
-    <section id="ferramentas" className="wrap home-section" aria-labelledby="ferramentas-title">
-      <Heading id="ferramentas-title" eyebrow={toolsCopy.eyebrow} title={toolsCopy.title} text={toolsCopy.text} />
-      <CardGrid items={tools} icon={<Bot className="size-5" aria-hidden="true" />} />
+      <p className="caption mt-6">{projectsCopy.privateNote}</p>
     </section>
   );
 }
 
 export function StatsStrip() {
   const articles = listArticles().length;
-  const simulations = labItems.filter((l) => l.href).length;
-  const skills = listSkills().length;
   const stats = [
     statsCopy.years,
     { value: String(articles), label: statsCopy.articles.label },
-    { value: String(simulations), label: statsCopy.simulations.label },
-    { value: String(skills), label: statsCopy.skills.label },
     statsCopy.results,
   ];
   return (
@@ -100,22 +86,6 @@ export function StatsStrip() {
           </li>
         ))}
       </ul>
-    </section>
-  );
-}
-
-export function JourneySection() {
-  return (
-    <section id="trajetoria" className="wrap home-section journey" aria-labelledby="trajetoria-title">
-      <Heading id="trajetoria-title" eyebrow={journeyCopy.eyebrow} title={journeyCopy.title} text={journeyCopy.text} />
-      <ol className="timeline">
-        {journeyCopy.steps.map((step) => (
-          <li key={step.title}>
-            <strong>{step.title}</strong>
-            <span>{step.text}</span>
-          </li>
-        ))}
-      </ol>
     </section>
   );
 }

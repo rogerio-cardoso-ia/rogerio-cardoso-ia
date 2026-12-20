@@ -260,8 +260,6 @@ button.btn { font: inherit; font-weight: 700; cursor: pointer; }
 .timeline li:last-child { border-top-color: var(--orange); }
 .timeline strong { font-family: var(--font-display); font-size: 20px; }
 .timeline span { font-size: 14px; color: var(--ink-3); }
-.journey .timeline li:last-child { border-top-color: var(--accent); }
-@media (max-width: 560px) { .journey .timeline { grid-template-columns: 1fr; } }
 
 /* Two columns */
 .cols { display: flex; flex-wrap: wrap; gap: 48px; }
