@@ -110,6 +110,19 @@ export const tools: Card[] = [
   },
 ];
 
+// Career journey, shown below the stats strip. No employer names (public repo rule).
+export const journeyCopy = {
+  eyebrow: "Trajetória",
+  title: "Do VB6 à era dos agentes",
+  text: "Meu primeiro emprego CLT foi como programador júnior numa software house que trabalhou no Show do Milhão em CD-ROM, aquele jogo que muita gente instalou no computador da família no começo dos anos 2000. Foi lá que comecei a programar de verdade e aprendi cedo que software bom é o que as pessoas usam no dia a dia.",
+  steps: [
+    { title: "Primeiro emprego", text: "Programador júnior com VB6 e VB.NET, numa software house de jogos e CD-ROMs." },
+    { title: "Ecossistema Microsoft", text: "C#, VB.NET e ASP.NET WebForms em sistemas que ficam anos em produção." },
+    { title: "Java e mercado financeiro", text: "Renda fixa e derivativos, onde legado e regra de negócio andam juntos." },
+    { title: "Python e IA", text: "Agentes e skills ligando o que os sistemas antigos sabem ao que a IA consegue fazer." },
+  ] as { title: string; text: string }[],
+};
+
 // Stats strip below the hero. Counts marked "auto" are filled at build time.
 export const statsCopy = {
   years: { value: "10+", label: "anos construindo e mantendo sistemas" },

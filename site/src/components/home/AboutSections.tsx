@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Bot, FolderGit2 } from "lucide-react";
 import type { ReactNode } from "react";
-import { aboutHero, audienceCopy, projects, projectsCopy, statsCopy, tools, toolsCopy } from "@/content/about";
+import { aboutHero, audienceCopy, journeyCopy, projects, projectsCopy, statsCopy, tools, toolsCopy } from "@/content/about";
 import { labItems } from "@/content/home";
 import { listArticles } from "@/lib/articles";
 import { listSkills } from "@/lib/skills";
@@ -100,6 +100,22 @@ export function StatsStrip() {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+export function JourneySection() {
+  return (
+    <section id="trajetoria" className="wrap home-section journey" aria-labelledby="trajetoria-title">
+      <Heading id="trajetoria-title" eyebrow={journeyCopy.eyebrow} title={journeyCopy.title} text={journeyCopy.text} />
+      <ol className="timeline">
+        {journeyCopy.steps.map((step) => (
+          <li key={step.title}>
+            <strong>{step.title}</strong>
+            <span>{step.text}</span>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
