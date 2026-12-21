@@ -7,7 +7,7 @@ tags: ["Engenharia", "Arquitetura", "IA"]
 audience: ["engenharia"]
 readingTime: 8
 category: "Tecnologia"
-diagram: "bian-modelo-de-dados.svg"
+interactive: "bian-flow"
 summary: ["A BIAN é um padrão aberto de mercado, mantido por bancos, fornecedores e consultorias. Ela define o que um banco faz e quem é dono de cada informação.", "Cada time modelar do seu jeito é rápido no começo e caro na integração. Padronizar tudo é consistente, mas pode travar a entrega. Toda escolha tem reação.", "O meio-termo: padrão só no que é compartilhado, liberdade dentro do domínio, e uma esteira com IA que alimenta a BIAN com campos e descrições para não perder velocidade."]
 ---
 
@@ -40,6 +40,8 @@ A BIAN diz **o que existe e quem é dono**. Ela não diz como guardar no banco d
 A regra que mais evita retrabalho: **cada objeto tem um único dono**. Se o cliente pertence a outro domínio, o seu modelo guarda só o identificador. Nada de copiar a tabela, nada de FK entre schemas.
 
 ## Vantagens e desvantagens
+
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 352" role="img" aria-labelledby="t-title t-desc" font-family="Plus Jakarta Sans Variable, system-ui, sans-serif"><title id="t-title">Toda ação tem reação</title><desc id="t-desc">Cada time modelar do seu jeito é rápido agora, mas caro na integração. Padronizar tudo é consistente, mas pode travar a entrega. O meio-termo é padrão onde o dado cruza fronteiras e liberdade dentro de cada domínio.</desc><defs><marker id="t-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f172a"/></marker></defs><text x="20" y="36" font-size="17" font-weight="800" fill="#2563eb">TODA AÇÃO TEM REAÇÃO</text><rect x="20" y="52" width="250" height="130" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="40" y="88" font-size="19" font-weight="800" fill="#0f172a">Cada um do seu jeito</text><text x="40" y="124" font-size="17" font-weight="700" fill="#16a34a">+ rápido agora</text><text x="40" y="156" font-size="17" font-weight="700" fill="#dc2626">− caro na integração</text><rect x="290" y="52" width="250" height="130" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="310" y="88" font-size="19" font-weight="800" fill="#0f172a">Padrão para tudo</text><text x="310" y="124" font-size="17" font-weight="700" fill="#16a34a">+ consistente</text><text x="310" y="156" font-size="17" font-weight="700" fill="#dc2626">− pode travar a entrega</text><line x1="145" y1="184" x2="145" y2="200" stroke="#0f172a" stroke-width="2"/><line x1="415" y1="184" x2="415" y2="200" stroke="#0f172a" stroke-width="2"/><line x1="145" y1="200" x2="415" y2="200" stroke="#0f172a" stroke-width="2"/><line x1="280" y1="200" x2="280" y2="224" stroke="#0f172a" stroke-width="2" marker-end="url(#t-arrow)"/><rect x="20" y="230" width="520" height="112" rx="16" fill="#fff7ed" stroke="#fb923c" stroke-width="3"/><text x="44" y="266" font-size="22" font-weight="800" fill="#0f172a">Meio-termo</text><text x="44" y="296" font-size="18" fill="#334155">padrão onde o dado cruza fronteiras,</text><text x="44" y="322" font-size="18" fill="#334155">liberdade dentro de cada domínio</text></svg></figure>
 
 | | Cada time do seu jeito | Padrão comum (BIAN + regras) |
 | --- | --- | --- |

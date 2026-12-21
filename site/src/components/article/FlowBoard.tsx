@@ -1,6 +1,7 @@
 "use client";
 
 import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { Bot, ShieldCheck, UserRound } from "lucide-react";
 import { STOP, createFlowEngine, type Edge } from "./flow-engine";
 
 // Generic animated flow board: scenario buttons, columns of cards, wires with particles
@@ -10,9 +11,12 @@ export type FlowCopy = {
   ariaLabel: string;
   again: string;
   note: string;
-  columns: readonly { label: string; nodes: readonly { id: string; name: string; detail: string; api?: string; db?: boolean }[] }[];
+  columns: readonly { label: string; nodes: readonly { id: string; name: string; detail: string; api?: string; db?: boolean; actor?: Actor }[] }[];
   scenarios: readonly { id: string; label: string }[];
 };
+// A small figure on the card (a person, the AI or a checker). It moves while the card is "on".
+export type Actor = "person" | "ai" | "check";
+const ACTOR_ICON = { person: UserRound, ai: Bot, check: ShieldCheck } as const;
 export type Tone = "ok" | "warn";
 export type Say = (text: string, code?: string, tone?: Tone) => void;
 export type Engine = ReturnType<typeof createFlowEngine>;
@@ -69,6 +73,7 @@ export function FlowBoard({ copy, edges, build }: Props) {
               <span className="bff-lab">{col.label}</span>
               {col.nodes.map((n) => (
                 <div key={n.id} data-node={n.id} className={`bff-node${n.db ? " bff-db" : ""}`}>
+                  {"actor" in n && n.actor ? (() => { const Icon = ACTOR_ICON[n.actor]; return <span className={`bff-actor bff-actor-${n.actor}`} aria-hidden="true"><Icon size={20} strokeWidth={2.2} /></span>; })() : null}
                   <b>{n.name}</b>
                   <small>{n.detail}</small>
                   {"api" in n && n.api ? <code className="bff-api">{n.api}</code> : null}

@@ -9,6 +9,7 @@ import { SecretFlow } from "@/components/article/SecretFlow";
 import { SagaFlow } from "@/components/article/SagaFlow";
 import { OutboxFlow } from "@/components/article/OutboxFlow";
 import { StranglerFlow } from "@/components/article/StranglerFlow";
+import { BianFlow } from "@/components/article/BianFlow";
 import { CodeCopy } from "@/components/article/CodeCopy";
 import { EcosystemTrail } from "@/components/article/EcosystemTrail";
 import { TrailGate } from "@/components/trail/TrailGate";
@@ -20,7 +21,7 @@ import { ui } from "@/content/ui-copy";
 export const dynamicParams = false;
 
 // Animated diagrams, keyed by the article's `interactive` frontmatter field.
-const INTERACTIVES = { "bff-flow": BffFlow, "pod-flow": PodFlow, "event-flow": EventFlow, "dns-flow": DnsFlow, "secret-flow": SecretFlow, "saga-flow": SagaFlow, "outbox-flow": OutboxFlow, "strangler-flow": StranglerFlow } as const;
+const INTERACTIVES = { "bff-flow": BffFlow, "pod-flow": PodFlow, "event-flow": EventFlow, "dns-flow": DnsFlow, "secret-flow": SecretFlow, "saga-flow": SagaFlow, "outbox-flow": OutboxFlow, "strangler-flow": StranglerFlow, "bian-flow": BianFlow } as const;
 
 export function generateStaticParams() {
   return listArticles().map((a) => ({ slug: a.slug }));
