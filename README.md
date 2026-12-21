@@ -6,7 +6,7 @@ No dia a dia, construo com abordagem Forward Deployed: vou até onde o problema 
 
 - 🌐 Site: [rogerio-cardoso-ia.rogeriocardososp.workers.dev](https://rogerio-cardoso-ia.rogeriocardososp.workers.dev/)
 - 💼 LinkedIn: [linkedin.com/in/rogerio-cardoso-de-oliveira](https://linkedin.com/in/rogerio-cardoso-de-oliveira)
-- ✉️ Contato: [SEU E-MAIL]
+- ✉️ Contato: [rogeriocardososp@gmail.com](mailto:rogeriocardososp@gmail.com)
 
 **Em destaque**
 
