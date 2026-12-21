@@ -28,7 +28,7 @@ export const ecosystem = {
       question: "Como o negócio funciona de verdade?",
       topics: [
         { title: "Event Storming explicado para PMs", slug: "event-storming-para-pm-e-po" },
-        { title: "BIAN: do desenho de solução ao modelo de dados, sem cada time inventar o seu", slug: "bian-modelo-de-dados" },
+        { title: "BIAN na modelagem de dados: padronizar ou ganhar velocidade?", slug: "bian-modelo-de-dados" },
         { title: "Legado x modernização: acabou a era do projeto de milhões", slug: "legado-x-modernizacao" },
         { title: "Strangler Fig: trocar o legado em fatias, sem virar convivência eterna", slug: "strangler-fig" },
       ],

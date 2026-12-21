@@ -1,17 +1,17 @@
 ---
-title: "BIAN: do desenho de solução ao modelo de dados, sem cada time inventar o seu"
-description: "A BIAN é um padrão aberto do mercado bancário que diz o que existe e quem é dono de cada informação. Com regras físicas fixas e uma esteira com IA, o desenho de solução vira modelo de dados consistente."
+title: "BIAN na modelagem de dados: padronizar ou ganhar velocidade?"
+description: "A BIAN é um padrão aberto do mercado bancário que diz o que existe e quem é dono de cada informação. Padronizar tem preço, deixar cada time livre também. Veja as vantagens, as desvantagens e como uma esteira com IA ajuda a ter os dois."
 date: "2026-12-21"
-cover: "mesma língua, todo time"
+cover: "toda ação tem reação"
 tags: ["Engenharia", "Arquitetura", "IA"]
 audience: ["engenharia"]
-readingTime: 7
+readingTime: 8
 category: "Tecnologia"
 diagram: "bian-modelo-de-dados.svg"
-summary: ["A BIAN é um padrão aberto de mercado, mantido por bancos, fornecedores e consultorias. Ela define o que um banco faz e quem é dono de cada informação.", "Ela não define o banco físico: chave, tipos, precisão e auditoria são regras que cada engenharia fecha. Fixe essas regras uma vez e valide por código.", "Com o catálogo oficial e um linter, a IA gera o modelo a partir do desenho de solução. O arquiteto só confirma o domínio e revisa o resultado."]
+summary: ["A BIAN é um padrão aberto de mercado, mantido por bancos, fornecedores e consultorias. Ela define o que um banco faz e quem é dono de cada informação.", "Cada time modelar do seu jeito é rápido no começo e caro na integração. Padronizar tudo é consistente, mas pode travar a entrega. Toda escolha tem reação.", "O meio-termo: padrão só no que é compartilhado, liberdade dentro do domínio, e uma esteira com IA que alimenta a BIAN com campos e descrições para não perder velocidade."]
 ---
 
-Em instituições financeiras grandes, é comum o mesmo conceito existir várias vezes. **Três tabelas de cliente**, cada uma com um nome, um tipo de chave e uma regra de auditoria. O custo aparece depois: integrações que traduzem campo a campo, conciliações que não fecham e modelos que ninguém revisa sem conhecer a história do time.
+Na hora de modelar dados, toda empresa escolhe entre dois caminhos. Ou **cada time modela do seu jeito**, rápido e sem pedir licença, ou **todo mundo segue um padrão comum**. Toda ação tem reação: o primeiro cobra a conta na integração, o segundo pode cobrar na velocidade. Este artigo mostra o padrão que o mercado bancário usa, o preço de cada escolha e como a IA ajuda a não escolher só um lado.
 
 ## A BIAN é um padrão de mercado, não de uma empresa
 
@@ -38,6 +38,25 @@ A BIAN diz **o que existe e quem é dono**. Ela não diz como guardar no banco d
 | Objeto de outro Service Domain | Coluna `_reference_id`, sem FK física |
 
 A regra que mais evita retrabalho: **cada objeto tem um único dono**. Se o cliente pertence a outro domínio, o seu modelo guarda só o identificador. Nada de copiar a tabela, nada de FK entre schemas.
+
+## Vantagens e desvantagens
+
+| | Cada time do seu jeito | Padrão comum (BIAN + regras) |
+| --- | --- | --- |
+| **Vantagens** | Entrega rápida, sem fila de aprovação. O time conhece o próprio dado. Liberdade para testar. | Integração mais barata. Um só dono por informação. Auditoria e conciliação previsíveis. Gente nova entende qualquer modelo. |
+| **Desvantagens** | Dado duplicado, nomes diferentes para a mesma coisa, integração traduzindo campo a campo. O custo aparece depois, e cresce. | Curva de aprendizado. Risco de virar burocracia, com comitê para cada tabela. Atributo que não cabe no padrão vira discussão. |
+
+Nenhum dos dois é errado. O problema é escolher sem saber o preço.
+
+## Como o mercado corporativo equilibra
+
+O que costuma funcionar é **padrão leve onde o dado cruza fronteiras, liberdade onde ele não cruza**:
+
+- **Padronizado:** quem é dono de cada informação, o tipo de chave, como guardar dinheiro e tempo, e a auditoria mínima. Isso é o que quebra integração quando cada um faz de um jeito.
+- **Livre:** o desenho interno do domínio, as tabelas auxiliares e o ritmo de entrega de cada time.
+- **Automatizado:** o caminho entre os dois. Se seguir o padrão custar o mesmo tempo que não seguir, ninguém precisa ser convencido.
+
+> **Meu pitaco:** sinceramente, não me incomoda cada time modelar do seu jeito, e ainda não sei se vale forçar um padrão genérico. O que eu quero mesmo é velocidade: alimentar a BIAN direto com os campos e as descrições e sair com o modelo pronto, sem montar tudo na mão.
 
 ## As regras físicas que o mercado usa hoje
 
@@ -99,7 +118,7 @@ Table payment_order.payment_order {
 - **Extensão local é normal.** Todo banco tem atributos que a BIAN não cobre. Só marque o que é extensão.
 - **O humano continua no circuito.** A esteira acelera, mas o domínio e a revisão final são de quem responde pela arquitetura.
 
-O ganho real não é gerar tabela mais rápido. É **todo modelo falar a mesma língua**, uma que o mercado inteiro entende.
+Padronizar e ganhar velocidade não precisam brigar. Com o catálogo certo e uma esteira automática, **o caminho padrão passa a ser também o mais rápido**.
 
 ---
 
