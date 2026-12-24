@@ -45,7 +45,7 @@ export const skillsCopy = {
   // Open source skills from other authors that the owner uses and recommends.
   market: {
     title: "Skills de mercado que eu uso",
-    text: "Skills abertas de outros autores que fazem parte do meu dia a dia.",
+    text: "Skills abertas de outros autores que uso nos meus projetos pessoais.",
     copy: "Copiar comando",
     copied: "Copiado",
     items: [

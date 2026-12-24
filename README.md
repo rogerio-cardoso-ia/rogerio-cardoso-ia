@@ -2,7 +2,7 @@
 
 Engenheiro de computação, com mais de 10 anos em sistemas críticos. Escrevo sobre engenharia e negócio para quem tem estrada e quer se atualizar em arquitetura e IA.
 
-No dia a dia, construo com abordagem Forward Deployed: vou até onde o problema acontece, prototipo rápido e coloco IA em produção com regras claras em volta.
+Nos meus projetos pessoais, estudo e pratico a abordagem Forward Deployed: partir do problema, prototipar rápido e usar IA com regras claras em volta.
 
 - 🌐 Site: [rogerio-cardoso-ia.rogeriocardososp.workers.dev](https://rogerio-cardoso-ia.rogeriocardososp.workers.dev/)
 - 💼 LinkedIn: [linkedin.com/in/rogerio-cardoso-de-oliveira](https://linkedin.com/in/rogerio-cardoso-de-oliveira)

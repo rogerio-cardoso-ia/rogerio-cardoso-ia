@@ -24,7 +24,7 @@ type Card = { title: string; text: string; tags: string[]; href?: string; cta?: 
 export const projectsCopy = {
   eyebrow: "Projetos",
   title: "O que estou construindo",
-  text: "Produtos, estudos e as ferramentas de IA que uso no meu próprio trabalho. Cada um nasceu de um problema real.",
+  text: "Produtos, estudos e ferramentas de IA que desenvolvo por conta própria, nos meus projetos pessoais.",
   // Private repos: named in one line, no cards and no links.
   privateNote: "Também mantenho ferramentas privadas: agent-factory, onde nascem e são versionadas as minhas skills, e second-brain, minha base de conhecimento organizada para agentes.",
 };
@@ -41,7 +41,7 @@ export const projects: Card[] = [
   },
   {
     title: "Skills de IA",
-    text: "Minha esteira de trabalho com IA, do discovery ao deploy, com perguntas antes de codar, limites de custo e segurança desde o começo. Parte dela é aberta para qualquer agente carregar.",
+    text: "Minha esteira de desenvolvimento com IA para projetos pessoais, do discovery ao deploy, com perguntas antes de codar, limites de custo e segurança desde o começo. Parte dela é aberta para qualquer agente carregar.",
     tags: ["Agent skills", "Discovery", "Open source"],
     href: "/reskill/#skills",
     cta: "Ver as skills abertas",
@@ -72,7 +72,7 @@ export const projects: Card[] = [
 export const statsCopy = {
   years: { value: "10+", label: "anos construindo e mantendo sistemas" },
   articles: { label: "artigos curtos de engenharia e produto" },
-  results: { value: "2", label: "devs que estudaram comigo: 1 realocado, 1 promovido" },
+  results: { value: "2", label: "devs que estudaram comigo" },
 };
 
 // Articles split by audience, like a shelf per reader.
