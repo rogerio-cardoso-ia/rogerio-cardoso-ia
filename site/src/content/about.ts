@@ -14,7 +14,7 @@ export const aboutHero = {
     { text: "." },
   ] as { text: string; em?: boolean }[],
   lead:
-    "Comecei como programador júnior em VB6 numa software house que trabalhou no Show do Milhão em CD-ROM. Depois de mais de uma década entre .NET, Java, mercado financeiro e agora Python e IA, ajudo profissionais experientes a levar o que sabem de sistemas antigos para a era dos agentes.",
+    "Comecei com Microsoft Visual Basic, como programador júnior numa software house que trabalhou no Show do Milhão em CD-ROM. Depois de mais de uma década entre .NET, Java, mercado financeiro e agora Python e IA, ajudo profissionais experientes a levar o que sabem de sistemas antigos para a era dos agentes.",
   ctaProjects: "Ver projetos",
   ctaArticles: "Ler artigos",
 };
