@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 850" role="img" aria-labelledby="ocr-title ocr-desc" font-family="Inter Variable, system-ui, sans-serif">
+  <title id="ocr-title">Da imagem do comprovante até a decisão</title>
+  <desc id="ocr-desc">A pessoa anexa o comprovante. PDF com texto é extraído direto, imagem passa pelo OCR. Regras conferem valor, nome, data e identificador. Se passa em todas, confirma. Se falha em alguma, fica pendente e uma pessoa confere. Nos dois casos, o extrato tem a palavra final.</desc>
+  <defs>
+    <marker id="ocr-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0f172a"/>
+    </marker>
+  </defs>
+  <rect width="560" height="850" fill="#ffffff"/>
+  <text x="20" y="34" font-size="17" font-weight="650" fill="#2563eb">LER</text>
+  <rect x="20" y="48" width="520" height="92" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="60" cy="94" r="20" fill="#2563eb"/>
+  <text x="60" y="101" font-size="19" font-weight="650" fill="#fff" text-anchor="middle">1</text>
+  <text x="96" y="86" font-size="22" font-weight="650" fill="#0f172a">Receber o comprovante</text>
+  <text x="96" y="116" font-size="18" fill="#334155">Uma imagem ou um PDF</text>
+  <line x1="145" y1="142" x2="145" y2="176" stroke="#0f172a" stroke-width="2" marker-end="url(#ocr-arrow)"/>
+  <line x1="415" y1="142" x2="415" y2="176" stroke="#0f172a" stroke-width="2" marker-end="url(#ocr-arrow)"/>
+  <rect x="20" y="184" width="250" height="112" rx="16" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="145" y="220" font-size="21" font-weight="650" fill="#0f172a" text-anchor="middle">PDF com texto</text>
+  <text x="145" y="250" font-size="17" fill="#334155" text-anchor="middle">Extrai direto,</text>
+  <text x="145" y="274" font-size="17" fill="#334155" text-anchor="middle">sem OCR</text>
+  <rect x="290" y="184" width="250" height="112" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="415" y="220" font-size="21" font-weight="650" fill="#0f172a" text-anchor="middle">Imagem</text>
+  <text x="415" y="250" font-size="17" fill="#334155" text-anchor="middle">O OCR transforma</text>
+  <text x="415" y="274" font-size="17" fill="#334155" text-anchor="middle">em texto</text>
+  <line x1="145" y1="298" x2="145" y2="364" stroke="#0f172a" stroke-width="2" marker-end="url(#ocr-arrow)"/>
+  <line x1="415" y1="298" x2="415" y2="364" stroke="#0f172a" stroke-width="2" marker-end="url(#ocr-arrow)"/>
+  <text x="280" y="342" font-size="17" font-weight="650" fill="#c2410c" text-anchor="middle">DECIDIR</text>
+  <rect x="20" y="372" width="520" height="92" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="60" cy="418" r="20" fill="#c2410c"/>
+  <text x="60" y="425" font-size="19" font-weight="650" fill="#fff" text-anchor="middle">2</text>
+  <text x="96" y="410" font-size="22" font-weight="650" fill="#0f172a">Conferir com regras</text>
+  <text x="96" y="440" font-size="18" fill="#334155">Valor, nome, data e identificador</text>
+  <line x1="145" y1="466" x2="145" y2="536" stroke="#0f172a" stroke-width="2" marker-end="url(#ocr-arrow)"/>
+  <line x1="415" y1="466" x2="415" y2="536" stroke="#0f172a" stroke-width="2" marker-end="url(#ocr-arrow)"/>
+  <text x="158" y="508" font-size="17" font-weight="650" fill="#15803d">passou em todas</text>
+  <text x="428" y="508" font-size="17" font-weight="650" fill="#b45309">falhou</text>
+  <rect x="20" y="544" width="250" height="112" rx="16" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="145" y="580" font-size="21" font-weight="650" fill="#0f172a" text-anchor="middle">Confirmado</text>
+  <text x="145" y="610" font-size="17" fill="#334155" text-anchor="middle">Automático,</text>
+  <text x="145" y="634" font-size="17" fill="#334155" text-anchor="middle">sem trabalho manual</text>
+  <rect x="290" y="544" width="250" height="112" rx="16" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="415" y="580" font-size="21" font-weight="650" fill="#0f172a" text-anchor="middle">Pendente</text>
+  <text x="415" y="610" font-size="17" fill="#334155" text-anchor="middle">Avisa uma pessoa</text>
+  <text x="415" y="634" font-size="17" fill="#334155" text-anchor="middle">e diz o que falhou</text>
+  <line x1="145" y1="658" x2="145" y2="704" stroke="#0f172a" stroke-width="2" marker-end="url(#ocr-arrow)"/>
+  <line x1="415" y1="658" x2="415" y2="704" stroke="#0f172a" stroke-width="2" marker-end="url(#ocr-arrow)"/>
+  <rect x="20" y="712" width="520" height="92" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="60" cy="758" r="20" fill="#0f172a"/>
+  <text x="60" y="765" font-size="19" font-weight="650" fill="#fff" text-anchor="middle">3</text>
+  <text x="96" y="750" font-size="22" font-weight="650" fill="#0f172a">Conferir no extrato</text>
+  <text x="96" y="780" font-size="18" fill="#334155">Imagem não prova que o dinheiro entrou</text>
+  <text x="280" y="834" font-size="17" fill="#64748b" text-anchor="middle">A palavra final é de uma pessoa</text>
+</svg>
