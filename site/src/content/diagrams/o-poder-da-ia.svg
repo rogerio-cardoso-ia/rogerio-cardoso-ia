@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 800" role="img" aria-labelledby="pia-title pia-desc" font-family="Inter Variable, system-ui, sans-serif">
+  <title id="pia-title">A IA multiplica o conhecimento do negócio</title>
+  <desc id="pia-desc">Quem conhece o negócio ensina como fazer. A IA lê mensagens, cuida da repetição e sugere decisões. Uma pessoa aprova. O resultado é medido em um número, e o que se aprende volta para o começo.</desc>
+  <defs><marker id="pia-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f172a"/></marker></defs>
+  <rect width="560" height="800" fill="#ffffff"/>
+  <rect x="20" y="20" width="520" height="96" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="60" cy="68" r="20" fill="#2563eb"/>
+  <text x="60" y="75" font-size="19" font-weight="650" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="96" y="60" font-size="22" font-weight="650" fill="#0f172a" text-anchor="start">Quem conhece o negócio</text>
+  <text x="96" y="90" font-size="18" font-weight="400" fill="#334155" text-anchor="start">Ensina como o melhor da equipe faz</text>
+  <line x1="280" y1="118" x2="280" y2="150" stroke="#0f172a" stroke-width="2" marker-end="url(#pia-arrow)"/>
+  <rect x="20" y="158" width="520" height="250" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="60" cy="196" r="20" fill="#2563eb"/>
+  <text x="60" y="203" font-size="19" font-weight="650" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="96" y="204" font-size="22" font-weight="650" fill="#0f172a" text-anchor="start">A IA multiplica</text>
+  <rect x="40" y="236" width="148" height="150" rx="16" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="114" y="278" font-size="19" font-weight="650" fill="#0f172a" text-anchor="middle">Mensagem</text>
+  <text x="114" y="320" font-size="17" font-weight="400" fill="#334155" text-anchor="middle">Lê texto,</text>
+  <text x="114" y="346" font-size="17" font-weight="400" fill="#334155" text-anchor="middle">áudio e foto</text>
+  <rect x="206" y="236" width="148" height="150" rx="16" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="280" y="278" font-size="19" font-weight="650" fill="#0f172a" text-anchor="middle">Repetição</text>
+  <text x="280" y="320" font-size="17" font-weight="400" fill="#334155" text-anchor="middle">Cadastra,</text>
+  <text x="280" y="346" font-size="17" font-weight="400" fill="#334155" text-anchor="middle">lembra e avisa</text>
+  <rect x="372" y="236" width="148" height="150" rx="16" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="446" y="278" font-size="19" font-weight="650" fill="#0f172a" text-anchor="middle">Decisão</text>
+  <text x="446" y="320" font-size="17" font-weight="400" fill="#334155" text-anchor="middle">Sugere,</text>
+  <text x="446" y="346" font-size="17" font-weight="400" fill="#334155" text-anchor="middle">não decide</text>
+  <line x1="280" y1="410" x2="280" y2="442" stroke="#0f172a" stroke-width="2" marker-end="url(#pia-arrow)"/>
+  <rect x="20" y="450" width="520" height="96" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="60" cy="498" r="20" fill="#2563eb"/>
+  <text x="60" y="505" font-size="19" font-weight="650" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="96" y="490" font-size="22" font-weight="650" fill="#0f172a" text-anchor="start">Uma pessoa aprova</text>
+  <text x="96" y="520" font-size="18" font-weight="400" fill="#334155" text-anchor="start">Sempre em preço, dinheiro e promessa</text>
+  <line x1="280" y1="548" x2="280" y2="580" stroke="#0f172a" stroke-width="2" marker-end="url(#pia-arrow)"/>
+  <rect x="20" y="588" width="520" height="96" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="60" cy="636" r="20" fill="#2563eb"/>
+  <text x="60" y="643" font-size="19" font-weight="650" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="96" y="628" font-size="22" font-weight="650" fill="#0f172a" text-anchor="start">Um número mostra se valeu</text>
+  <text x="96" y="658" font-size="18" font-weight="400" fill="#334155" text-anchor="start">Pedidos, tempo de resposta, clientes que voltam</text>
+  <rect x="20" y="712" width="520" height="68" rx="16" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="280" y="753" font-size="19" font-weight="650" fill="#0f172a" text-anchor="middle">O que você aprende volta para o passo 1</text>
+</svg>
