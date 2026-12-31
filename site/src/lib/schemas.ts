@@ -98,6 +98,8 @@ export const ArticleFrontmatterSchema = z.object({
   // Visual-first format: a diagram file in src/content/diagrams, three takeaway lines and an optional one-line take.
   // When diagram is set, the full text is collapsed under "Quero o detalhe".
   diagram: z.string().regex(/^[a-z0-9-]+\.svg$/, "diagram must be a file name like my-topic.svg").optional(),
+  // Opens the full text from the start, for readers who should not have to find the button.
+  expanded: z.enum(["true", "false"]).transform((value) => value === "true").optional(),
   summary: z.array(z.string().min(10)).length(3, "summary must have exactly 3 lines").optional(),
   take: z.string().min(10).optional(),
   // Animated diagram rendered by a client component (mapped in src/app/artigos/[slug]/page.tsx). Same visual-first layout as diagram.

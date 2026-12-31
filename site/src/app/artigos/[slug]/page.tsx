@@ -70,7 +70,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </ol>
               {v.take && <p className="take"><strong>{say(ui.myTake)}</strong> {v.take}</p>}
             </div>
-            <details className="more">
+            <details className="more" open={meta.expanded}>
               <summary>{say(ui.wantDetail)} <span>({v.readingTime} min)</span></summary>
               <div className="prose" dangerouslySetInnerHTML={{ __html: v.html }} />
             </details>
